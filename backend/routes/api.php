@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\System\UiConfigController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,8 +14,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('v1')->group(function () {
-    // 1. System Health Endpoint
+    // 1. System Health & UI Configuration Endpoints
     Route::get('/health', [HealthController::class, 'check']);
+    Route::get('/system/ui-config', [UiConfigController::class, 'config']);
 
     // 2. Public Authentication Endpoints
     Route::prefix('auth')->group(function () {
