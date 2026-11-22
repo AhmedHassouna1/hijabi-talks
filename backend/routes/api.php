@@ -1,26 +1,43 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
+use App\Http\Controllers\Api\V1\Auth\AuthController;
+use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
 use App\Http\Controllers\Api\V1\HealthController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes
+| API Routes - Version 1 (RESTful Architecture)
 |--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application.
-| All routes are versioned and follow RESTful standards.
-|
 */
 
 Route::prefix('v1')->group(function () {
-    // Health and system status check
+    // 1. System Health Endpoint
     Route::get('/health', [HealthController::class, 'check']);
 
-    // Authenticated user profile placeholder
-    Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-        return $request->user();
+    // 2. Public Authentication Endpoints
+    Route::prefix('auth')->group(function () {
+        Route::post('/register', [AuthController::class, 'register']);
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+        Route::post('/forgot-password', [PasswordResetController::class, 'forgotPassword']);
+        Route::post('/reset-password', [PasswordResetController::class, 'resetPassword']);
+
+        // Authenticated Session Endpoints
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::get('/me', [AuthController::class, 'me']);
+            Route::post('/logout', [AuthController::class, 'logout']);
+            Route::post('/logout-all', [AuthController::class, 'logoutAll']);
+        });
+    });
+
+    // 3. RBAC Protected Test Routes (Admin & Team)
+    Route::middleware('auth:sanctum')->group(function () {
+        // Admin-only metrics
+        Route::middleware('role:admin')->get('/admin/dashboard-stats', [AdminDashboardController::class, 'stats']);
+
+        // Team & Admin workspace preview
+        Route::middleware('role:admin,team_member')->get('/team/tasks-preview', [AdminDashboardController::class, 'teamPreview']);
     });
 });
 
