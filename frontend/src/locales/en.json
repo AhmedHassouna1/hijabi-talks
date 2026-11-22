@@ -1,0 +1,55 @@
+{
+  "app": {
+    "title": "Hijabi Talks",
+    "subtitle": "Official Events Management & E-Ticketing Platform",
+    "phase_badge": "Phase 1: Architecture Foundation",
+    "status_operational": "System Operational",
+    "status_degraded": "Notice: System Degraded"
+  },
+  "nav": {
+    "language": "Language",
+    "arabic": "العربية",
+    "english": "English",
+    "docs": "Engineering Constitution",
+    "roadmap": "Roadmap"
+  },
+  "health": {
+    "title": "Infrastructure Integration (Health Check)",
+    "description": "Validating Frontend-Backend handshake, unified API architecture, and database connectivity.",
+    "button_check": "Recheck Connection Now",
+    "checking": "Checking backend status...",
+    "backend_status": "Backend Status",
+    "database_status": "Database",
+    "cache_status": "Cache Service",
+    "environment": "Environment",
+    "laravel_version": "Laravel Version",
+    "php_version": "PHP Version",
+    "api_version": "API Version",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "latency": "Response Latency",
+    "last_checked": "Last Checked",
+    "raw_payload": "Standardized API Response (JSON)"
+  },
+  "showcase": {
+    "title": "Design Tokens Showcase",
+    "description": "Live preview of fundamental design tokens, typography, and color palette.",
+    "button_primary": "Primary Button",
+    "button_secondary": "Secondary Button",
+    "button_outline": "Outline Button",
+    "button_loading": "Processing State",
+    "color_primary": "Royal Rose (Primary)",
+    "color_secondary": "Warm Amber (Secondary)",
+    "color_neutral": "Balanced Slate (Neutral)"
+  },
+  "states": {
+    "loading": "Loading...",
+    "error": "An error occurred while fetching data",
+    "empty": "No data available at this time",
+    "success": "Operation completed successfully"
+  },
+  "footer": {
+    "rights": "All rights reserved © Hijabi Talks",
+    "built_with": "Built with Laravel 12 & React 19 TypeScript"
+  }
+}

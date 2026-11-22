@@ -1,0 +1,55 @@
+{
+  "app": {
+    "title": "Hijabi Talks",
+    "subtitle": "المنصة الرسمية لإدارة الفعاليات وحجز التذاكر",
+    "phase_badge": "المرحلة الأولى: تأسيس المعمارية",
+    "status_operational": "النظام يعمل بكفاءة",
+    "status_degraded": "تنبيه: أداء النظام غير مكتمل"
+  },
+  "nav": {
+    "language": "اللغة",
+    "arabic": "العربية",
+    "english": "English",
+    "docs": "دستور التطوير",
+    "roadmap": "خارطة الطريق"
+  },
+  "health": {
+    "title": "فحص تكامل البنية التحتية (Health Check)",
+    "description": "فحص اتصال الواجهة الأمامية بالخادم مع التحقق من المعمارية الموحدة وقاعدة البيانات.",
+    "button_check": "إعادة فحص الاتصال الآن",
+    "checking": "جاري التحقق من الخادم...",
+    "backend_status": "حالة الباك إند",
+    "database_status": "قاعدة البيانات",
+    "cache_status": "خدمة التخزين المؤقت",
+    "environment": "بيئة التشغيل",
+    "laravel_version": "إصدار Laravel",
+    "php_version": "إصدار PHP",
+    "api_version": "إصدار الـ API",
+    "connected": "متصل بنجاح",
+    "disconnected": "غير متصل",
+    "latency": "زمن الاستجابة",
+    "last_checked": "آخر فحص",
+    "raw_payload": "استجابة الـ API القياسية (JSON)"
+  },
+  "showcase": {
+    "title": "معرض نظام التصميم (Design Tokens)",
+    "description": "نماذج حية للمكونات الأساسية، الألوان، وسمات الهوية البصرية.",
+    "button_primary": "زر رئيسي (Primary)",
+    "button_secondary": "زر ثانوي (Secondary)",
+    "button_outline": "زر محدد (Outline)",
+    "button_loading": "زر قيد المعالجة",
+    "color_primary": "الوردي الملكي (Primary)",
+    "color_secondary": "الذهبي الدافئ (Secondary)",
+    "color_neutral": "الرمادي المتوازن (Neutral)"
+  },
+  "states": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ أثناء جلب البيانات",
+    "empty": "لا توجد بيانات متاحة حالياً",
+    "success": "تمت العملية بنجاح"
+  },
+  "footer": {
+    "rights": "جميع الحقوق محفوظة © Hijabi Talks",
+    "built_with": "تم البناء باستخدام Laravel 12 & React 19 TypeScript"
+  }
+}
