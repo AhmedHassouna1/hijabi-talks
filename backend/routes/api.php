@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Api\V1\Admin\AdminCmsController;
 use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
+use App\Http\Controllers\Api\V1\Admin\AdminEventController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Public\CmsController;
+use App\Http\Controllers\Api\V1\Public\EventController;
 use App\Http\Controllers\Api\V1\System\UiConfigController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,7 +30,15 @@ Route::prefix('v1')->group(function () {
         Route::post('/contact', [CmsController::class, 'submitContact'])->middleware('throttle:contact');
     });
 
-    // 3. Public Authentication Endpoints
+    // 3. Public Events Endpoints
+    Route::prefix('events')->group(function () {
+        Route::get('/', [EventController::class, 'index']);
+        Route::get('/featured', [EventController::class, 'featured']);
+        Route::get('/archive', [EventController::class, 'archive']);
+        Route::get('/{slug}', [EventController::class, 'show']);
+    });
+
+    // 4. Public Authentication Endpoints
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register']);
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
@@ -43,7 +53,7 @@ Route::prefix('v1')->group(function () {
         });
     });
 
-    // 4. Protected Routes
+    // 5. Protected Routes
     Route::middleware('auth:sanctum')->group(function () {
         // Admin-only metrics
         Route::middleware('role:admin')->get('/admin/dashboard-stats', [AdminDashboardController::class, 'stats']);
@@ -64,6 +74,18 @@ Route::prefix('v1')->group(function () {
             Route::get('/messages/{message}', [AdminCmsController::class, 'getMessage']);
             Route::patch('/messages/{message}/status', [AdminCmsController::class, 'updateMessageStatus']);
             Route::delete('/messages/{message}', [AdminCmsController::class, 'deleteMessage']);
+        });
+
+        // Admin Events Management
+        Route::middleware('role:admin')->prefix('admin/events')->group(function () {
+            Route::get('/', [AdminEventController::class, 'index']);
+            Route::post('/', [AdminEventController::class, 'store']);
+            Route::get('/{event}', [AdminEventController::class, 'show']);
+            Route::put('/{event}', [AdminEventController::class, 'update']);
+            Route::delete('/{event}', [AdminEventController::class, 'destroy']);
+            Route::post('/{event}/schedules', [AdminEventController::class, 'storeSchedule']);
+            Route::delete('/schedules/{schedule}', [AdminEventController::class, 'destroySchedule']);
+            Route::patch('/{event}/status', [AdminEventController::class, 'updateStatus']);
         });
 
         // Team & Admin workspace preview

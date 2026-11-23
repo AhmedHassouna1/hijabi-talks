@@ -56,5 +56,8 @@ class DatabaseSeeder extends Seeder
 
         // 4. Seed CMS and Site Content
         $this->call(CmsSeeder::class);
+
+        // 5. Seed Events, Schedules & Media
+        $this->call(EventsSeeder::class);
     }
 }

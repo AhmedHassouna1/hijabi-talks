@@ -13,6 +13,9 @@ import { DashboardLayout } from './layouts/DashboardLayout'
 import { HomeView } from './views/home/HomeView'
 import { AboutView } from './views/about/AboutView'
 import { ContactView } from './views/contact/ContactView'
+import { EventsListView } from './views/events/EventsListView'
+import { EventDetailsView } from './views/events/EventDetailsView'
+import { EventsArchiveView } from './views/events/EventsArchiveView'
 import { LoginView } from './views/auth/LoginView'
 import { RegisterView } from './views/auth/RegisterView'
 import { ForgotPasswordView } from './views/auth/ForgotPasswordView'
@@ -24,6 +27,7 @@ import { DashboardView } from './views/dashboard/DashboardView'
 import { CmsSettingsView } from './views/admin/cms/CmsSettingsView'
 import { PartnersManagementView } from './views/admin/cms/PartnersManagementView'
 import { ContactMessagesView } from './views/admin/cms/ContactMessagesView'
+import { AdminEventsListView } from './views/admin/events/AdminEventsListView'
 
 export default function App() {
   return (
@@ -37,6 +41,9 @@ export default function App() {
                 <Route path="/" element={<HomeView />} />
                 <Route path="/about" element={<AboutView />} />
                 <Route path="/contact" element={<ContactView />} />
+                <Route path="/events" element={<EventsListView />} />
+                <Route path="/events/:slug" element={<EventDetailsView />} />
+                <Route path="/events-archive" element={<EventsArchiveView />} />
                 <Route path="/design-system" element={<DesignSystemView />} />
                 <Route path="/login" element={<LoginView />} />
                 <Route path="/register" element={<RegisterView />} />
@@ -53,6 +60,16 @@ export default function App() {
                 }
               >
                 <Route path="/dashboard" element={<DashboardView />} />
+
+                {/* Admin Events Management */}
+                <Route
+                  path="/admin/events"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <AdminEventsListView />
+                    </RoleGuard>
+                  }
+                />
 
                 {/* Admin CMS Management Routes */}
                 <Route
