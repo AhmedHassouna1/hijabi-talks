@@ -3,19 +3,27 @@ import { LanguageProvider } from './context/LanguageContext'
 import { AuthProvider } from './context/AuthContext'
 import { ToastProvider } from './components/common/Toast'
 import { ProtectedRoute } from './components/guards/ProtectedRoute'
+import { RoleGuard } from './components/guards/RoleGuard'
 
 // Layouts
 import { PublicLayout } from './layouts/PublicLayout'
 import { DashboardLayout } from './layouts/DashboardLayout'
 
-// Views
+// Public Views
 import { HomeView } from './views/home/HomeView'
+import { AboutView } from './views/about/AboutView'
+import { ContactView } from './views/contact/ContactView'
 import { LoginView } from './views/auth/LoginView'
 import { RegisterView } from './views/auth/RegisterView'
 import { ForgotPasswordView } from './views/auth/ForgotPasswordView'
 import { ResetPasswordView } from './views/auth/ResetPasswordView'
-import { DashboardView } from './views/dashboard/DashboardView'
 import { DesignSystemView } from './views/showcase/DesignSystemView'
+
+// Dashboard & Admin Views
+import { DashboardView } from './views/dashboard/DashboardView'
+import { CmsSettingsView } from './views/admin/cms/CmsSettingsView'
+import { PartnersManagementView } from './views/admin/cms/PartnersManagementView'
+import { ContactMessagesView } from './views/admin/cms/ContactMessagesView'
 
 export default function App() {
   return (
@@ -27,6 +35,8 @@ export default function App() {
               {/* Public Layout Routes */}
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<HomeView />} />
+                <Route path="/about" element={<AboutView />} />
+                <Route path="/contact" element={<ContactView />} />
                 <Route path="/design-system" element={<DesignSystemView />} />
                 <Route path="/login" element={<LoginView />} />
                 <Route path="/register" element={<RegisterView />} />
@@ -36,14 +46,39 @@ export default function App() {
 
               {/* Protected Dashboard Layout Routes */}
               <Route
-                path="/dashboard"
                 element={
                   <ProtectedRoute>
                     <DashboardLayout />
                   </ProtectedRoute>
                 }
               >
-                <Route index element={<DashboardView />} />
+                <Route path="/dashboard" element={<DashboardView />} />
+
+                {/* Admin CMS Management Routes */}
+                <Route
+                  path="/admin/cms/settings"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <CmsSettingsView />
+                    </RoleGuard>
+                  }
+                />
+                <Route
+                  path="/admin/cms/partners"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <PartnersManagementView />
+                    </RoleGuard>
+                  }
+                />
+                <Route
+                  path="/admin/cms/messages"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <ContactMessagesView />
+                    </RoleGuard>
+                  }
+                />
               </Route>
 
               {/* Catch-all fallback */}

@@ -16,6 +16,9 @@ import {
   Menu,
   X,
   Palette,
+  FileText,
+  Handshake,
+  Mail,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
@@ -63,6 +66,15 @@ export const DashboardLayout: React.FC = () => {
       items: [
         { label_ar: 'إدارة فريق العمل', label_en: 'Team Members', path: '/admin/team', icon: <Users className="w-4 h-4" /> },
         { label_ar: 'متابعة المهام', label_en: 'Tasks', path: '/admin/tasks', icon: <CheckSquare className="w-4 h-4" /> },
+      ],
+    },
+    {
+      title_ar: 'المحتوى والواجهة',
+      title_en: 'Content & CMS',
+      items: [
+        { label_ar: 'إعدادات المحتوى', label_en: 'Site Content', path: '/admin/cms/settings', icon: <FileText className="w-4 h-4" /> },
+        { label_ar: 'شركاء النجاح', label_en: 'Partners', path: '/admin/cms/partners', icon: <Handshake className="w-4 h-4" /> },
+        { label_ar: 'رسائل التواصل', label_en: 'Contact Messages', path: '/admin/cms/messages', icon: <Mail className="w-4 h-4" /> },
       ],
     },
   ]

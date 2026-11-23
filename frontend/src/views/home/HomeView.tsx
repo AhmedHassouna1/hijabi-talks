@@ -1,303 +1,351 @@
 import React, { useEffect, useState, useCallback } from 'react'
-import {
-  Server,
-  Database,
-  Cpu,
-  CheckCircle2,
-  AlertCircle,
-  RefreshCw,
-  Code2,
-  Palette,
-  Clock,
-  Zap,
-} from 'lucide-react'
 import { Link } from 'react-router-dom'
+import {
+  Calendar,
+  Sparkles,
+  HeartHandshake,
+  ArrowRight,
+  ArrowLeft,
+  Users,
+  Award,
+  Globe2,
+  RefreshCw,
+  AlertCircle,
+  Clock,
+  MapPin,
+} from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
-import { useAuth } from '../../context/AuthContext'
-import { Card } from '../../components/common/Card'
 import { Button } from '../../components/common/Button'
 import { Badge } from '../../components/common/Badge'
-import { foundationService } from '../../api/client'
-import type { SystemHealthData, ApiResponse, ApiError } from '../../types/api'
+import { Skeleton } from '../../components/common/Skeleton'
+import { FadeIn } from '../../components/motion/FadeIn'
+import { SlideIn } from '../../components/motion/SlideIn'
+import { cmsService } from '../../api/cms'
+import type { HomeCmsData } from '../../types/cms'
 
 export const HomeView: React.FC = () => {
   const { t, language } = useLanguage()
-  const { isAuthenticated } = useAuth()
+  const isRtl = language === 'ar'
 
-  const [healthData, setHealthData] = useState<SystemHealthData | null>(null)
-  const [rawResponse, setRawResponse] = useState<ApiResponse<SystemHealthData> | null>(null)
+  const [cmsData, setCmsData] = useState<HomeCmsData | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
-  const [latency, setLatency] = useState<number | null>(null)
-  const [lastChecked, setLastChecked] = useState<string | null>(null)
-  const [showRawJson, setShowRawJson] = useState<boolean>(false)
 
-  const fetchHealth = useCallback(async () => {
+  const loadData = useCallback(async () => {
     setLoading(true)
     setError(null)
-    const startTime = performance.now()
-
     try {
-      const response = await foundationService.checkHealth()
-      const endTime = performance.now()
-      setLatency(Math.round(endTime - startTime))
-      setRawResponse(response)
-      setHealthData(response.data)
-      setLastChecked(new Date().toLocaleTimeString(language === 'ar' ? 'ar-EG' : 'en-US'))
-    } catch (err: unknown) {
-      const apiErr = err as ApiError
+      const data = await cmsService.getHomeCms(language)
+      setCmsData(data)
+    } catch (err: any) {
       setError(
-        apiErr.message ||
-        (language === 'ar'
-          ? 'تعذر الاتصال بالخادم. تأكد من تشغيل السيرفر (php artisan serve).'
-          : 'Unable to connect to backend server. Ensure server is running.')
+        err.message ||
+          (isRtl
+            ? 'تعذر تحميل بيانات الصفحة الرئيسية، يرجى المحاولة لاحقاً.'
+            : 'Failed to load home page content. Please try again.')
       )
     } finally {
       setLoading(false)
     }
-  }, [language])
+  }, [language, isRtl])
 
   useEffect(() => {
-    fetchHealth()
-  }, [fetchHealth])
+    loadData()
+  }, [loadData])
 
-  const isDbConnected = healthData?.services.database.status === 'connected'
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight
+
+  if (loading) {
+    return (
+      <div className="space-y-16 py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Hero Skeleton */}
+        <div className="flex flex-col lg:flex-row items-center gap-10">
+          <div className="flex-1 space-y-6 w-full">
+            <Skeleton className="h-8 w-48 rounded-full" />
+            <Skeleton className="h-14 w-3/4 rounded-xl" />
+            <Skeleton className="h-24 w-full rounded-xl" />
+            <div className="flex gap-4">
+              <Skeleton className="h-12 w-36 rounded-xl" />
+              <Skeleton className="h-12 w-36 rounded-xl" />
+            </div>
+          </div>
+          <div className="flex-1 w-full flex justify-center">
+            <Skeleton className="h-80 w-full max-w-md rounded-3xl" />
+          </div>
+        </div>
+
+        {/* Stats Skeleton */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-28 rounded-2xl" />
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  if (error || !cmsData) {
+    return (
+      <div className="max-w-xl mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-sm">
+        <div className="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <AlertCircle className="w-7 h-7" />
+        </div>
+        <h3 className="text-xl font-bold text-slate-800 mb-2">
+          {isRtl ? 'حدث خطأ في تحميل المحتوى' : 'Content Loading Error'}
+        </h3>
+        <p className="text-slate-600 text-sm mb-6">{error}</p>
+        <Button onClick={loadData} variant="primary">
+          <RefreshCw className="w-4 h-4" />
+          {isRtl ? 'إعادة المحاولة' : 'Try Again'}
+        </Button>
+      </div>
+    )
+  }
+
+  const { hero, stats, about_preview, partners } = cmsData
 
   return (
-    <div className="space-y-8">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-br from-rose-950 via-rose-900 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200 text-xs font-medium">
-            <Zap className="w-3.5 h-3.5" />
-            <span>{t('app.phase_badge')}</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            {t('app.title')}
-          </h1>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            {t('health.description')}
-          </p>
+    <div className="space-y-20 pb-16">
+      {/* 1. HERO SECTION */}
+      <section className="relative overflow-hidden pt-8 pb-12 lg:pt-16 lg:pb-24">
+        {/* Background Decorative Blobs */}
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary-100/50 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-secondary-100/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <Button
-              variant="primary"
-              onClick={fetchHealth}
-              isLoading={loading}
-              leftIcon={<RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />}
-              className="bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-950/40"
-            >
-              {t('health.button_check')}
-            </Button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
+            {/* Left/Right Text Column */}
+            <div className="flex-1 text-center lg:text-start space-y-6 max-w-2xl">
+              <FadeIn delay={0.1}>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 border border-primary-200 text-primary-700 text-xs sm:text-sm font-semibold shadow-sm">
+                  <Sparkles className="w-4 h-4 text-primary-500 animate-pulse" />
+                  <span>{hero.hero_badge || t('cms.home.upcoming_event_badge')}</span>
+                </div>
+              </FadeIn>
 
-            {!isAuthenticated ? (
-              <Link to="/login">
-                <Button
-                  variant="outline"
-                  className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-                >
-                  {t('nav.login')} / {t('nav.register')}
-                </Button>
-              </Link>
-            ) : (
-              <Link to="/dashboard">
-                <Button
-                  variant="secondary"
-                  className="bg-amber-600 hover:bg-amber-700 text-white"
-                >
-                  {t('nav.dashboard')}
-                </Button>
-              </Link>
-            )}
+              <FadeIn delay={0.2}>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.2]">
+                  {hero.hero_title || 'إلهام، تمكين، ومجتمع يصنع الفرق'}
+                </h1>
+              </FadeIn>
 
-            {lastChecked && (
-              <div className="flex items-center gap-1.5 text-xs text-rose-200/80 px-3 py-2 rounded-xl bg-white/5 border border-white/10">
-                <Clock className="w-3.5 h-3.5" />
-                <span>{t('health.last_checked')}: {lastChecked}</span>
-                {latency !== null && (
-                  <span className="font-mono text-emerald-400 font-semibold ms-2">
-                    ({latency} ms)
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="absolute -bottom-16 end-0 w-80 h-80 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
-      </div>
+              <FadeIn delay={0.3}>
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                  {hero.hero_subtitle ||
+                    'منصة رائدة تحتضن فعاليات تفاعلية، ورش عمل قيادية، وحوارات ملهمة لكل فتاة تبحث عن التأثير والتميز بهويتها وأصالتها.'}
+                </p>
+              </FadeIn>
 
-      {/* Error Alert State */}
-      {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 sm:p-5 flex items-start gap-4 text-red-900">
-          <AlertCircle className="w-6 h-6 text-red-600 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <h4 className="font-bold text-sm">{t('states.error')}</h4>
-            <p className="text-xs text-red-700 leading-relaxed">{error}</p>
-            <div className="pt-2">
-              <Button size="sm" variant="danger" onClick={fetchHealth}>
-                {t('health.button_check')}
-              </Button>
+              <FadeIn delay={0.4}>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                  <Link to={hero.hero_cta_primary_url || '/events'}>
+                    <Button variant="primary" size="lg" className="rounded-xl shadow-lg shadow-primary-500/20 group">
+                      <span>{hero.hero_cta_primary_text || t('cms.home.explore_events')}</span>
+                      <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                    </Button>
+                  </Link>
+
+                  <Link to={hero.hero_cta_secondary_url || '/donate'}>
+                    <Button variant="outline" size="lg" className="rounded-xl border-slate-300 hover:bg-slate-50">
+                      <HeartHandshake className="w-4 h-4 text-primary-600" />
+                      <span>{hero.hero_cta_secondary_text || t('cms.home.support_donation')}</span>
+                    </Button>
+                  </Link>
+                </div>
+              </FadeIn>
+            </div>
+
+            {/* Visual Hero Illustration / Card */}
+            <div className="flex-1 w-full max-w-lg lg:max-w-none">
+              <SlideIn from="bottom" delay={0.3}>
+                <div className="relative mx-auto max-w-md lg:max-w-lg">
+                  {/* Glowing frame */}
+                  <div className="absolute -inset-1.5 bg-gradient-to-r from-primary-400 via-secondary-300 to-primary-500 rounded-3xl blur-xl opacity-30 animate-pulse" />
+
+                  <div className="relative bg-white/90 backdrop-blur-md rounded-3xl border border-white/60 p-6 sm:p-8 shadow-2xl space-y-6">
+                    {/* Featured Event Card Inside Hero */}
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                      <Badge variant="info">
+                        {t('cms.home.upcoming_event_badge')}
+                      </Badge>
+                      <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                        <Calendar className="w-3.5 h-3.5 text-primary-500" />
+                        <span>2026</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h3 className="text-xl font-bold text-slate-800 leading-snug">
+                        {t('cms.home.upcoming_event_title')}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {t('cms.home.upcoming_event_desc')}
+                      </p>
+                    </div>
+
+                    <div className="bg-slate-50 rounded-2xl p-4 flex items-center justify-between text-xs text-slate-600 font-medium">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-primary-500" />
+                        <span>{isRtl ? 'الرياض • مركز المؤتمرات' : 'Riyadh • Convention Center'}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-secondary-600" />
+                        <span>{isRtl ? '3 أيام ملهمة' : '3 Inspiring Days'}</span>
+                      </div>
+                    </div>
+
+                    <Link to="/events" className="block">
+                      <Button variant="secondary" className="w-full justify-center rounded-xl py-3 font-bold">
+                        {t('cms.home.book_ticket')}
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </SlideIn>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 2. STATS SECTION (أثرنا بالأرقام) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              {t('cms.home.impact_title')}
+            </h2>
+            <p className="text-slate-400 text-sm sm:text-base">
+              {t('cms.home.impact_subtitle')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+              <Calendar className="w-6 h-6 text-primary-400 mx-auto" />
+              <div className="text-2xl sm:text-3xl font-black text-white">{stats.events_count || '+35'}</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'فعالية منجزة' : 'Events Held'}</div>
+            </div>
+
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+              <Users className="w-6 h-6 text-secondary-400 mx-auto" />
+              <div className="text-2xl sm:text-3xl font-black text-white">{stats.attendees_count || '+12,000'}</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'حاضرة ومستفيدة' : 'Attendees'}</div>
+            </div>
+
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+              <Award className="w-6 h-6 text-primary-400 mx-auto" />
+              <div className="text-2xl sm:text-3xl font-black text-white">{stats.satisfaction_rate || '98%'}</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'نسبة الرضا' : 'Satisfaction'}</div>
+            </div>
+
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+              <HeartHandshake className="w-6 h-6 text-secondary-400 mx-auto" />
+              <div className="text-2xl sm:text-3xl font-black text-white">{stats.volunteers_count || '+250'}</div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'متطوعة وقائدة' : 'Volunteers'}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. ABOUT TEASER SECTION */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-3xl border border-slate-100 p-8 sm:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-10">
+          <div className="flex-1 space-y-4">
+            <Badge variant="warning">
+              {t('cms.home.about_badge')}
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
+              {about_preview.tagline || 'صوت الفتاة المسلمة ومساحتها نحو الريادة'}
+            </h2>
+            <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+              {about_preview.summary ||
+                'انطلقت مبادرة Hijabi Talks لتكون المساحة الآمنة والملهمة التي تجمع الفتيات الرائدات لمشاركة تجاربهن وبناء شبكات علاقات متينة.'}
+            </p>
+            <div className="pt-2">
+              <Link to="/about">
+                <Button variant="outline" className="rounded-xl group">
+                  <span>{t('cms.home.read_more')}</span>
+                  <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          <div className="w-full md:w-80 bg-primary-50/60 rounded-2xl p-6 border border-primary-100/80 space-y-4 text-center">
+            <Globe2 className="w-12 h-12 text-primary-600 mx-auto" />
+            <h4 className="font-bold text-slate-900 text-lg">
+              {isRtl ? 'مجتمع متماسك وطموح' : 'An Empowering Community'}
+            </h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              {about_preview.story_short ||
+                'ننمو معاً في بيئة تعزز الإتقان، الشغف، والأصالة لصنع غد أفضل.'}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PARTNERS SECTION */}
+      {partners && partners.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
+            <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+              {t('cms.home.partners_title')}
+            </h3>
+            <p className="text-slate-500 text-sm">
+              {t('cms.home.partners_subtitle')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+            {partners.map((partner) => (
+              <a
+                key={partner.id}
+                href={partner.website_url || '#'}
+                target={partner.website_url ? '_blank' : '_self'}
+                rel="noreferrer"
+                className="group bg-white rounded-2xl border border-slate-100 p-6 flex flex-col items-center justify-center text-center hover:border-primary-200 hover:shadow-md transition-all duration-200"
+              >
+                <div className="h-16 w-full flex items-center justify-center mb-3">
+                  <img
+                    src={partner.logo_url}
+                    alt={partner.name}
+                    className="max-h-12 max-w-[140px] object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                  />
+                </div>
+                <span className="text-xs font-semibold text-slate-700 group-hover:text-primary-700 transition-colors">
+                  {partner.name}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* Integration Status Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card
-          title={t('health.backend_status')}
-          subtitle="Laravel 12 REST API"
-          headerAction={
-            <Badge variant={error ? 'error' : 'success'} dot>
-              {error ? t('health.disconnected') : t('health.connected')}
-            </Badge>
-          }
-        >
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
-              <Server className="w-6 h-6" />
-            </div>
-            <div className="space-y-1 min-w-0">
-              <div className="text-xs text-slate-500">{t('health.laravel_version')}</div>
-              <div className="text-sm font-bold text-slate-800 font-mono">
-                {loading ? '...' : healthData?.runtime.laravel_version || 'N/A'}
-              </div>
-              <div className="text-[11px] text-slate-400 font-mono">
-                PHP: {loading ? '...' : healthData?.runtime.php_version || 'N/A'}
-              </div>
-            </div>
+      {/* 5. JOIN CTA SECTION */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-8">
+          <div className="space-y-3 text-center sm:text-start max-w-xl">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              {t('cms.home.join_cta_title')}
+            </h3>
+            <p className="text-primary-100 text-sm sm:text-base leading-relaxed">
+              {t('cms.home.join_cta_desc')}
+            </p>
           </div>
-        </Card>
 
-        <Card
-          title={t('health.database_status')}
-          subtitle={healthData?.services.database.connection?.toUpperCase() || 'DB'}
-          headerAction={
-            <Badge variant={isDbConnected ? 'success' : 'error'} dot>
-              {isDbConnected ? t('health.connected') : t('health.disconnected')}
-            </Badge>
-          }
-        >
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-              <Database className="w-6 h-6" />
-            </div>
-            <div className="space-y-1 min-w-0">
-              <div className="text-xs text-slate-500">{t('health.database_status')}</div>
-              <div className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                {isDbConnected ? (
-                  <>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <span>{t('health.connected')}</span>
-                  </>
-                ) : (
-                  <>
-                    <AlertCircle className="w-4 h-4 text-rose-600" />
-                    <span>{t('health.disconnected')}</span>
-                  </>
-                )}
-              </div>
-              <div className="text-[11px] text-slate-400 font-mono">
-                Driver: {healthData?.services.database.connection || 'sqlite'}
-              </div>
-            </div>
-          </div>
-        </Card>
-
-        <Card
-          title={t('health.environment')}
-          subtitle="API Architecture V1"
-          headerAction={
-            <Badge variant="info">
-              {healthData?.app.api_version || 'v1'}
-            </Badge>
-          }
-        >
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
-              <Cpu className="w-6 h-6" />
-            </div>
-            <div className="space-y-1 min-w-0">
-              <div className="text-xs text-slate-500">{t('health.environment')}</div>
-              <div className="text-sm font-bold text-slate-800 capitalize">
-                {loading ? '...' : healthData?.app.env || 'local'}
-              </div>
-              <div className="text-[11px] text-slate-400">
-                Locale: {healthData?.app.locale} | TZ: {healthData?.app.timezone}
-              </div>
-            </div>
-          </div>
-        </Card>
-      </div>
-
-      {/* Raw Response JSON Viewer */}
-      <Card
-        title={t('health.raw_payload')}
-        subtitle="/api/v1/health"
-        headerAction={
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setShowRawJson(!showRawJson)}
-            leftIcon={<Code2 className="w-3.5 h-3.5 text-slate-600" />}
-          >
-            {showRawJson ? 'إخفاء / Hide' : 'عرض / View JSON'}
-          </Button>
-        }
-      >
-        {showRawJson ? (
-          <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto leading-relaxed dir-ltr text-left">
-            {JSON.stringify(rawResponse, null, 2)}
-          </pre>
-        ) : (
-          <div className="text-xs text-slate-500 py-1 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>
-              {language === 'ar'
-                ? 'تم استلام الاستجابة المعيارية (ApiResponse Trait) بنجاح متضمنة success, status, data, errors, timestamp.'
-                : 'Standardized ApiResponse received successfully with success, status, data, errors, timestamp.'}
-            </span>
-          </div>
-        )}
-      </Card>
-
-      {/* Design System & Foundation Showcase */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2 text-slate-800 font-bold text-lg">
-          <Palette className="w-5 h-5 text-rose-700" />
-          <h2>{t('showcase.title')}</h2>
+          <Link to="/join" className="shrink-0">
+            <Button
+              variant="secondary"
+              size="lg"
+              className="rounded-xl px-8 font-black shadow-lg shadow-black/10 text-slate-900"
+            >
+              {t('cms.home.join_cta_button')}
+            </Button>
+          </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card title="مكتبة الأزرار والحالات (Buttons & States)">
-            <div className="flex flex-wrap gap-3 items-center">
-              <Button variant="primary">{t('showcase.button_primary')}</Button>
-              <Button variant="secondary">{t('showcase.button_secondary')}</Button>
-              <Button variant="outline">{t('showcase.button_outline')}</Button>
-              <Button variant="primary" isLoading>
-                {t('showcase.button_loading')}
-              </Button>
-            </div>
-          </Card>
-
-          <Card title="باليت الألوان المعتمدة (Color Tokens)">
-            <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="p-3 rounded-xl bg-rose-700 text-white text-xs font-semibold shadow-xs">
-                Rose 700
-                <span className="block text-[10px] opacity-80 mt-0.5">Primary</span>
-              </div>
-              <div className="p-3 rounded-xl bg-amber-600 text-white text-xs font-semibold shadow-xs">
-                Amber 600
-                <span className="block text-[10px] opacity-80 mt-0.5">Secondary</span>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-800 text-white text-xs font-semibold shadow-xs">
-                Slate 800
-                <span className="block text-[10px] opacity-80 mt-0.5">Neutral</span>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </div>
+      </section>
     </div>
   )
 }

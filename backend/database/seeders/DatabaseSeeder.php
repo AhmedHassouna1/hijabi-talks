@@ -53,5 +53,8 @@ class DatabaseSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        // 4. Seed CMS and Site Content
+        $this->call(CmsSeeder::class);
     }
 }

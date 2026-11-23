@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AdminCmsController;
 use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Public\CmsController;
 use App\Http\Controllers\Api\V1\System\UiConfigController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,7 +20,15 @@ Route::prefix('v1')->group(function () {
     Route::get('/health', [HealthController::class, 'check']);
     Route::get('/system/ui-config', [UiConfigController::class, 'config']);
 
-    // 2. Public Authentication Endpoints
+    // 2. Public CMS Endpoints
+    Route::prefix('cms')->group(function () {
+        Route::get('/home', [CmsController::class, 'home']);
+        Route::get('/about', [CmsController::class, 'about']);
+        Route::get('/contact-info', [CmsController::class, 'contactInfo']);
+        Route::post('/contact', [CmsController::class, 'submitContact'])->middleware('throttle:contact');
+    });
+
+    // 3. Public Authentication Endpoints
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register']);
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
@@ -33,10 +43,28 @@ Route::prefix('v1')->group(function () {
         });
     });
 
-    // 3. RBAC Protected Test Routes (Admin & Team)
+    // 4. Protected Routes
     Route::middleware('auth:sanctum')->group(function () {
         // Admin-only metrics
         Route::middleware('role:admin')->get('/admin/dashboard-stats', [AdminDashboardController::class, 'stats']);
+
+        // Admin CMS Management
+        Route::middleware('role:admin')->prefix('admin/cms')->group(function () {
+            Route::get('/settings', [AdminCmsController::class, 'getSettings']);
+            Route::put('/settings', [AdminCmsController::class, 'updateSettings']);
+
+            // Partners CRUD
+            Route::get('/partners', [AdminCmsController::class, 'getPartners']);
+            Route::post('/partners', [AdminCmsController::class, 'storePartner']);
+            Route::put('/partners/{partner}', [AdminCmsController::class, 'updatePartner']);
+            Route::delete('/partners/{partner}', [AdminCmsController::class, 'deletePartner']);
+
+            // Contact Messages Management
+            Route::get('/messages', [AdminCmsController::class, 'getMessages']);
+            Route::get('/messages/{message}', [AdminCmsController::class, 'getMessage']);
+            Route::patch('/messages/{message}/status', [AdminCmsController::class, 'updateMessageStatus']);
+            Route::delete('/messages/{message}', [AdminCmsController::class, 'deleteMessage']);
+        });
 
         // Team & Admin workspace preview
         Route::middleware('role:admin,team_member')->get('/team/tasks-preview', [AdminDashboardController::class, 'teamPreview']);

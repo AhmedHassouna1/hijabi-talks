@@ -39,5 +39,21 @@ class AppServiceProvider extends ServiceProvider
                     ], 429);
                 });
         });
+
+        // Configure rate limiter for contact form inquiries (5 submissions per minute per IP)
+        RateLimiter::for('contact', function (Request $request) {
+            return Limit::perMinute(5)
+                ->by($request->ip())
+                ->response(function () {
+                    return response()->json([
+                        'success' => false,
+                        'status' => 429,
+                        'message' => 'لقد تم إرسال عدد كبير من الرسائل من هذا الجهاز، يرجى المحاولة بعد قليل / Too many inquiries submitted. Please try again later.',
+                        'data' => null,
+                        'errors' => null,
+                        'timestamp' => now()->toIso8601String(),
+                    ], 429);
+                });
+        });
     }
 }

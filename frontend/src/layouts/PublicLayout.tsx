@@ -29,9 +29,11 @@ export const PublicLayout: React.FC = () => {
 
   const navLinks = [
     { key: 'home', label: t('nav.home'), path: '/' },
-    { key: 'events', label: 'الفعاليات', path: '/events', icon: <Calendar className="w-3.5 h-3.5" /> },
-    { key: 'design_system', label: 'نظام التصميم', path: '/design-system', icon: <Palette className="w-3.5 h-3.5" /> },
-    { key: 'donate', label: 'التبرع', path: '/donate', icon: <Heart className="w-3.5 h-3.5 text-rose-500" /> },
+    { key: 'about', label: t('nav.about'), path: '/about' },
+    { key: 'contact', label: t('nav.contact'), path: '/contact' },
+    { key: 'events', label: t('nav.events'), path: '/events', icon: <Calendar className="w-3.5 h-3.5" /> },
+    { key: 'design_system', label: t('nav.design_system'), path: '/design-system', icon: <Palette className="w-3.5 h-3.5" /> },
+    { key: 'donate', label: t('nav.donate'), path: '/donate', icon: <Heart className="w-3.5 h-3.5 text-rose-500" /> },
   ]
 
   const isActive = (path: string) => location.pathname === path
@@ -235,10 +237,10 @@ export const PublicLayout: React.FC = () => {
             <div className="space-y-2.5">
               <h6 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">روابط سريعة</h6>
               <ul className="space-y-2 text-slate-600">
-                <li><Link to="/" className="hover:text-rose-700 transition-colors">الرئيسية</Link></li>
-                <li><Link to="/design-system" className="hover:text-rose-700 transition-colors">نظام التصميم</Link></li>
-                <li><Link to="/login" className="hover:text-rose-700 transition-colors">تسجيل الدخول</Link></li>
-                <li><Link to="/register" className="hover:text-rose-700 transition-colors">إنشاء حساب زائر</Link></li>
+                <li><Link to="/" className="hover:text-rose-700 transition-colors">{t('nav.home')}</Link></li>
+                <li><Link to="/about" className="hover:text-rose-700 transition-colors">{t('nav.about')}</Link></li>
+                <li><Link to="/contact" className="hover:text-rose-700 transition-colors">{t('nav.contact')}</Link></li>
+                <li><Link to="/design-system" className="hover:text-rose-700 transition-colors">{t('nav.design_system')}</Link></li>
               </ul>
             </div>
 

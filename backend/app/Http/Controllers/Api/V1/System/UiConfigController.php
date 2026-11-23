@@ -70,7 +70,15 @@ class UiConfigController extends BaseApiController
                         ['key' => 'team_mgmt', 'label_ar' => 'إدارة فريق العمل', 'label_en' => 'Team Members', 'path' => '/admin/team', 'icon' => 'Users'],
                         ['key' => 'tasks_mgmt', 'label_ar' => 'إدارة المهام', 'label_en' => 'Task Management', 'path' => '/admin/tasks', 'icon' => 'CheckSquare'],
                         ['key' => 'recruitment', 'label_ar' => 'طلبات التوظيف والإنشاء', 'label_en' => 'Recruitment Forms', 'path' => '/admin/recruitment', 'icon' => 'UserPlus'],
-                        ['key' => 'cms_content', 'label_ar' => 'إدارة المحتوى والصفحات', 'label_en' => 'CMS & Content', 'path' => '/admin/cms', 'icon' => 'FileText'],
+                    ],
+                ],
+                [
+                    'section_ar' => 'المحتوى والواجهة',
+                    'section_en' => 'Content & CMS',
+                    'items' => [
+                        ['key' => 'cms_settings', 'label_ar' => 'إعدادات المحتوى والصفحات', 'label_en' => 'Site Content & CMS', 'path' => '/admin/cms/settings', 'icon' => 'FileText'],
+                        ['key' => 'cms_partners', 'label_ar' => 'شركاء النجاح', 'label_en' => 'Partners', 'path' => '/admin/cms/partners', 'icon' => 'Handshake'],
+                        ['key' => 'cms_messages', 'label_ar' => 'رسائل التواصل', 'label_en' => 'Contact Messages', 'path' => '/admin/cms/messages', 'icon' => 'Mail'],
                     ],
                 ],
             ],
