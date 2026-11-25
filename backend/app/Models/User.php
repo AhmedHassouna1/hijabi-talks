@@ -135,4 +135,22 @@ class User extends Authenticatable
     {
         return $this->hasMany(EventTeamMember::class);
     }
+
+    /**
+     * Tasks assigned to this user.
+     */
+    public function assignedTasks(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Task::class, 'task_assignees')
+            ->withPivot(['assigned_at', 'notes'])
+            ->withTimestamps();
+    }
+
+    /**
+     * Tasks created by this user.
+     */
+    public function createdTasks(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Task::class, 'created_by');
+    }
 }

@@ -32,6 +32,10 @@ import { AdminEventsListView } from './views/admin/events/AdminEventsListView'
 import { AdminBookingsListView } from './views/admin/bookings/AdminBookingsListView'
 import { AdminPaymentsListView } from './views/admin/payments/AdminPaymentsListView'
 import { AdminTeamListView } from './views/admin/team/AdminTeamListView'
+import { AdminTasksListView } from './views/admin/tasks/AdminTasksListView'
+
+// Team Workspace Views
+import { TeamTasksView } from './views/team/TeamTasksView'
 
 // Checkout Views
 import { CheckoutSuccessView } from './views/checkout/CheckoutSuccessView'
@@ -121,6 +125,26 @@ export default function App() {
                   element={
                     <RoleGuard allowedRoles="admin">
                       <AdminTeamListView />
+                    </RoleGuard>
+                  }
+                />
+
+                {/* Admin Tasks Management */}
+                <Route
+                  path="/admin/tasks"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <AdminTasksListView />
+                    </RoleGuard>
+                  }
+                />
+
+                {/* Team Workspace Tasks */}
+                <Route
+                  path="/team/tasks"
+                  element={
+                    <RoleGuard allowedRoles={['admin', 'team_member']}>
+                      <TeamTasksView />
                     </RoleGuard>
                   }
                 />

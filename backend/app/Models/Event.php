@@ -221,4 +221,12 @@ class Event extends Model
     {
         return $this->hasMany(EventTeamMember::class);
     }
+
+    /**
+     * Tasks associated with this event.
+     */
+    public function tasks(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Task::class);
+    }
 }

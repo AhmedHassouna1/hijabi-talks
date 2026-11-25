@@ -397,6 +397,65 @@
       "unassigned": "Member unassigned from event successfully"
     }
   },
+  "tasks": {
+    "title": "Event Tasks & Workflow Engine",
+    "subtitle": "Track field operations, assign duties to team members, and monitor milestones",
+    "my_tasks_title": "My Assigned Tasks",
+    "my_tasks_subtitle": "Review and update the progress of your assigned duties on the field",
+    "add_task": "Create Task",
+    "edit_task": "Edit Task",
+    "delete_confirm": "Are you sure you want to delete this task?",
+    "views": {
+      "kanban": "Kanban Board",
+      "list": "List View"
+    },
+    "kpis": {
+      "total": "Total Tasks",
+      "todo": "To Do",
+      "in_progress": "In Progress",
+      "in_review": "In Review",
+      "completed": "Completed",
+      "overdue": "Overdue Tasks",
+      "completion_rate": "Completion Rate"
+    },
+    "status": {
+      "todo": "To Do",
+      "in_progress": "In Progress",
+      "in_review": "In Review",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "priority": {
+      "title": "Priority",
+      "all": "All Priorities",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "fields": {
+      "title": "Task Title",
+      "description": "Details & Checklist",
+      "event": "Associated Event",
+      "select_event": "Select Event (Optional)",
+      "all_events": "All Events",
+      "priority": "Priority",
+      "status": "Status",
+      "due_date": "Due Date & Time",
+      "assignees": "Assignees",
+      "select_assignees": "Select team members to assign...",
+      "no_assignees": "Unassigned",
+      "completed_at": "Completed At"
+    },
+    "messages": {
+      "created": "Task created successfully",
+      "updated": "Task updated successfully",
+      "status_updated": "Task status updated",
+      "deleted": "Task deleted successfully",
+      "no_tasks": "No tasks found in this section.",
+      "overdue_notice": "Overdue!"
+    }
+  },
   "states": {
     "loading": "Loading...",
     "error": "An error occurred while executing operation",
