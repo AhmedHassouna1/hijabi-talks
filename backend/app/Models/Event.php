@@ -106,6 +106,14 @@ class Event extends Model
     }
 
     /**
+     * Event gate check-in logs.
+     */
+    public function checkins(): HasMany
+    {
+        return $this->hasMany(TicketCheckin::class);
+    }
+
+    /**
      * Event creator.
      */
     public function creator(): BelongsTo

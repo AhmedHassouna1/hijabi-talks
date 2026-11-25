@@ -37,6 +37,9 @@ import { CheckoutSuccessView } from './views/checkout/CheckoutSuccessView'
 import { CheckoutCancelView } from './views/checkout/CheckoutCancelView'
 import { MockStripeCheckoutView } from './views/checkout/MockStripeCheckoutView'
 
+// Gate Scanner Views
+import { ScannerView } from './views/gate/ScannerView'
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -107,6 +110,24 @@ export default function App() {
                   element={
                     <RoleGuard allowedRoles="admin">
                       <AdminPaymentsListView />
+                    </RoleGuard>
+                  }
+                />
+
+                {/* Gate QR Ticket Check-in & Scanner */}
+                <Route
+                  path="/admin/scanner"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <ScannerView />
+                    </RoleGuard>
+                  }
+                />
+                <Route
+                  path="/team/scanner"
+                  element={
+                    <RoleGuard allowedRoles={['admin', 'team_member']}>
+                      <ScannerView />
                     </RoleGuard>
                   }
                 />

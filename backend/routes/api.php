@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Admin\AdminPaymentController;
 use App\Http\Controllers\Api\V1\Admin\AdminTicketTierController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
+use App\Http\Controllers\Api\V1\Gate\CheckInController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Public\BookingController;
 use App\Http\Controllers\Api\V1\Public\CheckoutController;
@@ -138,6 +139,13 @@ Route::prefix('v1')->group(function () {
 
         // Team & Admin workspace preview
         Route::middleware('role:admin,team_member')->get('/team/tasks-preview', [AdminDashboardController::class, 'teamPreview']);
+
+        // Gate QR Ticket Check-in & Attendance Validation (Admin & Team Members)
+        Route::middleware('role:admin,team_member')->prefix('checkin')->group(function () {
+            Route::post('/verify', [CheckInController::class, 'verify']);
+            Route::get('/events/{event}/stats', [CheckInController::class, 'stats']);
+            Route::get('/history', [CheckInController::class, 'history']);
+        });
     });
 });
 

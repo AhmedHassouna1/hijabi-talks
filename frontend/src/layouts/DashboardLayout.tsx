@@ -19,6 +19,7 @@ import {
   FileText,
   Handshake,
   Mail,
+  QrCode,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
@@ -57,6 +58,7 @@ export const DashboardLayout: React.FC = () => {
       items: [
         { label_ar: 'إدارة الفعاليات', label_en: 'Events', path: '/admin/events', icon: <Calendar className="w-4 h-4" /> },
         { label_ar: 'التذاكر والمبيعات', label_en: 'Tickets', path: '/admin/tickets', icon: <Ticket className="w-4 h-4" /> },
+        { label_ar: 'فحص التذاكر (QR)', label_en: 'QR Scanner', path: '/admin/scanner', icon: <QrCode className="w-4 h-4" /> },
         { label_ar: 'التبرعات العامة', label_en: 'Donations', path: '/admin/donations', icon: <HeartHandshake className="w-4 h-4" /> },
       ],
     },

@@ -7,10 +7,12 @@ import {
   Copy,
   Check,
   Sparkles,
+  CheckCircle2,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { Badge } from '../common/Badge'
+import { QRCodeRenderer } from './QRCodeRenderer'
 import type { DigitalTicket } from '../../types/tickets'
 
 interface DigitalTicketCardProps {
@@ -31,11 +33,16 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
   const isUsed = ticket.status === 'used'
   const isCancelled = ticket.status === 'cancelled' || ticket.status === 'refunded'
 
+  const qrData = ticket.qr_payload || JSON.stringify({
+    code: ticket.ticket_code,
+    hash: ticket.security_hash,
+  })
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative bg-white rounded-3xl border border-slate-200/90 shadow-md hover:shadow-lg transition-all overflow-hidden"
+      className="relative bg-white rounded-3xl border border-slate-200/90 shadow-md hover:shadow-lg transition-all overflow-hidden flex flex-col"
     >
       {/* Top Banner */}
       <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-5 text-white flex items-center justify-between">
@@ -45,7 +52,7 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
           </div>
           <div>
             <div className="text-[11px] text-rose-200 font-semibold">{t('checkout.digital_tickets')}</div>
-            <div className="font-bold text-sm truncate max-w-[220px] sm:max-w-xs">
+            <div className="font-bold text-sm truncate max-w-[200px] sm:max-w-xs">
               {ticket.event_title || 'Hijabi Talks Event'}
             </div>
           </div>
@@ -60,56 +67,84 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
       </div>
 
       {/* Ticket Details Body */}
-      <div className="p-5 sm:p-6 space-y-4">
-        {/* Tier & Attendee Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-100">
-          <div>
-            <div className="text-slate-400 text-[11px] font-semibold">{t('booking.select_tier')}</div>
-            <div className="font-bold text-slate-800 text-sm mt-0.5">{ticket.tier_name}</div>
-          </div>
-          <div>
-            <div className="text-slate-400 text-[11px] font-semibold">{t('checkout.attendee')}</div>
-            <div className="font-bold text-slate-800 text-sm flex items-center gap-1.5 mt-0.5">
-              <User className="w-3.5 h-3.5 text-rose-700" />
-              <span>{ticket.attendee_name}</span>
+      <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
+        <div className="space-y-4">
+          {/* Tier & Attendee Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-100">
+            <div>
+              <div className="text-slate-400 text-[11px] font-semibold">{t('booking.select_tier')}</div>
+              <div className="font-bold text-slate-800 text-sm mt-0.5">{ticket.tier_name}</div>
+            </div>
+            <div>
+              <div className="text-slate-400 text-[11px] font-semibold">{t('checkout.attendee')}</div>
+              <div className="font-bold text-slate-800 text-sm flex items-center gap-1.5 mt-0.5">
+                <User className="w-3.5 h-3.5 text-rose-700" />
+                <span>{ticket.attendee_name}</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Date & Location Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
-          {ticket.event_start_date && (
-            <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-rose-700 shrink-0" />
-              <span>
-                {new Date(ticket.event_start_date).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}
-              </span>
-            </div>
-          )}
-          {ticket.location_name && (
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-amber-600 shrink-0" />
-              <span className="truncate">{ticket.location_name}</span>
-            </div>
-          )}
-        </div>
+          {/* Date & Location Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+            {ticket.event_start_date && (
+              <div className="flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-rose-700 shrink-0" />
+                <span>
+                  {new Date(ticket.event_start_date).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </span>
+              </div>
+            )}
+            {ticket.location_name && (
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-amber-600 shrink-0" />
+                <span className="truncate">{ticket.location_name}</span>
+              </div>
+            )}
+          </div>
 
-        {/* Perforation Divider Line */}
-        <div className="relative py-2">
-          <div className="border-t border-dashed border-slate-300" />
-          <div className="absolute -start-7 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-50 border border-slate-200" />
-          <div className="absolute -end-7 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-50 border border-slate-200" />
+          {/* Perforation Divider Line */}
+          <div className="relative py-1">
+            <div className="border-t border-dashed border-slate-300" />
+            <div className="absolute -start-7 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-50 border border-slate-200" />
+            <div className="absolute -end-7 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-50 border border-slate-200" />
+          </div>
+
+          {/* QR Code Presentation Box */}
+          <div className="flex flex-col items-center justify-center p-3 bg-slate-50/80 rounded-2xl border border-slate-200/60 relative">
+            <div className="relative">
+              <QRCodeRenderer value={qrData} size={150} />
+              {isUsed && (
+                <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] rounded-2xl flex flex-col items-center justify-center text-white p-2">
+                  <CheckCircle2 className="w-8 h-8 text-emerald-400 mb-1" />
+                  <span className="font-black text-xs uppercase tracking-wider text-emerald-200">
+                    {isRtl ? 'تم الدخول' : 'CHECKED IN'}
+                  </span>
+                  {ticket.used_at && (
+                    <span className="text-[10px] text-slate-300 mt-0.5">
+                      {new Date(ticket.used_at).toLocaleTimeString(isRtl ? 'ar-SA' : 'en-US', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+            <p className="text-[11px] text-slate-500 font-medium text-center mt-2.5 max-w-[240px]">
+              {t('checkout.gate_entry_notice')}
+            </p>
+          </div>
         </div>
 
         {/* Ticket Code & Security Seal */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
           <div>
             <div className="text-[10px] text-slate-400 font-semibold">{t('checkout.ticket_code')}</div>
-            <div className="font-mono font-black text-base text-rose-800 tracking-wider flex items-center gap-2">
+            <div className="font-mono font-black text-sm text-rose-800 tracking-wider flex items-center gap-2">
               <span>{ticket.ticket_code}</span>
               <button
                 onClick={copyCode}
@@ -123,7 +158,7 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
 
           <div className="flex items-center gap-2 text-[11px] text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="font-mono text-[10px] text-slate-400 truncate max-w-[150px]">
+            <span className="font-mono text-[10px] text-slate-400 truncate max-w-[130px]">
               {ticket.security_hash ? `${ticket.security_hash.substring(0, 16)}...` : 'VERIFIED'}
             </span>
           </div>

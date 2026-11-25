@@ -315,6 +315,41 @@
     "security_seal": "Official certified ticket with cryptographic hash",
     "gate_entry_notice": "Please present this digital ticket or printed copy at the entrance gate on event day."
   },
+  "scanner": {
+    "title": "Gate Check-In & Ticket Scanner",
+    "subtitle": "Real-time encrypted digital ticket validation and attendance tracking",
+    "camera_mode": "Camera Scanner",
+    "manual_mode": "Manual Input",
+    "start_camera": "Start Camera",
+    "stop_camera": "Stop Camera",
+    "camera_permission": "Please grant camera permission to scan QR codes",
+    "camera_not_found": "No camera device detected on this system",
+    "camera_hint": "Point camera towards attendee's QR code",
+    "ticket_code_placeholder": "Enter ticket code (e.g. TKT-HT-2026-XXXX)",
+    "verify_button": "Validate & Confirm Check-in",
+    "checking": "Verifying & locking entry...",
+    "select_event": "Filter by Event (Optional)",
+    "all_events": "All Events (General Gate)",
+    "kpis": {
+      "issued": "Total Issued",
+      "attended": "Checked In",
+      "remaining": "Pending Arrival",
+      "rate": "Attendance Rate"
+    },
+    "history_title": "Recent Gate Scans",
+    "history_empty": "No tickets checked in during this session yet.",
+    "status": {
+      "success": "Entry Authorized & Confirmed",
+      "duplicate": "Warning: Ticket Already Used!",
+      "duplicate_desc": "This ticket was already checked in at:",
+      "invalid": "Ticket Cancelled or Invalid",
+      "wrong_event": "Ticket is for a different event",
+      "not_found": "Ticket code not found",
+      "first_scan_at": "First Check-in At",
+      "gatekeeper": "Scanned By"
+    },
+    "audio_feedback": "Audio Feedback"
+  },
   "states": {
     "loading": "Loading...",
     "error": "An error occurred while executing operation",

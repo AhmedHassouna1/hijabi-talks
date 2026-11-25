@@ -22,6 +22,7 @@ class Ticket extends Model
         'status',
         'security_hash',
         'used_at',
+        'checked_in_by',
     ];
 
     protected $casts = [
@@ -86,5 +87,21 @@ class Ticket extends Model
     public function isValid(): bool
     {
         return $this->status === TicketStatus::VALID;
+    }
+
+    /**
+     * User who checked in this ticket.
+     */
+    public function checkedInBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'checked_in_by');
+    }
+
+    /**
+     * Check-in scan audit history.
+     */
+    public function checkins(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(TicketCheckin::class);
     }
 }
