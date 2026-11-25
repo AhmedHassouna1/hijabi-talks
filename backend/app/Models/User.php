@@ -109,4 +109,30 @@ class User extends Authenticatable
 
         return false;
     }
+
+    /**
+     * Team profile with operational details.
+     */
+    public function teamProfile(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(TeamProfile::class);
+    }
+
+    /**
+     * Events this team member is assigned to.
+     */
+    public function assignedEvents(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Event::class, 'event_team_members')
+            ->withPivot(['role_in_event', 'notes', 'assigned_by', 'assigned_at'])
+            ->withTimestamps();
+    }
+
+    /**
+     * Event team assignment pivot records.
+     */
+    public function eventTeamMembers(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EventTeamMember::class);
+    }
 }

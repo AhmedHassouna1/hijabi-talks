@@ -31,6 +31,7 @@ import { ContactMessagesView } from './views/admin/cms/ContactMessagesView'
 import { AdminEventsListView } from './views/admin/events/AdminEventsListView'
 import { AdminBookingsListView } from './views/admin/bookings/AdminBookingsListView'
 import { AdminPaymentsListView } from './views/admin/payments/AdminPaymentsListView'
+import { AdminTeamListView } from './views/admin/team/AdminTeamListView'
 
 // Checkout Views
 import { CheckoutSuccessView } from './views/checkout/CheckoutSuccessView'
@@ -110,6 +111,16 @@ export default function App() {
                   element={
                     <RoleGuard allowedRoles="admin">
                       <AdminPaymentsListView />
+                    </RoleGuard>
+                  }
+                />
+
+                {/* Admin Team & Staff Management */}
+                <Route
+                  path="/admin/team"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <AdminTeamListView />
                     </RoleGuard>
                   }
                 />

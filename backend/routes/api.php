@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\Admin\AdminCmsController;
 use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\AdminEventController;
 use App\Http\Controllers\Api\V1\Admin\AdminPaymentController;
+use App\Http\Controllers\Api\V1\Admin\AdminTeamController;
 use App\Http\Controllers\Api\V1\Admin\AdminTicketTierController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Api\V1\Public\CmsController;
 use App\Http\Controllers\Api\V1\Public\EventController;
 use App\Http\Controllers\Api\V1\Public\StripeWebhookController;
 use App\Http\Controllers\Api\V1\System\UiConfigController;
+use App\Http\Controllers\Api\V1\Team\TeamWorkspaceController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -115,6 +117,9 @@ Route::prefix('v1')->group(function () {
             // Ticket Tiers for event
             Route::get('/{event}/ticket-tiers', [AdminTicketTierController::class, 'index']);
             Route::post('/{event}/ticket-tiers', [AdminTicketTierController::class, 'store']);
+
+            // Event Team Assignments
+            Route::get('/{event}/team', [AdminTeamController::class, 'eventTeam']);
         });
 
         // Admin Ticket Tier Actions
@@ -137,8 +142,24 @@ Route::prefix('v1')->group(function () {
             Route::post('/{payment}/refund', [AdminPaymentController::class, 'refund']);
         });
 
-        // Team & Admin workspace preview
-        Route::middleware('role:admin,team_member')->get('/team/tasks-preview', [AdminDashboardController::class, 'teamPreview']);
+        // Admin Team & Cadre Management
+        Route::middleware('role:admin')->prefix('admin/team')->group(function () {
+            Route::get('/', [AdminTeamController::class, 'index']);
+            Route::post('/', [AdminTeamController::class, 'store']);
+            Route::get('/stats', [AdminTeamController::class, 'stats']);
+            Route::get('/{user}', [AdminTeamController::class, 'show']);
+            Route::put('/{user}', [AdminTeamController::class, 'update']);
+            Route::delete('/{user}', [AdminTeamController::class, 'destroy']);
+            Route::post('/{user}/assign-event', [AdminTeamController::class, 'assignEvent']);
+            Route::delete('/{user}/events/{event}', [AdminTeamController::class, 'unassignEvent']);
+        });
+
+        // Team & Admin workspace
+        Route::middleware('role:admin,team_member')->prefix('team')->group(function () {
+            Route::get('/tasks-preview', [AdminDashboardController::class, 'teamPreview']);
+            Route::get('/my-profile', [TeamWorkspaceController::class, 'myProfile']);
+            Route::get('/my-events', [TeamWorkspaceController::class, 'myEvents']);
+        });
 
         // Gate QR Ticket Check-in & Attendance Validation (Admin & Team Members)
         Route::middleware('role:admin,team_member')->prefix('checkin')->group(function () {

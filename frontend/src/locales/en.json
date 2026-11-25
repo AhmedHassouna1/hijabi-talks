@@ -350,6 +350,53 @@
     },
     "audio_feedback": "Audio Feedback"
   },
+  "team": {
+    "title": "Team & Organization Management",
+    "subtitle": "Manage staff, field personnel, operational roles, and event assignments",
+    "add_member": "Add Team Member",
+    "edit_member": "Edit Team Member",
+    "member_details": "Member Profile & Assignments",
+    "assign_event": "Assign to Event",
+    "unassign_confirm": "Are you sure you want to unassign this member from this event?",
+    "kpis": {
+      "total_members": "Total Team",
+      "active_members": "Active Members",
+      "leads_count": "Team Leads",
+      "total_assignments": "Active Assignments"
+    },
+    "departments": {
+      "title": "Department",
+      "all": "All Departments",
+      "operations": "Operations & Event Flow",
+      "media": "Media & Documentation",
+      "reception": "Reception & Gate Check-in",
+      "marketing": "Marketing & PR",
+      "logistics": "Logistics & Support"
+    },
+    "fields": {
+      "name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "password": "Password (Optional)",
+      "job_title_ar": "Job Title (Arabic)",
+      "job_title_en": "Job Title (English)",
+      "department": "Department",
+      "bio": "Bio / Experience",
+      "emergency_contact": "Emergency Contact",
+      "is_lead": "Team Lead / Supervisor",
+      "role_in_event": "Role in Event (e.g. Gate Supervisor)",
+      "notes": "Operational Notes",
+      "assigned_events": "Assigned Events",
+      "no_assigned_events": "No events currently assigned to this member."
+    },
+    "messages": {
+      "created": "Team member added successfully",
+      "updated": "Team member updated successfully",
+      "deleted": "Team member removed successfully",
+      "assigned": "Member assigned to event successfully",
+      "unassigned": "Member unassigned from event successfully"
+    }
+  },
   "states": {
     "loading": "Loading...",
     "error": "An error occurred while executing operation",

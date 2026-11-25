@@ -203,4 +203,22 @@ class Event extends Model
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->address_en) ? $this->address_en : $this->address_ar;
     }
+
+    /**
+     * Team members assigned to this event.
+     */
+    public function teamMembers(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'event_team_members')
+            ->withPivot(['role_in_event', 'notes', 'assigned_by', 'assigned_at'])
+            ->withTimestamps();
+    }
+
+    /**
+     * Event team member pivot records.
+     */
+    public function eventTeamMembers(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EventTeamMember::class);
+    }
 }
