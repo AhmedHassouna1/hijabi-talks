@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'stripe' => [
+        'key' => env('STRIPE_KEY', 'pk_test_sample_key_12345'),
+        'secret' => env('STRIPE_SECRET', 'sk_test_sample_secret_12345'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET', 'whsec_sample_secret_12345'),
+    ],
+
 ];

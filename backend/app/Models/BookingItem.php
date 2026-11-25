@@ -41,4 +41,12 @@ class BookingItem extends Model
     {
         return $this->belongsTo(TicketTier::class);
     }
+
+    /**
+     * Issued tickets for this booking item.
+     */
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
 }

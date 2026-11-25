@@ -16,13 +16,15 @@ import {
   ChevronRight,
   AlertCircle,
   Printer,
-  Sparkles,
+  ShieldCheck,
+  CreditCard,
 } from 'lucide-react'
 import { useLanguage } from '../../context/LanguageContext'
 import { Button } from '../../components/common/Button'
 import { Badge } from '../../components/common/Badge'
 import { Skeleton } from '../../components/common/Skeleton'
 import { bookingsService } from '../../api/bookings'
+import { checkoutService } from '../../api/checkout'
 import type { Booking } from '../../types/bookings'
 
 export const BookingSummaryView: React.FC = () => {
@@ -36,6 +38,21 @@ export const BookingSummaryView: React.FC = () => {
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [timeLeft, setTimeLeft] = useState<string>('')
+  const [checkingOut, setCheckingOut] = useState(false)
+
+  const handleProceedToPayment = async () => {
+    if (!booking) return
+    setCheckingOut(true)
+    try {
+      const session = await checkoutService.createSession(booking.booking_number)
+      if (session.checkout_url) {
+        window.location.href = session.checkout_url
+      }
+    } catch (err: any) {
+      alert(err.response?.data?.message || err.message || 'Failed to initiate checkout')
+      setCheckingOut(false)
+    }
+  }
 
   useEffect(() => {
     if (!bookingNumber) return
@@ -280,18 +297,47 @@ export const BookingSummaryView: React.FC = () => {
             </div>
           </div>
 
-          {/* Phase 7 Bridge Notice */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200/60 text-slate-700 text-xs flex items-start gap-3">
-            <Sparkles className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
-            <div className="leading-relaxed">
-              <span className="font-bold text-rose-900 block mb-0.5">
-                {isRtl ? 'المرحلة القادمة (المرحلة 7): الدفع الإلكتروني وإصدار التذاكر' : 'Next: Online Payment & E-Tickets (Phase 7)'}
-              </span>
-              {isRtl
-                ? 'تم تسجيل وحجز مقاعدك بنجاح في النظام كحجز مبدئي. بوابة الدفع الإلكتروني عبر Stripe وإصدار التذاكر المشفرة برمز QR سيتم تفعيلها رسمياً في المرحلة السابعة.'
-                : 'Your seats are successfully reserved in the system. Stripe checkout and QR-coded digital tickets will be enabled in Phase 7.'}
+          {/* Payment Action Box */}
+          {isPending && (
+            <div className="p-6 rounded-3xl bg-gradient-to-r from-rose-900 to-rose-950 text-white space-y-4 shadow-xl">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">
+                    <CreditCard className="w-5 h-5 text-amber-300" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-sm sm:text-base">{t('checkout.title')}</h4>
+                    <p className="text-xs text-rose-200">{t('booking.hold_notice')}</p>
+                  </div>
+                </div>
+
+                <div className="text-end">
+                  <div className="text-[11px] text-rose-200">{t('booking.total_amount')}</div>
+                  <div className="text-xl font-black text-amber-300">${booking.total_amount.toFixed(2)}</div>
+                </div>
+              </div>
+
+              <Button
+                variant="primary"
+                size="md"
+                onClick={handleProceedToPayment}
+                disabled={checkingOut}
+                className="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-2xl py-3.5 shadow-lg border-0 text-sm"
+              >
+                <ShieldCheck className="w-4 h-4 me-2 text-slate-900" />
+                <span>{checkingOut ? t('checkout.processing') : t('checkout.pay_now')}</span>
+              </Button>
             </div>
-          </div>
+          )}
+
+          {isConfirmed && (
+            <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                <span>{isRtl ? 'تم سداد الحجز بالكامل وإصدار التذاكر الإلكترونية الخاصة بك بنجاح.' : 'Your reservation has been fully paid and digital tickets issued.'}</span>
+              </div>
+            </div>
+          )}
         </div>
       </motion.div>
     </div>

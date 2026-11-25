@@ -54,6 +54,14 @@ class TicketTier extends Model
     }
 
     /**
+     * Issued tickets for this tier.
+     */
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    /**
      * Calculate number of reserved/booked seats (confirmed or pending non-expired).
      */
     public function getReservedCountAttribute(): int

@@ -30,6 +30,12 @@ import { PartnersManagementView } from './views/admin/cms/PartnersManagementView
 import { ContactMessagesView } from './views/admin/cms/ContactMessagesView'
 import { AdminEventsListView } from './views/admin/events/AdminEventsListView'
 import { AdminBookingsListView } from './views/admin/bookings/AdminBookingsListView'
+import { AdminPaymentsListView } from './views/admin/payments/AdminPaymentsListView'
+
+// Checkout Views
+import { CheckoutSuccessView } from './views/checkout/CheckoutSuccessView'
+import { CheckoutCancelView } from './views/checkout/CheckoutCancelView'
+import { MockStripeCheckoutView } from './views/checkout/MockStripeCheckoutView'
 
 export default function App() {
   return (
@@ -47,6 +53,9 @@ export default function App() {
                 <Route path="/events/:slug" element={<EventDetailsView />} />
                 <Route path="/events-archive" element={<EventsArchiveView />} />
                 <Route path="/bookings/:bookingNumber" element={<BookingSummaryView />} />
+                <Route path="/checkout/success" element={<CheckoutSuccessView />} />
+                <Route path="/checkout/cancel" element={<CheckoutCancelView />} />
+                <Route path="/checkout/mock-stripe" element={<MockStripeCheckoutView />} />
                 <Route path="/design-system" element={<DesignSystemView />} />
                 <Route path="/login" element={<LoginView />} />
                 <Route path="/register" element={<RegisterView />} />
@@ -88,6 +97,16 @@ export default function App() {
                   element={
                     <RoleGuard allowedRoles="admin">
                       <AdminBookingsListView />
+                    </RoleGuard>
+                  }
+                />
+
+                {/* Admin Payments & Transactions Ledger */}
+                <Route
+                  path="/admin/payments"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <AdminPaymentsListView />
                     </RoleGuard>
                   }
                 />

@@ -243,6 +243,26 @@
       "confirm_booking": "Manually Confirm",
       "cancel_booking": "Cancel & Release Seats",
       "empty": "No bookings recorded yet."
+    },
+    "payments": {
+      "title": "Payments & Transactions Ledger",
+      "subtitle": "Monitor Stripe cashflow, captured revenues, and process refunds",
+      "search_placeholder": "Search by booking #, transaction ID, customer...",
+      "stat_revenue": "Total Revenue",
+      "stat_succeeded": "Succeeded Transactions",
+      "stat_pending": "Processing",
+      "stat_failed": "Failed Transactions",
+      "stat_refunded": "Refunded Transactions",
+      "payment_id": "Payment ID",
+      "booking": "Linked Booking",
+      "amount": "Amount",
+      "method": "Payment Method",
+      "session_id": "Stripe Session ID",
+      "status": "Payment Status",
+      "date": "Date",
+      "refund_button": "Process Refund",
+      "confirm_refund": "Are you sure you want to refund this payment? Issued tickets will be automatically cancelled.",
+      "empty": "No payment transactions recorded yet."
     }
   },
   "booking": {
@@ -276,6 +296,24 @@
     "back_to_event": "Back to Event Details",
     "view_summary": "View Order Summary",
     "no_tiers": "No ticket tiers are currently available for this event."
+  },
+  "checkout": {
+    "title": "Electronic Payment Gateway",
+    "pay_now": "Proceed to Secure Stripe Checkout",
+    "processing": "Preparing secure payment session...",
+    "verifying": "Verifying payment confirmation & issuing tickets...",
+    "success_title": "Payment Confirmed & Tickets Issued!",
+    "success_desc": "Your payment has been verified and your official digital tickets have been generated.",
+    "cancel_title": "Payment Session Cancelled",
+    "cancel_desc": "No charges were made. Your seats are still held temporarily and you can retry before expiration.",
+    "retry_button": "Retry Payment",
+    "view_tickets": "View Digital Tickets",
+    "digital_tickets": "Official Digital Tickets",
+    "ticket_code": "Ticket Code",
+    "attendee": "Attendee",
+    "print_tickets": "Print Tickets",
+    "security_seal": "Official certified ticket with cryptographic hash",
+    "gate_entry_notice": "Please present this digital ticket or printed copy at the entrance gate on event day."
   },
   "states": {
     "loading": "Loading...",

@@ -4,13 +4,16 @@ use App\Http\Controllers\Api\V1\Admin\AdminBookingController;
 use App\Http\Controllers\Api\V1\Admin\AdminCmsController;
 use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\AdminEventController;
+use App\Http\Controllers\Api\V1\Admin\AdminPaymentController;
 use App\Http\Controllers\Api\V1\Admin\AdminTicketTierController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\Public\BookingController;
+use App\Http\Controllers\Api\V1\Public\CheckoutController;
 use App\Http\Controllers\Api\V1\Public\CmsController;
 use App\Http\Controllers\Api\V1\Public\EventController;
+use App\Http\Controllers\Api\V1\Public\StripeWebhookController;
 use App\Http\Controllers\Api\V1\System\UiConfigController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,7 +51,18 @@ Route::prefix('v1')->group(function () {
         Route::get('/{booking_number}', [BookingController::class, 'show']);
     });
 
-    // 5. Public Authentication Endpoints
+    // 5. Checkout & Digital Tickets Endpoints
+    Route::prefix('checkout')->group(function () {
+        Route::post('/session', [CheckoutController::class, 'createSession']);
+        Route::get('/verify/{sessionId}', [CheckoutController::class, 'verifySession']);
+        Route::post('/mock-complete', [CheckoutController::class, 'mockComplete']);
+    });
+    Route::get('/tickets/{ticketCode}', [CheckoutController::class, 'ticket']);
+
+    // 6. Stripe Webhooks Endpoint
+    Route::post('/webhooks/stripe', [StripeWebhookController::class, 'handle']);
+
+    // 7. Public Authentication Endpoints
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register']);
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
@@ -113,6 +127,13 @@ Route::prefix('v1')->group(function () {
             Route::get('/', [AdminBookingController::class, 'index']);
             Route::get('/{booking}', [AdminBookingController::class, 'show']);
             Route::patch('/{booking}/status', [AdminBookingController::class, 'updateStatus']);
+        });
+
+        // Admin Payments Ledger
+        Route::middleware('role:admin')->prefix('admin/payments')->group(function () {
+            Route::get('/', [AdminPaymentController::class, 'index']);
+            Route::get('/{payment}', [AdminPaymentController::class, 'show']);
+            Route::post('/{payment}/refund', [AdminPaymentController::class, 'refund']);
         });
 
         // Team & Admin workspace preview

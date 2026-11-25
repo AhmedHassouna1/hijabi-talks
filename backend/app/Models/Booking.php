@@ -83,6 +83,22 @@ class Booking extends Model
     }
 
     /**
+     * Associated payment transactions.
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /**
+     * Issued tickets for this booking.
+     */
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    /**
      * Check if pending booking has expired.
      */
     public function getIsExpiredAttribute(): bool
