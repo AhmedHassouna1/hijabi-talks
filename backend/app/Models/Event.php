@@ -90,6 +90,22 @@ class Event extends Model
     }
 
     /**
+     * Event ticket tiers relationship.
+     */
+    public function ticketTiers(): HasMany
+    {
+        return $this->hasMany(TicketTier::class)->orderBy('sort_order');
+    }
+
+    /**
+     * Event bookings relationship.
+     */
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    /**
      * Event creator.
      */
     public function creator(): BelongsTo

@@ -59,5 +59,8 @@ class DatabaseSeeder extends Seeder
 
         // 5. Seed Events, Schedules & Media
         $this->call(EventsSeeder::class);
+
+        // 6. Seed Ticket Tiers & Sample Bookings
+        $this->call(TicketTiersSeeder::class);
     }
 }

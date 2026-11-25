@@ -16,6 +16,7 @@ import { ContactView } from './views/contact/ContactView'
 import { EventsListView } from './views/events/EventsListView'
 import { EventDetailsView } from './views/events/EventDetailsView'
 import { EventsArchiveView } from './views/events/EventsArchiveView'
+import { BookingSummaryView } from './views/events/BookingSummaryView'
 import { LoginView } from './views/auth/LoginView'
 import { RegisterView } from './views/auth/RegisterView'
 import { ForgotPasswordView } from './views/auth/ForgotPasswordView'
@@ -28,6 +29,7 @@ import { CmsSettingsView } from './views/admin/cms/CmsSettingsView'
 import { PartnersManagementView } from './views/admin/cms/PartnersManagementView'
 import { ContactMessagesView } from './views/admin/cms/ContactMessagesView'
 import { AdminEventsListView } from './views/admin/events/AdminEventsListView'
+import { AdminBookingsListView } from './views/admin/bookings/AdminBookingsListView'
 
 export default function App() {
   return (
@@ -44,6 +46,7 @@ export default function App() {
                 <Route path="/events" element={<EventsListView />} />
                 <Route path="/events/:slug" element={<EventDetailsView />} />
                 <Route path="/events-archive" element={<EventsArchiveView />} />
+                <Route path="/bookings/:bookingNumber" element={<BookingSummaryView />} />
                 <Route path="/design-system" element={<DesignSystemView />} />
                 <Route path="/login" element={<LoginView />} />
                 <Route path="/register" element={<RegisterView />} />
@@ -67,6 +70,24 @@ export default function App() {
                   element={
                     <RoleGuard allowedRoles="admin">
                       <AdminEventsListView />
+                    </RoleGuard>
+                  }
+                />
+
+                {/* Admin Bookings & Tickets Management */}
+                <Route
+                  path="/admin/bookings"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <AdminBookingsListView />
+                    </RoleGuard>
+                  }
+                />
+                <Route
+                  path="/admin/tickets"
+                  element={
+                    <RoleGuard allowedRoles="admin">
+                      <AdminBookingsListView />
                     </RoleGuard>
                   }
                 />

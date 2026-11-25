@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
   Calendar,
   MapPin,
@@ -20,26 +20,36 @@ import { Badge } from '../../components/common/Badge'
 import { Tabs } from '../../components/common/Tabs'
 import { Skeleton } from '../../components/common/Skeleton'
 import { eventsService } from '../../api/events'
+import { bookingsService } from '../../api/bookings'
+import { BookingWizardModal } from './BookingWizardModal'
 import type { Event, EventSchedule } from '../../types/events'
+import type { TicketTier, Booking } from '../../types/bookings'
 
 export const EventDetailsView: React.FC = () => {
   const { slug } = useParams<{ slug: string }>()
+  const navigate = useNavigate()
   const { t, language } = useLanguage()
   const isRtl = language === 'ar'
   const BackIcon = isRtl ? ChevronRight : ChevronLeft
 
   const [event, setEvent] = useState<Event | null>(null)
+  const [tiers, setTiers] = useState<TicketTier[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
   const [activeTab, setActiveTab] = useState<string>('about')
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState<boolean>(false)
 
   const loadEvent = useCallback(async () => {
     if (!slug) return
     setLoading(true)
     setError(null)
     try {
-      const data = await eventsService.getEventBySlug(slug, language)
-      setEvent(data)
+      const [eventData, tiersData] = await Promise.all([
+        eventsService.getEventBySlug(slug, language),
+        bookingsService.getEventTicketTiers(slug, language).catch(() => []),
+      ])
+      setEvent(eventData)
+      setTiers(tiersData)
     } catch (err: any) {
       setError(err.message || 'Event not found')
     } finally {
@@ -341,25 +351,72 @@ export const EventDetailsView: React.FC = () => {
             )}
 
             {/* Reserve Ticket CTA Box */}
-            <div className="bg-gradient-to-br from-rose-700 to-rose-900 text-white rounded-2xl p-5 space-y-3 shadow-lg shadow-rose-900/10">
-              <div className="flex items-center gap-2 font-bold text-sm">
-                <Ticket className="w-4 h-4 text-rose-200" />
-                <span>{t('events.book_now')}</span>
+            <div className="bg-gradient-to-br from-rose-700 via-rose-800 to-rose-950 text-white rounded-3xl p-6 space-y-4 shadow-xl shadow-rose-900/15 border border-rose-600/30">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 font-bold text-sm">
+                  <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center">
+                    <Ticket className="w-4 h-4 text-amber-300" />
+                  </div>
+                  <span>{t('booking.title')}</span>
+                </div>
+                {tiers.length > 0 && (
+                  <Badge variant="warning" className="font-mono text-xs">
+                    {tiers.filter((t) => !t.is_sold_out).length} {isRtl ? 'فئات متاحة' : 'tiers open'}
+                  </Badge>
+                )}
               </div>
-              <p className="text-xs text-rose-100 leading-relaxed">
-                {t('events.tickets_coming_soon')}
-              </p>
-              <Button
-                variant="secondary"
-                size="md"
-                className="w-full justify-center rounded-xl font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 border-0"
-              >
-                <span>{isRtl ? 'حجز التذكرة (قريباً في المرحلة 6)' : 'Reserve Ticket (Phase 6)'}</span>
-              </Button>
+
+              {tiers.length > 0 ? (
+                <div className="space-y-3 pt-1">
+                  <div className="space-y-1.5">
+                    {tiers.slice(0, 3).map((tier) => (
+                      <div
+                        key={tier.id}
+                        className="flex items-center justify-between text-xs bg-black/20 px-3 py-2 rounded-xl backdrop-blur-xs"
+                      >
+                        <span className="font-medium text-rose-100 truncate max-w-[140px]">{tier.name}</span>
+                        <span className="font-bold text-amber-300">
+                          {tier.price === 0 ? t('booking.free') : `$${tier.price}`}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => setIsBookingModalOpen(true)}
+                    className="w-full justify-center rounded-2xl font-bold bg-amber-400 hover:bg-amber-500 text-slate-950 border-0 shadow-md py-3 text-sm"
+                  >
+                    <Ticket className="w-4 h-4 me-1.5" />
+                    <span>{t('booking.reserve_seats')}</span>
+                  </Button>
+                </div>
+              ) : (
+                <div className="text-center py-2 space-y-3">
+                  <p className="text-xs text-rose-200 leading-relaxed">
+                    {t('booking.no_tiers')}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Booking Wizard Modal */}
+      {event && (
+        <BookingWizardModal
+          isOpen={isBookingModalOpen}
+          onClose={() => setIsBookingModalOpen(false)}
+          event={event}
+          tiers={tiers}
+          onSuccess={(booking: Booking) => {
+            setIsBookingModalOpen(false)
+            navigate(`/bookings/${booking.booking_number}`)
+          }}
+        />
+      )}
     </div>
   )
 }

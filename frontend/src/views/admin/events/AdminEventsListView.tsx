@@ -7,6 +7,7 @@ import {
   Search,
   Sparkles,
   Eye,
+  Ticket,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../context/LanguageContext'
@@ -19,6 +20,7 @@ import { Badge } from '../../../components/common/Badge'
 import { eventsService } from '../../../api/events'
 import { EventEditorModal } from './EventEditorModal'
 import { EventScheduleModal } from './EventScheduleModal'
+import { EventTicketTiersModal } from './EventTicketTiersModal'
 import type { Event, EventStatus } from '../../../types/events'
 
 export const AdminEventsListView: React.FC = () => {
@@ -44,6 +46,7 @@ export const AdminEventsListView: React.FC = () => {
   // Modals state
   const [editorModalOpen, setEditorModalOpen] = useState<boolean>(false)
   const [scheduleModalOpen, setScheduleModalOpen] = useState<boolean>(false)
+  const [tiersModalOpen, setTiersModalOpen] = useState<boolean>(false)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
 
   const loadEvents = useCallback(async () => {
@@ -190,6 +193,19 @@ export const AdminEventsListView: React.FC = () => {
               <Eye className="w-3.5 h-3.5" />
             </Button>
           </Link>
+
+          <Button
+            size="sm"
+            variant="outline"
+            className="p-1.5 h-auto rounded-lg text-emerald-700 hover:bg-emerald-50 hover:border-emerald-200"
+            title={t('admin.tickets.title')}
+            onClick={() => {
+              setSelectedEvent(item)
+              setTiersModalOpen(true)
+            }}
+          >
+            <Ticket className="w-3.5 h-3.5" />
+          </Button>
 
           <Button
             size="sm"
@@ -344,6 +360,12 @@ export const AdminEventsListView: React.FC = () => {
         onClose={() => setScheduleModalOpen(false)}
         event={selectedEvent}
         onScheduleUpdated={loadEvents}
+      />
+
+      <EventTicketTiersModal
+        isOpen={tiersModalOpen}
+        onClose={() => setTiersModalOpen(false)}
+        event={selectedEvent}
       />
     </div>
   )

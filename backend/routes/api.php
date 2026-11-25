@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AdminBookingController;
 use App\Http\Controllers\Api\V1\Admin\AdminCmsController;
 use App\Http\Controllers\Api\V1\Admin\AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\AdminEventController;
+use App\Http\Controllers\Api\V1\Admin\AdminTicketTierController;
 use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PasswordResetController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\Public\BookingController;
 use App\Http\Controllers\Api\V1\Public\CmsController;
 use App\Http\Controllers\Api\V1\Public\EventController;
 use App\Http\Controllers\Api\V1\System\UiConfigController;
@@ -36,9 +39,16 @@ Route::prefix('v1')->group(function () {
         Route::get('/featured', [EventController::class, 'featured']);
         Route::get('/archive', [EventController::class, 'archive']);
         Route::get('/{slug}', [EventController::class, 'show']);
+        Route::get('/{slug}/ticket-tiers', [BookingController::class, 'ticketTiers']);
     });
 
-    // 4. Public Authentication Endpoints
+    // 4. Public Bookings Endpoints
+    Route::prefix('bookings')->group(function () {
+        Route::post('/', [BookingController::class, 'store']);
+        Route::get('/{booking_number}', [BookingController::class, 'show']);
+    });
+
+    // 5. Public Authentication Endpoints
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register']);
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
@@ -86,6 +96,23 @@ Route::prefix('v1')->group(function () {
             Route::post('/{event}/schedules', [AdminEventController::class, 'storeSchedule']);
             Route::delete('/schedules/{schedule}', [AdminEventController::class, 'destroySchedule']);
             Route::patch('/{event}/status', [AdminEventController::class, 'updateStatus']);
+
+            // Ticket Tiers for event
+            Route::get('/{event}/ticket-tiers', [AdminTicketTierController::class, 'index']);
+            Route::post('/{event}/ticket-tiers', [AdminTicketTierController::class, 'store']);
+        });
+
+        // Admin Ticket Tier Actions
+        Route::middleware('role:admin')->prefix('admin/ticket-tiers')->group(function () {
+            Route::put('/{tier}', [AdminTicketTierController::class, 'update']);
+            Route::delete('/{tier}', [AdminTicketTierController::class, 'destroy']);
+        });
+
+        // Admin Bookings Management
+        Route::middleware('role:admin')->prefix('admin/bookings')->group(function () {
+            Route::get('/', [AdminBookingController::class, 'index']);
+            Route::get('/{booking}', [AdminBookingController::class, 'show']);
+            Route::patch('/{booking}/status', [AdminBookingController::class, 'updateStatus']);
         });
 
         // Team & Admin workspace preview
