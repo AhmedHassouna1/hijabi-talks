@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../../../context/LanguageContext'
 import { Button } from '../../../components/common/Button'
+import { Select } from '../../../components/common/Select'
 import { teamApi } from '../../../api/team'
 import type { TeamDepartment, TeamMember } from '../../../types/team'
 
@@ -84,7 +85,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
 
     try {
       if (member) {
-        // Update member
+
         await teamApi.updateTeamMember(member.id, {
           name,
           email,
@@ -100,7 +101,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
           is_lead: isLead,
         })
       } else {
-        // Create member
+
         await teamApi.createTeamMember({
           name,
           email,
@@ -144,7 +145,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
           exit={{ opacity: 0, scale: 0.95 }}
           className="relative bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-2xl overflow-hidden my-8"
         >
-          {/* Header */}
+
           <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
@@ -167,7 +168,6 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
             </button>
           </div>
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
             {error && (
               <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-800 flex items-center gap-2">
@@ -176,7 +176,6 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
               </div>
             )}
 
-            {/* Basic Info */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
@@ -238,23 +237,20 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
               </div>
             </div>
 
-            {/* Department & Operational Titles */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700">
                   {t('team.fields.department')} *
                 </label>
-                <select
+                <Select
+                  size="sm"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value as TeamDepartment)}
-                  className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-                >
-                  {departmentOptions.map((opt) => (
-                    <option key={opt.id} value={opt.id}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
+                  options={departmentOptions.map((opt) => ({
+                    value: opt.id,
+                    label: opt.label,
+                  }))}
+                />
               </div>
 
               <div className="space-y-1">
@@ -286,7 +282,6 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
               </div>
             </div>
 
-            {/* Bio & Emergency Contact */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700">
@@ -305,14 +300,15 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                 <label className="text-xs font-bold text-slate-700">
                   {isRtl ? 'حالة الحساب' : 'Account Status'}
                 </label>
-                <select
+                <Select
+                  size="sm"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as 'active' | 'suspended')}
-                  className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-                >
-                  <option value="active">{isRtl ? 'نشط (Active)' : 'Active'}</option>
-                  <option value="suspended">{isRtl ? 'معطل (Suspended)' : 'Suspended'}</option>
-                </select>
+                  options={[
+                    { value: 'active', label: isRtl ? 'نشط (Active)' : 'Active' },
+                    { value: 'suspended', label: isRtl ? 'معطل (Suspended)' : 'Suspended' },
+                  ]}
+                />
               </div>
             </div>
 
@@ -329,7 +325,6 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
               />
             </div>
 
-            {/* Team Lead Checkbox */}
             <div className="flex items-center gap-2 p-3 bg-amber-50/60 border border-amber-200/80 rounded-2xl">
               <input
                 type="checkbox"
@@ -344,7 +339,6 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
               </label>
             </div>
 
-            {/* Action Buttons */}
             <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
               <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
                 {t('states.cancel')}

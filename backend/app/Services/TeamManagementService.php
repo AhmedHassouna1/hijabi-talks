@@ -18,15 +18,12 @@ use InvalidArgumentException;
 
 class TeamManagementService
 {
-    /**
-     * Get paginated team members with filters.
-     */
+
     public function listTeamMembers(array $filters = [], int $perPage = 15): LengthAwarePaginator
     {
         $query = User::with(['teamProfile', 'assignedEvents'])
             ->whereIn('role', [UserRole::TeamMember, UserRole::Admin]);
 
-        // Search by name, email, or phone
         if (! empty($filters['search'])) {
             $search = trim($filters['search']);
             $query->where(function ($q) use ($search) {
@@ -36,7 +33,6 @@ class TeamManagementService
             });
         }
 
-        // Filter by operational department
         if (! empty($filters['department'])) {
             $department = $filters['department'];
             $query->whereHas('teamProfile', function ($q) use ($department) {
@@ -44,12 +40,10 @@ class TeamManagementService
             });
         }
 
-        // Filter by active status
         if (! empty($filters['status'])) {
             $query->where('status', $filters['status']);
         }
 
-        // Filter by leadership role
         if (isset($filters['is_lead'])) {
             $isLead = filter_var($filters['is_lead'], FILTER_VALIDATE_BOOLEAN);
             $query->whereHas('teamProfile', function ($q) use ($isLead) {
@@ -57,7 +51,6 @@ class TeamManagementService
             });
         }
 
-        // Filter by assigned event
         if (! empty($filters['event_id'])) {
             $eventId = (int) $filters['event_id'];
             $query->whereHas('assignedEvents', function ($q) use ($eventId) {
@@ -68,9 +61,6 @@ class TeamManagementService
         return $query->latest('id')->paginate($perPage);
     }
 
-    /**
-     * Create a new team member and initialize profile and assignments.
-     */
     public function createMember(array $userData, array $profileData, array $eventAssignments = [], ?User $creator = null): User
     {
         return DB::transaction(function () use ($userData, $profileData, $eventAssignments, $creator) {
@@ -88,7 +78,6 @@ class TeamManagementService
                 'avatar' => $userData['avatar'] ?? null,
             ]);
 
-            // Create team profile
             $user->teamProfile()->create([
                 'job_title_ar' => $profileData['job_title_ar'] ?? 'عضو فريق العمل',
                 'job_title_en' => $profileData['job_title_en'] ?? 'Team Member',
@@ -99,7 +88,6 @@ class TeamManagementService
                 'is_lead' => $profileData['is_lead'] ?? false,
             ]);
 
-            // Process optional initial event assignments
             foreach ($eventAssignments as $assignment) {
                 if (! empty($assignment['event_id'])) {
                     EventTeamMember::updateOrCreate(
@@ -121,9 +109,6 @@ class TeamManagementService
         });
     }
 
-    /**
-     * Update an existing team member and profile.
-     */
     public function updateMember(User $user, array $userData, array $profileData): User
     {
         return DB::transaction(function () use ($user, $userData, $profileData) {
@@ -144,7 +129,6 @@ class TeamManagementService
 
             $user->update($userUpdates);
 
-            // Update or create team profile
             if ($user->teamProfile) {
                 $user->teamProfile->update([
                     'job_title_ar' => $profileData['job_title_ar'] ?? $user->teamProfile->job_title_ar,
@@ -171,9 +155,6 @@ class TeamManagementService
         });
     }
 
-    /**
-     * Assign team member to an event with specific role title.
-     */
     public function assignMemberToEvent(
         User $user,
         Event $event,
@@ -199,17 +180,11 @@ class TeamManagementService
         );
     }
 
-    /**
-     * Remove team member from an event.
-     */
     public function unassignMemberFromEvent(User $user, Event $event): bool
     {
         return (bool) $user->assignedEvents()->detach($event->id);
     }
 
-    /**
-     * Get team members assigned to a specific event.
-     */
     public function getEventTeam(Event $event): Collection
     {
         return EventTeamMember::with(['user.teamProfile'])
@@ -217,9 +192,6 @@ class TeamManagementService
             ->get();
     }
 
-    /**
-     * Get events assigned to a specific team member.
-     */
     public function getMemberEvents(User $user): Collection
     {
         return $user->assignedEvents()
@@ -228,9 +200,6 @@ class TeamManagementService
             ->get();
     }
 
-    /**
-     * Calculate global team management KPIs and distribution.
-     */
     public function getTeamStats(): array
     {
         $totalMembers = User::whereIn('role', [UserRole::TeamMember, UserRole::Admin])->count();

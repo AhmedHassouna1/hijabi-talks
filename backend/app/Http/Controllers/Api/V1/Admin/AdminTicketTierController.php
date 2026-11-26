@@ -15,9 +15,7 @@ use Illuminate\Validation\ValidationException;
 
 class AdminTicketTierController extends BaseApiController
 {
-    /**
-     * List all ticket tiers for a specific event.
-     */
+
     public function index(Event $event): JsonResponse
     {
         $tiers = $event->ticketTiers()
@@ -30,9 +28,6 @@ class AdminTicketTierController extends BaseApiController
         );
     }
 
-    /**
-     * Create a new ticket tier for an event.
-     */
     public function store(StoreTicketTierRequest $request, Event $event): JsonResponse
     {
         $tier = $event->ticketTiers()->create($request->validated());
@@ -44,9 +39,6 @@ class AdminTicketTierController extends BaseApiController
         );
     }
 
-    /**
-     * Update an existing ticket tier.
-     */
     public function update(UpdateTicketTierRequest $request, TicketTier $tier): JsonResponse
     {
         $tier->update($request->validated());
@@ -57,11 +49,6 @@ class AdminTicketTierController extends BaseApiController
         );
     }
 
-    /**
-     * Delete a ticket tier if no active bookings exist.
-     *
-     * @throws ValidationException
-     */
     public function destroy(TicketTier $tier): JsonResponse
     {
         $hasActiveBookings = BookingItem::where('ticket_tier_id', $tier->id)

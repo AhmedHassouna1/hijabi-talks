@@ -5,6 +5,7 @@ import { authService } from '../../api/auth'
 import { useLanguage } from '../../context/LanguageContext'
 import { Button } from '../../components/common/Button'
 import { Card } from '../../components/common/Card'
+import { BrandLogo } from '../../components/common/BrandLogo'
 import type { ApiError } from '../../types/api'
 
 export const ForgotPasswordView: React.FC = () => {
@@ -41,6 +42,9 @@ export const ForgotPasswordView: React.FC = () => {
 
   return (
     <div className="max-w-md w-full mx-auto px-4 py-8">
+      <div className="flex justify-center mb-5">
+        <BrandLogo variant="center" size="lg" alt={t('app.title')} className="h-24" />
+      </div>
       <Card
         title={t('auth.forgot_password_title')}
         subtitle={t('auth.forgot_password_subtitle')}

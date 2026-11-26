@@ -23,17 +23,11 @@ class EventMedia extends Model
         'display_order' => 'integer',
     ];
 
-    /**
-     * Parent event relationship.
-     */
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
     }
 
-    /**
-     * Localized caption.
-     */
     public function getLocalizedCaption(?string $locale = null): ?string
     {
         $locale = $locale ?: app()->getLocale();

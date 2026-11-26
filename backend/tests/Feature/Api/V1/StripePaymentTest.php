@@ -130,7 +130,7 @@ class StripePaymentTest extends TestCase
 
     public function test_checkout_session_creation_fails_for_expired_or_confirmed_booking(): void
     {
-        // 1. Expired booking
+
         $this->booking->update(['expires_at' => now()->subMinute()]);
 
         $response = $this->postJson('/api/v1/checkout/session', [
@@ -138,7 +138,6 @@ class StripePaymentTest extends TestCase
         ]);
         $response->assertStatus(422);
 
-        // 2. Confirmed booking
         $this->booking->update([
             'status' => BookingStatus::CONFIRMED,
             'expires_at' => null,
@@ -154,11 +153,9 @@ class StripePaymentTest extends TestCase
     {
         $payload = json_encode(['type' => 'checkout.session.completed']);
 
-        // Missing signature
         $this->postJson('/api/v1/webhooks/stripe', [], ['Stripe-Signature' => ''])
             ->assertStatus(400);
 
-        // Invalid signature
         $this->postJson('/api/v1/webhooks/stripe', [], ['Stripe-Signature' => 't=123,v1=invalid_hash'])
             ->assertStatus(400);
     }
@@ -211,18 +208,15 @@ class StripePaymentTest extends TestCase
         $response->assertStatus(200)
             ->assertJson(['received' => true]);
 
-        // Assert booking confirmed
         $this->assertEquals(BookingStatus::CONFIRMED, $this->booking->fresh()->status);
         $this->assertNull($this->booking->fresh()->expires_at);
 
-        // Assert payment succeeded
         $this->assertDatabaseHas('payments', [
             'stripe_session_id' => $sessionId,
             'status' => PaymentStatus::SUCCEEDED->value,
             'stripe_payment_intent_id' => 'pi_test_999',
         ]);
 
-        // Assert 2 tickets issued for the 2 quantities
         $this->assertEquals(2, Ticket::where('booking_id', $this->booking->id)->count());
         $this->assertDatabaseHas('tickets', [
             'booking_id' => $this->booking->id,
@@ -270,16 +264,13 @@ class StripePaymentTest extends TestCase
             'HTTP_STRIPE_SIGNATURE' => $signature,
         ];
 
-        // 1st delivery
         $this->call('POST', '/api/v1/webhooks/stripe', [], [], [], $headers, $rawBody)->assertStatus(200);
         $this->assertEquals(2, Ticket::where('booking_id', $this->booking->id)->count());
 
-        // 2nd delivery of the exact same event
         $res2 = $this->call('POST', '/api/v1/webhooks/stripe', [], [], [], $headers, $rawBody);
         $res2->assertStatus(200)
             ->assertJson(['received' => true, 'idempotent' => true]);
 
-        // Verify count remains strictly 2!
         $this->assertEquals(2, Ticket::where('booking_id', $this->booking->id)->count());
     }
 
@@ -303,14 +294,12 @@ class StripePaymentTest extends TestCase
             'status' => TicketStatus::VALID,
         ]);
 
-        // 1. Verify session
         $response = $this->getJson("/api/v1/checkout/verify/{$sessionId}");
         $response->assertStatus(200)
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.payment.stripe_session_id', $sessionId)
             ->assertJsonCount(1, 'data.tickets');
 
-        // 2. View ticket details by code
         $ticketRes = $this->getJson("/api/v1/tickets/{$ticket->ticket_code}");
         $ticketRes->assertStatus(200)
             ->assertJsonPath('success', true)
@@ -337,19 +326,16 @@ class StripePaymentTest extends TestCase
             'status' => TicketStatus::VALID,
         ]);
 
-        // 1. Guest/Visitor blocked
         $this->actingAs($this->visitor)
             ->getJson('/api/v1/admin/payments')
             ->assertStatus(403);
 
-        // 2. Admin lists payments
         $this->actingAs($this->admin)
             ->getJson('/api/v1/admin/payments')
             ->assertStatus(200)
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.stats.succeeded_count', 1);
 
-        // 3. Admin refunds payment
         $refundRes = $this->actingAs($this->admin)
             ->postJson("/api/v1/admin/payments/{$payment->id}/refund");
 

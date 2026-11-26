@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   CheckCircle2,
@@ -29,6 +29,7 @@ import type { Booking } from '../../types/bookings'
 
 export const BookingSummaryView: React.FC = () => {
   const { bookingNumber } = useParams<{ bookingNumber: string }>()
+  const navigate = useNavigate()
   const { t, language } = useLanguage()
   const isRtl = language === 'ar'
   const BackIcon = isRtl ? ChevronRight : ChevronLeft
@@ -46,7 +47,12 @@ export const BookingSummaryView: React.FC = () => {
     try {
       const session = await checkoutService.createSession(booking.booking_number)
       if (session.checkout_url) {
-        window.location.href = session.checkout_url
+        const parsed = new URL(session.checkout_url, window.location.origin)
+        if (parsed.pathname === '/checkout/mock-stripe') {
+          navigate(`${parsed.pathname}${parsed.search}`)
+        } else {
+          window.location.href = session.checkout_url
+        }
       }
     } catch (err: any) {
       alert(err.response?.data?.message || err.message || 'Failed to initiate checkout')
@@ -72,7 +78,6 @@ export const BookingSummaryView: React.FC = () => {
     loadBooking()
   }, [bookingNumber, language])
 
-  // Countdown timer for pending holds
   useEffect(() => {
     if (!booking || booking.status !== 'pending' || !booking.expires_at) return
 
@@ -129,7 +134,7 @@ export const BookingSummaryView: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      {/* Top Breadcrumb */}
+
       <div className="flex items-center justify-between">
         <Link
           to={booking.event ? `/events/${booking.event.slug}` : '/events'}
@@ -148,13 +153,12 @@ export const BookingSummaryView: React.FC = () => {
         </button>
       </div>
 
-      {/* Main Success Card */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         className="bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden"
       >
-        {/* Card Header Banner */}
+
         <div
           className={`p-6 sm:p-8 text-white relative overflow-hidden ${
             isConfirmed
@@ -183,7 +187,6 @@ export const BookingSummaryView: React.FC = () => {
             </Badge>
           </div>
 
-          {/* Booking Number Pill */}
           <div className="mt-6 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="text-xs text-rose-200 font-medium">{t('booking.booking_number')}:</span>
@@ -202,7 +205,6 @@ export const BookingSummaryView: React.FC = () => {
           </div>
         </div>
 
-        {/* Hold Notice for Pending */}
         {isPending && timeLeft && (
           <div className="bg-amber-50 border-b border-amber-200 p-4 flex items-center justify-between text-xs sm:text-sm text-amber-900">
             <div className="flex items-center gap-2">
@@ -215,9 +217,8 @@ export const BookingSummaryView: React.FC = () => {
           </div>
         )}
 
-        {/* Card Body */}
         <div className="p-6 sm:p-8 space-y-6">
-          {/* Event Quick Info */}
+
           {booking.event && (
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
               <div className="font-bold text-slate-900 text-base">{booking.event.title}</div>
@@ -240,7 +241,6 @@ export const BookingSummaryView: React.FC = () => {
             </div>
           )}
 
-          {/* Reserved Items Breakdown */}
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
               <Ticket className="w-4 h-4 text-rose-700" />
@@ -262,7 +262,6 @@ export const BookingSummaryView: React.FC = () => {
                 </div>
               ))}
 
-              {/* Total Row */}
               <div className="p-4 bg-slate-50/80 flex items-center justify-between">
                 <span className="font-bold text-slate-700">{t('booking.total_amount')}</span>
                 <span className="text-lg font-black text-rose-700">
@@ -272,7 +271,6 @@ export const BookingSummaryView: React.FC = () => {
             </div>
           </div>
 
-          {/* Customer Details */}
           <div className="space-y-3 pt-2">
             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
               <User className="w-4 h-4 text-slate-700" />
@@ -297,7 +295,6 @@ export const BookingSummaryView: React.FC = () => {
             </div>
           </div>
 
-          {/* Payment Action Box */}
           {isPending && (
             <div className="p-6 rounded-3xl bg-gradient-to-r from-rose-900 to-rose-950 text-white space-y-4 shadow-xl">
               <div className="flex items-center justify-between">

@@ -51,7 +51,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
 
   if (!isOpen) return null
 
-  // Calculations
   const totalQuantity = Object.values(quantities).reduce((acc, q) => acc + q, 0)
   const totalAmount = Object.entries(quantities).reduce((acc, [tierId, q]) => {
     const tier = tiers.find((t) => t.id === Number(tierId))
@@ -140,7 +139,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-8"
       >
-        {/* Modal Header */}
+
         <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white relative">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -160,7 +159,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
             </button>
           </div>
 
-          {/* Stepper Progress */}
           <div className="grid grid-cols-3 gap-2 mt-6">
             <div
               className={`h-1.5 rounded-full transition-all ${
@@ -186,7 +184,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
           </div>
         </div>
 
-        {/* Modal Body */}
         <div className="p-6 sm:p-8 space-y-6">
           {error && (
             <motion.div
@@ -199,7 +196,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
             </motion.div>
           )}
 
-          {/* Step 1: Select Tiers */}
           {step === 1 && (
             <div className="space-y-4">
               <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
@@ -264,7 +260,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
                               </div>
                             </div>
 
-                            {/* Quantity Selector */}
                             <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
                               <button
                                 type="button"
@@ -299,7 +294,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
             </div>
           )}
 
-          {/* Step 2: Customer Contact Info */}
           {step === 2 && (
             <div className="space-y-4">
               <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
@@ -360,7 +354,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
             </div>
           )}
 
-          {/* Step 3: Review & Summary */}
           {step === 3 && (
             <div className="space-y-4">
               <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
@@ -370,7 +363,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
 
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 text-xs sm:text-sm">
                 <div className="flex justify-between border-b border-slate-200 pb-2">
-                  <span className="text-slate-500">{t('events.title')}:</span>
+                  <span className="text-slate-500">{t('events.page_title')}:</span>
                   <span className="font-bold text-slate-800 text-end">{event.title}</span>
                 </div>
                 <div className="flex justify-between border-b border-slate-200 pb-2">
@@ -382,7 +375,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
                   <span className="font-bold text-slate-800">{customerEmail}</span>
                 </div>
 
-                {/* Tiers List */}
                 <div className="pt-2 space-y-2">
                   <div className="font-semibold text-slate-600 text-xs">
                     {t('booking.total_tickets')}:
@@ -406,7 +398,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
                 </div>
               </div>
 
-              {/* Hold Notice Card */}
               <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-amber-600 shrink-0" />
                 <p>{t('booking.hold_notice')}</p>
@@ -415,7 +406,6 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
           )}
         </div>
 
-        {/* Modal Footer */}
         <div className="p-6 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
             <div>
@@ -423,7 +413,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
               <div className="text-xl font-black text-rose-700">${totalAmount.toFixed(2)}</div>
             </div>
             <div className="text-xs text-slate-500">
-              ({totalQuantity} {t('admin.bookings.tickets')})
+              ({totalQuantity} {t('events.bookings.tickets')})
             </div>
           </div>
 

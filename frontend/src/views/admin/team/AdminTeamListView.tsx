@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react'
+import { Select } from '../../../components/common/Select'
 import {
   Users,
   UserCheck,
@@ -27,25 +28,21 @@ export const AdminTeamListView: React.FC = () => {
   const { t, language } = useLanguage()
   const isRtl = language === 'ar'
 
-  // State
   const [members, setMembers] = useState<TeamMember[]>([])
   const [stats, setStats] = useState<TeamStats | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  // Filters
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedDept, setSelectedDept] = useState<string>('all')
   const [selectedStatus, setSelectedStatus] = useState<string>('all')
 
-  // Modals state
   const [memberModalOpen, setMemberModalOpen] = useState(false)
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null)
 
   const [eventsModalOpen, setEventsModalOpen] = useState(false)
   const [managingMember, setManagingMember] = useState<TeamMember | null>(null)
 
-  // Fetch data
   const fetchData = useCallback(async () => {
     setLoading(true)
     setError(null)
@@ -72,7 +69,6 @@ export const AdminTeamListView: React.FC = () => {
     fetchData()
   }, [fetchData])
 
-  // Handle member delete
   const handleDelete = async (member: TeamMember) => {
     if (!window.confirm(isRtl ? `هل أنت متأكد من حذف عضو الفريق "${member.name}"؟` : `Are you sure you want to remove team member "${member.name}"?`)) {
       return
@@ -113,7 +109,7 @@ export const AdminTeamListView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Top Banner Header */}
+
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center font-bold">
@@ -151,7 +147,6 @@ export const AdminTeamListView: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI Stats Cards */}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
@@ -188,10 +183,9 @@ export const AdminTeamListView: React.FC = () => {
         </div>
       )}
 
-      {/* Filter and Search Bar */}
       <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row items-center gap-3">
-          {/* Search Box */}
+
           <div className="relative flex-1 w-full">
             <input
               type="text"
@@ -205,21 +199,20 @@ export const AdminTeamListView: React.FC = () => {
             </div>
           </div>
 
-          {/* Status Select */}
-          <div className="w-full sm:w-auto">
-            <select
+          <div className="w-full sm:w-44">
+            <Select
+              size="sm"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-            >
-              <option value="all">{isRtl ? 'جميع الحالات' : 'All Statuses'}</option>
-              <option value="active">{isRtl ? 'نشط فقط' : 'Active Only'}</option>
-              <option value="suspended">{isRtl ? 'معطل فقط' : 'Suspended Only'}</option>
-            </select>
+              options={[
+                { value: 'all', label: isRtl ? 'جميع الحالات' : 'All Statuses' },
+                { value: 'active', label: isRtl ? 'نشط فقط' : 'Active Only' },
+                { value: 'suspended', label: isRtl ? 'معطل فقط' : 'Suspended Only' },
+              ]}
+            />
           </div>
         </div>
 
-        {/* Department Pills */}
         <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
           <span className="text-[11px] font-bold text-slate-400 me-2">
             {t('team.departments.title')}:
@@ -240,7 +233,6 @@ export const AdminTeamListView: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Members Data Table */}
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
         {error && (
           <div className="p-4 bg-rose-50 border-b border-rose-100 text-xs text-rose-800 flex items-center gap-2">
@@ -276,7 +268,7 @@ export const AdminTeamListView: React.FC = () => {
 
                   return (
                     <tr key={member.id} className="hover:bg-slate-50/60 transition-colors">
-                      {/* Name & Contact Info */}
+
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-rose-900 to-rose-700 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
@@ -307,7 +299,6 @@ export const AdminTeamListView: React.FC = () => {
                         </div>
                       </td>
 
-                      {/* Department Badge */}
                       <td className="py-3.5 px-4">
                         {profile?.department ? (
                           <Badge variant="info" className="text-[10px] font-semibold">
@@ -318,7 +309,6 @@ export const AdminTeamListView: React.FC = () => {
                         )}
                       </td>
 
-                      {/* Job Title */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-1.5 text-slate-700 font-semibold">
                           <Briefcase className="w-3.5 h-3.5 text-slate-400" />
@@ -328,7 +318,6 @@ export const AdminTeamListView: React.FC = () => {
                         </div>
                       </td>
 
-                      {/* Assigned Events Count Badge */}
                       <td className="py-3.5 px-4 text-center">
                         <button
                           onClick={() => openEventsModal(member)}
@@ -340,7 +329,6 @@ export const AdminTeamListView: React.FC = () => {
                         </button>
                       </td>
 
-                      {/* Status Badge */}
                       <td className="py-3.5 px-4 text-center">
                         <Badge
                           variant={member.status === 'active' ? 'success' : 'error'}
@@ -352,7 +340,6 @@ export const AdminTeamListView: React.FC = () => {
                         </Badge>
                       </td>
 
-                      {/* Actions */}
                       <td className="py-3.5 px-4 text-end">
                         <div className="flex items-center justify-end gap-1">
                           <button
@@ -396,7 +383,6 @@ export const AdminTeamListView: React.FC = () => {
         </div>
       </div>
 
-      {/* Modals */}
       <TeamMemberModal
         isOpen={memberModalOpen}
         onClose={() => setMemberModalOpen(false)}

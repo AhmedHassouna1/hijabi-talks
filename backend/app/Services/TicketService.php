@@ -16,11 +16,7 @@ use Illuminate\Support\Facades\Mail;
 
 class TicketService
 {
-    /**
-     * Issue individual digital ticket records for a confirmed booking (Idempotent).
-     *
-     * @return Collection<int, Ticket>
-     */
+
     public function issueTicketsForBooking(Booking $booking, ?Payment $payment = null): Collection
     {
         return DB::transaction(function () use ($booking, $payment) {
@@ -30,7 +26,7 @@ class TicketService
                 ->get();
 
             if ($existingTickets->isNotEmpty()) {
-                // Ensure booking and payment status are updated to confirmed/succeeded
+
                 $booking->update([
                     'status' => BookingStatus::CONFIRMED,
                     'expires_at' => null,
@@ -43,20 +39,17 @@ class TicketService
                 return $existingTickets;
             }
 
-            // 2. Mark booking as confirmed
             $booking->update([
                 'status' => BookingStatus::CONFIRMED,
                 'expires_at' => null,
             ]);
 
-            // 3. Mark payment as succeeded if provided
             if ($payment) {
                 $payment->update([
                     'status' => PaymentStatus::SUCCEEDED,
                 ]);
             }
 
-            // 4. Generate individual tickets for each seat
             $issuedTickets = new Collection();
             $booking->loadMissing(['items.ticketTier', 'event']);
 
@@ -85,7 +78,6 @@ class TicketService
                 }
             }
 
-            // 5. Send confirmation email (with exception safety so mail server failure does not abort payment)
             try {
                 Mail::to($booking->customer_email)->send(new TicketIssuedMail($booking));
             } catch (\Throwable $e) {
@@ -98,9 +90,6 @@ class TicketService
         });
     }
 
-    /**
-     * Cancel or refund tickets for a booking.
-     */
     public function cancelTicketsForBooking(Booking $booking, TicketStatus $status = TicketStatus::REFUNDED): void
     {
         Ticket::where('booking_id', $booking->id)

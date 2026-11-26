@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
 import { Button } from '../../components/common/Button'
 import { Card } from '../../components/common/Card'
+import { BrandLogo } from '../../components/common/BrandLogo'
 import type { ApiError } from '../../types/api'
 
 export const LoginView: React.FC = () => {
@@ -49,6 +50,9 @@ export const LoginView: React.FC = () => {
 
   return (
     <div className="max-w-md w-full mx-auto px-4 py-8">
+      <div className="flex justify-center mb-5">
+        <BrandLogo variant="center" size="lg" alt={t('app.title')} className="h-24" />
+      </div>
       <Card
         title={t('auth.login_title')}
         subtitle={t('auth.login_subtitle')}
@@ -138,7 +142,6 @@ export const LoginView: React.FC = () => {
           </Link>
         </div>
 
-        {/* Demo Accounts Switcher for Review & Verification */}
         <div className="mt-6 pt-6 border-t border-dashed border-slate-200 bg-slate-50/60 -mx-6 -mb-6 p-6 rounded-b-2xl">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 mb-1">
             <span>{t('auth.demo_accounts_title')}</span>

@@ -29,17 +29,11 @@ class Payment extends Model
         'payload' => 'array',
     ];
 
-    /**
-     * Parent booking relationship.
-     */
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class);
     }
 
-    /**
-     * Determine if payment was completed successfully.
-     */
     public function isSuccessful(): bool
     {
         return $this->status === PaymentStatus::SUCCEEDED;

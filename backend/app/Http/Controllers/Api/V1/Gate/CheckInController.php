@@ -17,9 +17,6 @@ class CheckInController extends BaseApiController
         protected CheckInService $checkInService
     ) {}
 
-    /**
-     * Validate and process gate ticket check-in.
-     */
     public function verify(VerifyCheckInRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -40,7 +37,6 @@ class CheckInController extends BaseApiController
             );
         }
 
-        // Handle specific business error conditions
         return match ($result['status']) {
             'duplicate' => $this->errorResponse(
                 $result['message'],
@@ -71,9 +67,6 @@ class CheckInController extends BaseApiController
         };
     }
 
-    /**
-     * Get live attendance KPIs for an event.
-     */
     public function stats(Event $event): JsonResponse
     {
         $stats = $this->checkInService->getEventCheckInStats($event);
@@ -84,9 +77,6 @@ class CheckInController extends BaseApiController
         );
     }
 
-    /**
-     * Get gatekeeper's recent check-in scan history.
-     */
     public function history(Request $request): JsonResponse
     {
         $user = $request->user();

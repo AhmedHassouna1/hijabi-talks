@@ -9,16 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CheckRole
 {
-    /**
-     * Handle an incoming request and verify user role.
-     *
-     * @param Request $request
-     * @param Closure $next
-     * @param string ...$roles
-     * @return Response
-     *
-     * @throws AuthorizationException
-     */
+
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Inbox, ChevronLeft, ChevronRight } from 'lucide-react'
 import { SkeletonRow } from './Skeleton'
+import { useLanguage } from '../../context/LanguageContext'
 
 export interface Column<T> {
   key: string
@@ -27,8 +28,8 @@ export function DataTable<T>({
   data,
   columns,
   isLoading = false,
-  emptyMessage = 'لا توجد بيانات متاحة حالياً',
-  emptySubtitle = 'لم يتم العثور على أي سجلات في هذا القسم.',
+  emptyMessage,
+  emptySubtitle,
   emptyAction,
   currentPage = 1,
   totalPages = 1,
@@ -36,6 +37,11 @@ export function DataTable<T>({
   keyExtractor,
   className = '',
 }: DataTableProps<T>) {
+  const { language } = useLanguage()
+  const resolvedEmptyMessage =
+    emptyMessage ?? (language === 'ar' ? 'لا توجد بيانات متاحة حالياً' : 'No data available')
+  const resolvedEmptySubtitle =
+    emptySubtitle ?? (language === 'ar' ? 'لم يتم العثور على أي سجلات في هذا القسم.' : 'No records were found in this section.')
   return (
     <div className={`bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden ${className}`}>
       <div className="overflow-x-auto">
@@ -70,8 +76,8 @@ export function DataTable<T>({
                       <Inbox className="w-6 h-6" />
                     </div>
                     <div className="space-y-1">
-                      <p className="font-bold text-sm text-slate-800">{emptyMessage}</p>
-                      <p className="text-[11px] text-slate-400 leading-relaxed">{emptySubtitle}</p>
+                      <p className="font-bold text-sm text-slate-800">{resolvedEmptyMessage}</p>
+                      <p className="text-[11px] text-slate-400 leading-relaxed">{resolvedEmptySubtitle}</p>
                     </div>
                     {emptyAction && <div className="pt-2">{emptyAction}</div>}
                   </div>
@@ -99,11 +105,12 @@ export function DataTable<T>({
         </table>
       </div>
 
-      {/* Pagination Footer */}
       {!isLoading && totalPages > 1 && onPageChange && (
         <div className="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            صفحة <span className="font-semibold text-slate-700">{currentPage}</span> من{' '}
+            {language === 'ar' ? 'صفحة' : 'Page'}{' '}
+            <span className="font-semibold text-slate-700">{currentPage}</span>{' '}
+            {language === 'ar' ? 'من' : 'of'}{' '}
             <span className="font-semibold text-slate-700">{totalPages}</span>
           </div>
 

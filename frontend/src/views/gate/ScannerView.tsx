@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { Select } from '../../components/common/Select'
 import {
   Camera,
   CameraOff,
@@ -31,29 +32,24 @@ export const ScannerView: React.FC = () => {
   const { t, language } = useLanguage()
   const isRtl = language === 'ar'
 
-  // Scanner UI States
   const [mode, setMode] = useState<'camera' | 'manual'>('camera')
   const [ticketInput, setTicketInput] = useState('')
   const [isVerifying, setIsVerifying] = useState(false)
   const [audioEnabled, setAudioEnabled] = useState(true)
 
-  // Events & Filter State
   const [events, setEvents] = useState<Event[]>([])
   const [selectedEventId, setSelectedEventId] = useState<number | undefined>(undefined)
 
-  // Feedback & Results State
   const [verifyResult, setVerifyResult] = useState<CheckInVerifyResult | null>(null)
   const [stats, setStats] = useState<CheckInStats | null>(null)
   const [history, setHistory] = useState<CheckInLog[]>([])
   const [isLoadingHistory, setIsLoadingHistory] = useState(false)
 
-  // Camera State & Refs
   const [cameraActive, setCameraActive] = useState(false)
   const [cameraError, setCameraError] = useState<string | null>(null)
   const qrScannerRef = useRef<Html5Qrcode | null>(null)
   const isScanningBlockedRef = useRef(false)
 
-  // Audio Synthesizer (Web Audio API)
   const playSound = useCallback((type: 'success' | 'duplicate' | 'error') => {
     if (!audioEnabled) return
     try {
@@ -61,20 +57,20 @@ export const ScannerView: React.FC = () => {
       const ctx = new AudioCtx()
 
       if (type === 'success') {
-        // High upbeat dual chime
+
         const osc = ctx.createOscillator()
         const gain = ctx.createGain()
         osc.connect(gain)
         gain.connect(ctx.destination)
         osc.type = 'sine'
-        osc.frequency.setValueAtTime(587.33, ctx.currentTime) // D5
-        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12) // A5
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime)
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12)
         gain.gain.setValueAtTime(0.25, ctx.currentTime)
         gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35)
         osc.start()
         osc.stop(ctx.currentTime + 0.36)
       } else if (type === 'duplicate') {
-        // Warning descending alarm
+
         const osc = ctx.createOscillator()
         const gain = ctx.createGain()
         osc.connect(gain)
@@ -87,7 +83,7 @@ export const ScannerView: React.FC = () => {
         osc.start()
         osc.stop(ctx.currentTime + 0.46)
       } else {
-        // Low error buzz
+
         const osc = ctx.createOscillator()
         const gain = ctx.createGain()
         osc.connect(gain)
@@ -100,11 +96,10 @@ export const ScannerView: React.FC = () => {
         osc.stop(ctx.currentTime + 0.26)
       }
     } catch {
-      // Audio autoplay policy fallback
+
     }
   }, [audioEnabled])
 
-  // Load active events for selector
   useEffect(() => {
     eventsService.getPublicEvents({ per_page: 50 }, language)
       .then((res) => {
@@ -115,7 +110,6 @@ export const ScannerView: React.FC = () => {
       .catch((err) => console.error('Failed to load events:', err))
   }, [language])
 
-  // Load history & stats
   const refreshStatsAndHistory = useCallback(async () => {
     setIsLoadingHistory(true)
     try {
@@ -139,7 +133,6 @@ export const ScannerView: React.FC = () => {
     refreshStatsAndHistory()
   }, [refreshStatsAndHistory])
 
-  // Process ticket verification
   const processCheckIn = useCallback(async (rawPayload: string) => {
     if (isVerifying || isScanningBlockedRef.current) return
     isScanningBlockedRef.current = true
@@ -148,7 +141,6 @@ export const ScannerView: React.FC = () => {
     let ticketCode = rawPayload.trim()
     let securityHash: string | undefined = undefined
 
-    // Attempt to decode JSON QR payload: {"code":"...", "hash":"..."}
     try {
       if (ticketCode.startsWith('{') && ticketCode.endsWith('}')) {
         const parsed = JSON.parse(ticketCode)
@@ -157,7 +149,7 @@ export const ScannerView: React.FC = () => {
           securityHash = parsed.hash
         }
       } else if (ticketCode.includes('code=')) {
-        // URL query parameter format
+
         const url = new URL(ticketCode, window.location.origin)
         const codeParam = url.searchParams.get('code')
         if (codeParam) {
@@ -166,7 +158,7 @@ export const ScannerView: React.FC = () => {
         }
       }
     } catch {
-      // Treat as plain ticket code
+
     }
 
     try {
@@ -197,14 +189,13 @@ export const ScannerView: React.FC = () => {
       playSound('error')
     } finally {
       setIsVerifying(false)
-      // Throttle scanning re-trigger for 2.5 seconds to avoid multi-reads
+
       setTimeout(() => {
         isScanningBlockedRef.current = false
       }, 2500)
     }
   }, [isVerifying, selectedEventId, playSound, refreshStatsAndHistory])
 
-  // Camera Management
   const stopCamera = useCallback(async () => {
     if (qrScannerRef.current && qrScannerRef.current.isScanning) {
       try {
@@ -246,7 +237,7 @@ export const ScannerView: React.FC = () => {
           }
         },
         () => {
-          // ignore frame scan misses
+
         }
       )
 
@@ -259,7 +250,6 @@ export const ScannerView: React.FC = () => {
     }
   }, [stopCamera, processCheckIn, t])
 
-  // Cleanup camera when leaving or switching mode
   useEffect(() => {
     if (mode === 'camera') {
       startCamera()
@@ -274,7 +264,6 @@ export const ScannerView: React.FC = () => {
     }
   }, [mode, startCamera, stopCamera])
 
-  // Handle manual code submission
   const handleManualSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!ticketInput.trim()) return
@@ -284,7 +273,7 @@ export const ScannerView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
-      {/* Top Header Card */}
+
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -302,25 +291,23 @@ export const ScannerView: React.FC = () => {
           </div>
         </div>
 
-        {/* Global Controls: Audio & Event Filter */}
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Event Filter Select */}
-          <div className="relative min-w-[200px] flex-1 sm:flex-initial">
-            <select
-              value={selectedEventId || ''}
+
+          <div className="min-w-[210px] flex-1 sm:flex-initial">
+            <Select
+              size="sm"
+              value={selectedEventId ? String(selectedEventId) : ''}
               onChange={(e) => setSelectedEventId(e.target.value ? Number(e.target.value) : undefined)}
-              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-            >
-              <option value="">{t('scanner.all_events')}</option>
-              {events.map((ev) => (
-                <option key={ev.id} value={ev.id}>
-                  {isRtl ? ev.title_ar : ev.title_en}
-                </option>
-              ))}
-            </select>
+              options={[
+                { value: '', label: t('scanner.all_events') },
+                ...events.map((ev) => ({
+                  value: String(ev.id),
+                  label: isRtl ? ev.title_ar : ev.title_en,
+                })),
+              ]}
+            />
           </div>
 
-          {/* Audio Feedback Toggle Button */}
           <button
             onClick={() => setAudioEnabled(!audioEnabled)}
             className={`p-2.5 rounded-2xl border transition-all flex items-center gap-1.5 text-xs font-semibold ${
@@ -333,7 +320,6 @@ export const ScannerView: React.FC = () => {
             {audioEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
 
-          {/* Mode Switcher */}
           <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
             <button
               onClick={() => setMode('camera')}
@@ -361,7 +347,6 @@ export const ScannerView: React.FC = () => {
         </div>
       </div>
 
-      {/* Real-time Event Attendance KPIs (if event is selected) */}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
@@ -383,18 +368,16 @@ export const ScannerView: React.FC = () => {
         </div>
       )}
 
-      {/* Main Scanner Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Scanner Viewport / Input Column */}
+
         <div className="lg:col-span-7 space-y-4">
           <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
             {mode === 'camera' ? (
               <div className="space-y-4">
-                {/* HTML5 Camera Stream Viewfinder */}
-                <div className="relative rounded-2xl overflow-hidden bg-slate-900 border-2 border-dashed border-rose-900/30 flex flex-col items-center justify-center min-h-[320px]">
-                  <div id="html5-qr-reader" className="w-full max-w-[360px]" />
 
-                  {/* Camera overlay watermark */}
+                <div className="relative rounded-2xl overflow-hidden bg-slate-900 border-2 border-dashed border-rose-900/30 flex flex-col items-center justify-center min-h-[320px]">
+                  <div id="html5-qr-reader" className="w-full max-w-full max-w-[360px]" />
+
                   <div className="absolute top-3 start-3 z-10">
                     <Badge variant={cameraActive ? 'success' : 'warning'} className="text-[10px]">
                       {cameraActive ? (
@@ -443,7 +426,7 @@ export const ScannerView: React.FC = () => {
                 </div>
               </div>
             ) : (
-              /* Manual Input Mode */
+
               <form onSubmit={handleManualSubmit} className="space-y-4 py-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-700">
@@ -477,7 +460,6 @@ export const ScannerView: React.FC = () => {
           </div>
         </div>
 
-        {/* Live Scan Result Feedback Box */}
         <div className="lg:col-span-5 space-y-4">
           <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm min-h-[320px] flex flex-col justify-between">
             <div className="space-y-3">
@@ -493,7 +475,7 @@ export const ScannerView: React.FC = () => {
               </div>
 
               {verifyResult ? (
-                /* Dynamic Verification Result Banner */
+
                 <div
                   className={`rounded-2xl p-5 border transition-all ${
                     verifyResult.status === 'success'
@@ -518,7 +500,6 @@ export const ScannerView: React.FC = () => {
                         {verifyResult.message}
                       </div>
 
-                      {/* Attendee Details when available */}
                       {verifyResult.ticket && (
                         <div className="bg-white/80 backdrop-blur-sm rounded-xl p-3 border border-black/5 space-y-1.5 text-xs">
                           <div className="flex items-center justify-between">
@@ -542,7 +523,6 @@ export const ScannerView: React.FC = () => {
                         </div>
                       )}
 
-                      {/* Duplicate Scan Warning Details */}
                       {verifyResult.status === 'duplicate' && (
                         <div className="text-[11px] bg-amber-100/90 rounded-lg p-2.5 text-amber-900 space-y-1 font-medium">
                           {verifyResult.first_used_at && (
@@ -568,7 +548,7 @@ export const ScannerView: React.FC = () => {
                   </div>
                 </div>
               ) : (
-                /* Empty / Awaiting Scan State */
+
                 <div className="py-12 text-center text-slate-400 space-y-2">
                   <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center mx-auto text-slate-300">
                     <Sparkles className="w-6 h-6" />
@@ -598,7 +578,6 @@ export const ScannerView: React.FC = () => {
         </div>
       </div>
 
-      {/* Gatekeeper Recent Scans Stream */}
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">

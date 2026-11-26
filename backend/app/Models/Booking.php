@@ -35,9 +35,6 @@ class Booking extends Model
         'total_amount' => 'decimal:2',
     ];
 
-    /**
-     * Boot model logic: generate unique readable booking number.
-     */
     protected static function boot(): void
     {
         parent::boot();
@@ -58,49 +55,31 @@ class Booking extends Model
         });
     }
 
-    /**
-     * Associated event relationship.
-     */
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
     }
 
-    /**
-     * Associated user account (optional).
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Booking items relationship.
-     */
     public function items(): HasMany
     {
         return $this->hasMany(BookingItem::class);
     }
 
-    /**
-     * Associated payment transactions.
-     */
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
     }
 
-    /**
-     * Issued tickets for this booking.
-     */
     public function tickets(): HasMany
     {
         return $this->hasMany(Ticket::class);
     }
 
-    /**
-     * Check if pending booking has expired.
-     */
     public function getIsExpiredAttribute(): bool
     {
         return $this->status === BookingStatus::PENDING
@@ -108,9 +87,6 @@ class Booking extends Model
             && now()->gt($this->expires_at);
     }
 
-    /**
-     * Determine if booking can be cancelled.
-     */
     public function canBeCancelled(): bool
     {
         return in_array($this->status, [BookingStatus::PENDING, BookingStatus::CONFIRMED]);

@@ -8,7 +8,6 @@ import {
   ArrowLeft,
   Users,
   Award,
-  Globe2,
   RefreshCw,
   AlertCircle,
   Clock,
@@ -20,6 +19,8 @@ import { Badge } from '../../components/common/Badge'
 import { Skeleton } from '../../components/common/Skeleton'
 import { FadeIn } from '../../components/motion/FadeIn'
 import { SlideIn } from '../../components/motion/SlideIn'
+import { AnimatedCounter } from '../../components/motion/AnimatedCounter'
+import { BrandLogo } from '../../components/common/BrandLogo'
 import { cmsService } from '../../api/cms'
 import type { HomeCmsData } from '../../types/cms'
 
@@ -58,7 +59,7 @@ export const HomeView: React.FC = () => {
   if (loading) {
     return (
       <div className="space-y-16 py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Hero Skeleton */}
+
         <div className="flex flex-col lg:flex-row items-center gap-10">
           <div className="flex-1 space-y-6 w-full">
             <Skeleton className="h-8 w-48 rounded-full" />
@@ -74,7 +75,6 @@ export const HomeView: React.FC = () => {
           </div>
         </div>
 
-        {/* Stats Skeleton */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
             <Skeleton key={i} className="h-28 rounded-2xl" />
@@ -106,15 +106,15 @@ export const HomeView: React.FC = () => {
 
   return (
     <div className="space-y-20 pb-16">
-      {/* 1. HERO SECTION */}
+
       <section className="relative overflow-hidden pt-8 pb-12 lg:pt-16 lg:pb-24">
-        {/* Background Decorative Blobs */}
+
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary-100/50 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-secondary-100/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-            {/* Left/Right Text Column */}
+
             <div className="flex-1 text-center lg:text-start space-y-6 max-w-2xl">
               <FadeIn delay={0.1}>
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 border border-primary-200 text-primary-700 text-xs sm:text-sm font-semibold shadow-sm">
@@ -125,14 +125,16 @@ export const HomeView: React.FC = () => {
 
               <FadeIn delay={0.2}>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.2]">
-                  {hero.hero_title || 'إلهام، تمكين، ومجتمع يصنع الفرق'}
+                  {hero.hero_title || (isRtl ? 'إلهام، تمكين، ومجتمع يصنع الفرق' : 'Inspiration, Empowerment & Impactful Community')}
                 </h1>
               </FadeIn>
 
               <FadeIn delay={0.3}>
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
                   {hero.hero_subtitle ||
-                    'منصة رائدة تحتضن فعاليات تفاعلية، ورش عمل قيادية، وحوارات ملهمة لكل فتاة تبحث عن التأثير والتميز بهويتها وأصالتها.'}
+                    (isRtl
+                      ? 'منصة رائدة تحتضن فعاليات تفاعلية، ورش عمل قيادية، وحوارات ملهمة لكل فتاة تبحث عن التأثير والتميز بهويتها وأصالتها.'
+                      : 'A leading platform hosting interactive events, leadership workshops, and inspiring talks for every woman seeking impact with identity and authenticity.')}
                 </p>
               </FadeIn>
 
@@ -155,15 +157,14 @@ export const HomeView: React.FC = () => {
               </FadeIn>
             </div>
 
-            {/* Visual Hero Illustration / Card */}
             <div className="flex-1 w-full max-w-lg lg:max-w-none">
               <SlideIn from="bottom" delay={0.3}>
                 <div className="relative mx-auto max-w-md lg:max-w-lg">
-                  {/* Glowing frame */}
+
                   <div className="absolute -inset-1.5 bg-gradient-to-r from-primary-400 via-secondary-300 to-primary-500 rounded-3xl blur-xl opacity-30 animate-pulse" />
 
                   <div className="relative bg-white/90 backdrop-blur-md rounded-3xl border border-white/60 p-6 sm:p-8 shadow-2xl space-y-6">
-                    {/* Featured Event Card Inside Hero */}
+
                     <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                       <Badge variant="info">
                         {t('cms.home.upcoming_event_badge')}
@@ -207,7 +208,6 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. STATS SECTION (أثرنا بالأرقام) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -224,32 +224,39 @@ export const HomeView: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <Calendar className="w-6 h-6 text-primary-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">{stats.events_count || '+35'}</div>
+              <div className="text-2xl sm:text-3xl font-black text-white">
+                <AnimatedCounter value={stats.events_count || '+35'} />
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'فعالية منجزة' : 'Events Held'}</div>
             </div>
 
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <Users className="w-6 h-6 text-secondary-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">{stats.attendees_count || '+12,000'}</div>
+              <div className="text-2xl sm:text-3xl font-black text-white">
+                <AnimatedCounter value={stats.attendees_count || '+12,000'} duration={2} />
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'حاضرة ومستفيدة' : 'Attendees'}</div>
             </div>
 
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <Award className="w-6 h-6 text-primary-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">{stats.satisfaction_rate || '98%'}</div>
+              <div className="text-2xl sm:text-3xl font-black text-white">
+                <AnimatedCounter value={stats.satisfaction_rate || '98%'} />
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'نسبة الرضا' : 'Satisfaction'}</div>
             </div>
 
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <HeartHandshake className="w-6 h-6 text-secondary-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">{stats.volunteers_count || '+250'}</div>
+              <div className="text-2xl sm:text-3xl font-black text-white">
+                <AnimatedCounter value={stats.volunteers_count || '+250'} />
+              </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'متطوعة وقائدة' : 'Volunteers'}</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. ABOUT TEASER SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl border border-slate-100 p-8 sm:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-10">
           <div className="flex-1 space-y-4">
@@ -257,11 +264,13 @@ export const HomeView: React.FC = () => {
               {t('cms.home.about_badge')}
             </Badge>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
-              {about_preview.tagline || 'صوت الفتاة المسلمة ومساحتها نحو الريادة'}
+              {about_preview.tagline || (isRtl ? 'صوت الفتاة المسلمة ومساحتها نحو الريادة' : 'The Voice and Space for Muslim Women Leading the Way')}
             </h2>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
               {about_preview.summary ||
-                'انطلقت مبادرة Hijabi Talks لتكون المساحة الآمنة والملهمة التي تجمع الفتيات الرائدات لمشاركة تجاربهن وبناء شبكات علاقات متينة.'}
+                (isRtl
+                  ? 'انطلقت مبادرة Hijabi Talks لتكون المساحة الآمنة والملهمة التي تجمع الفتيات الرائدات لمشاركة تجاربهن وبناء شبكات علاقات متينة.'
+                  : 'Hijabi Talks launched as a safe, inspiring space bringing pioneering women together to share experiences and build lasting networks.')}
             </p>
             <div className="pt-2">
               <Link to="/about">
@@ -274,19 +283,20 @@ export const HomeView: React.FC = () => {
           </div>
 
           <div className="w-full md:w-80 bg-primary-50/60 rounded-2xl p-6 border border-primary-100/80 space-y-4 text-center">
-            <Globe2 className="w-12 h-12 text-primary-600 mx-auto" />
+            <BrandLogo variant="center" size="lg" className="h-24 mx-auto" />
             <h4 className="font-bold text-slate-900 text-lg">
               {isRtl ? 'مجتمع متماسك وطموح' : 'An Empowering Community'}
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed">
               {about_preview.story_short ||
-                'ننمو معاً في بيئة تعزز الإتقان، الشغف، والأصالة لصنع غد أفضل.'}
+                (isRtl
+                  ? 'ننمو معاً في بيئة تعزز الإتقان، الشغف، والأصالة لصنع غد أفضل.'
+                  : 'Growing together in an environment that fosters excellence, passion, and authenticity for a better tomorrow.')}
             </p>
           </div>
         </div>
       </section>
 
-      {/* 4. PARTNERS SECTION */}
       {partners && partners.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
@@ -323,14 +333,13 @@ export const HomeView: React.FC = () => {
         </section>
       )}
 
-      {/* 5. JOIN CTA SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-8">
+        <div className="bg-gradient-to-br from-rose-900 via-rose-800 to-rose-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-8">
           <div className="space-y-3 text-center sm:text-start max-w-xl">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
               {t('cms.home.join_cta_title')}
             </h3>
-            <p className="text-primary-100 text-sm sm:text-base leading-relaxed">
+            <p className="text-rose-100 text-sm sm:text-base leading-relaxed">
               {t('cms.home.join_cta_desc')}
             </p>
           </div>

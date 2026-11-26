@@ -11,12 +11,11 @@ use App\Models\Booking;
 use App\Models\Event;
 use App\Services\BookingService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class BookingController extends BaseApiController
 {
-    /**
-     * Get available ticket tiers for a published event.
-     */
+
     public function ticketTiers(string $slug): JsonResponse
     {
         $event = Event::where('slug', $slug)
@@ -34,9 +33,6 @@ class BookingController extends BaseApiController
         );
     }
 
-    /**
-     * Create a new ticket booking reservation.
-     */
     public function store(StoreBookingRequest $request, BookingService $bookingService): JsonResponse
     {
         $booking = $bookingService->createBooking(
@@ -51,9 +47,6 @@ class BookingController extends BaseApiController
         );
     }
 
-    /**
-     * Get booking details by unique booking number.
-     */
     public function show(string $bookingNumber): JsonResponse
     {
         $booking = Booking::with(['event', 'items.ticketTier'])
@@ -63,6 +56,24 @@ class BookingController extends BaseApiController
         return $this->successResponse(
             new BookingResource($booking),
             'Booking details retrieved successfully'
+        );
+    }
+
+    public function myBookings(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        $bookings = Booking::with(['event', 'items.ticketTier', 'tickets.ticketTier'])
+            ->where(function ($query) use ($user) {
+                $query->where('user_id', $user->id)
+                    ->orWhere('customer_email', $user->email);
+            })
+            ->latest()
+            ->get();
+
+        return $this->successResponse(
+            BookingResource::collection($bookings),
+            'User bookings retrieved successfully'
         );
     }
 }

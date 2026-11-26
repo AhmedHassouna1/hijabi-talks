@@ -9,7 +9,7 @@ import {
   Eye,
   Ticket,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../../context/LanguageContext'
 import { useToast } from '../../../components/common/Toast'
 import { DataTable, type Column } from '../../../components/common/DataTable'
@@ -18,12 +18,12 @@ import { Input } from '../../../components/common/Input'
 import { Select } from '../../../components/common/Select'
 import { Badge } from '../../../components/common/Badge'
 import { eventsService } from '../../../api/events'
-import { EventEditorModal } from './EventEditorModal'
 import { EventScheduleModal } from './EventScheduleModal'
 import { EventTicketTiersModal } from './EventTicketTiersModal'
 import type { Event, EventStatus } from '../../../types/events'
 
 export const AdminEventsListView: React.FC = () => {
+  const navigate = useNavigate()
   const { t, language } = useLanguage()
   const toast = useToast()
   const isRtl = language === 'ar'
@@ -43,8 +43,6 @@ export const AdminEventsListView: React.FC = () => {
     completed: 0,
   })
 
-  // Modals state
-  const [editorModalOpen, setEditorModalOpen] = useState<boolean>(false)
   const [scheduleModalOpen, setScheduleModalOpen] = useState<boolean>(false)
   const [tiersModalOpen, setTiersModalOpen] = useState<boolean>(false)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
@@ -73,13 +71,11 @@ export const AdminEventsListView: React.FC = () => {
   }, [loadEvents])
 
   const handleOpenCreate = () => {
-    setSelectedEvent(null)
-    setEditorModalOpen(true)
+    navigate('/admin/events/create')
   }
 
   const handleOpenEdit = (event: Event) => {
-    setSelectedEvent(event)
-    setEditorModalOpen(true)
+    navigate(`/admin/events/${event.id}/edit`)
   }
 
   const handleOpenSchedule = (event: Event) => {
@@ -198,7 +194,7 @@ export const AdminEventsListView: React.FC = () => {
             size="sm"
             variant="outline"
             className="p-1.5 h-auto rounded-lg text-emerald-700 hover:bg-emerald-50 hover:border-emerald-200"
-            title={t('admin.tickets.title')}
+            title={t('events.tickets.title')}
             onClick={() => {
               setSelectedEvent(item)
               setTiersModalOpen(true)
@@ -243,7 +239,7 @@ export const AdminEventsListView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-xs">
         <div>
           <h1 className="text-2xl font-black text-slate-900">{t('events.admin.title')}</h1>
@@ -260,7 +256,6 @@ export const AdminEventsListView: React.FC = () => {
         </Button>
       </div>
 
-      {/* Stats Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs text-center space-y-1">
           <div className="text-xs font-semibold text-slate-400">{isRtl ? 'إجمالي الفعاليات' : 'Total Events'}</div>
@@ -283,7 +278,6 @@ export const AdminEventsListView: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="w-full sm:w-80">
           <Input
@@ -334,7 +328,6 @@ export const AdminEventsListView: React.FC = () => {
         </div>
       </div>
 
-      {/* DataTable */}
       <DataTable
         data={events}
         columns={columns}
@@ -345,14 +338,6 @@ export const AdminEventsListView: React.FC = () => {
         totalPages={totalPages}
         onPageChange={setCurrentPage}
         keyExtractor={(item) => item.id}
-      />
-
-      {/* Modals */}
-      <EventEditorModal
-        isOpen={editorModalOpen}
-        onClose={() => setEditorModalOpen(false)}
-        editingEvent={selectedEvent}
-        onSaved={loadEvents}
       />
 
       <EventScheduleModal

@@ -22,11 +22,6 @@ class SiteSetting extends Model
         'group' => SettingGroup::class,
     ];
 
-    /**
-     * Get the localized value of the setting.
-     * If the value is an array with 'ar' and 'en' keys, returns the appropriate language.
-     * Otherwise returns the raw value.
-     */
     public function getLocalizedValue(?string $locale = null): mixed
     {
         $locale = $locale ?: app()->getLocale();
@@ -46,9 +41,6 @@ class SiteSetting extends Model
         return $this->value;
     }
 
-    /**
-     * Helper to get all settings of a group as an associative array key => value.
-     */
     public static function getGroupValues(SettingGroup|string $group, ?string $locale = null): array
     {
         $groupValue = $group instanceof SettingGroup ? $group->value : $group;

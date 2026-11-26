@@ -36,11 +36,9 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
   const [error, setError] = useState<string | null>(null)
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
 
-  // Form mode: 'list' | 'add' | 'edit'
   const [mode, setMode] = useState<'list' | 'add' | 'edit'>('list')
   const [editingTierId, setEditingTierId] = useState<number | null>(null)
 
-  // Form fields
   const [nameAr, setNameAr] = useState('')
   const [nameEn, setNameEn] = useState('')
   const [descAr, setDescAr] = useState('')
@@ -150,7 +148,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
   }
 
   const handleDelete = async (tierId: number) => {
-    if (!window.confirm(t('admin.tickets.confirm_delete'))) return
+    if (!window.confirm(t('events.tickets.confirm_delete'))) return
 
     try {
       await bookingsService.deleteAdminTicketTier(tierId)
@@ -169,14 +167,14 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
         exit={{ opacity: 0, scale: 0.95 }}
         className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-8"
       >
-        {/* Header */}
+
         <div className="bg-gradient-to-r from-rose-900 to-rose-950 p-6 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">
               <Ticket className="w-5 h-5 text-amber-300" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">{t('admin.tickets.title')}</h3>
+              <h3 className="text-lg font-bold">{t('events.tickets.title')}</h3>
               <p className="text-xs text-rose-200 line-clamp-1">{event.title}</p>
             </div>
           </div>
@@ -189,7 +187,6 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
           </button>
         </div>
 
-        {/* Content Body */}
         <div className="p-6 space-y-6">
           {error && (
             <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm flex items-start gap-2.5">
@@ -214,7 +211,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
 
                 <Button variant="primary" size="sm" onClick={handleStartAdd} className="rounded-xl">
                   <Plus className="w-3.5 h-3.5" />
-                  <span>{t('admin.tickets.add_tier')}</span>
+                  <span>{t('events.tickets.add_tier')}</span>
                 </Button>
               </div>
 
@@ -225,7 +222,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
               ) : tiers.length === 0 ? (
                 <div className="p-10 text-center bg-slate-50 rounded-2xl border border-slate-100 space-y-3">
                   <Ticket className="w-10 h-10 text-slate-300 mx-auto" />
-                  <p className="text-xs text-slate-500">{t('admin.tickets.no_tiers')}</p>
+                  <p className="text-xs text-slate-500">{t('events.tickets.no_tiers')}</p>
                 </div>
               ) : (
                 <div className="border border-slate-200 rounded-2xl overflow-hidden divide-y divide-slate-100">
@@ -255,15 +252,15 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                           </span>
                           <span>•</span>
                           <span>
-                            {t('admin.tickets.capacity')}: <strong>{tier.capacity}</strong>
+                            {t('events.tickets.capacity')}: <strong>{tier.capacity}</strong>
                           </span>
                           <span>•</span>
                           <span>
-                            {t('admin.tickets.reserved')}: <strong>{tier.reserved_count}</strong>
+                            {t('events.tickets.reserved')}: <strong>{tier.reserved_count}</strong>
                           </span>
                           <span>•</span>
                           <span>
-                            {t('admin.tickets.remaining')}:{' '}
+                            {t('events.tickets.remaining')}:{' '}
                             <strong className={tier.remaining_capacity <= 5 ? 'text-amber-600' : 'text-emerald-600'}>
                               {tier.remaining_capacity}
                             </strong>
@@ -296,16 +293,16 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
               )}
             </div>
           ) : (
-            /* Add or Edit Form */
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">
-                {mode === 'add' ? t('admin.tickets.add_tier') : t('admin.tickets.edit_tier')}
+                {mode === 'add' ? t('events.tickets.add_tier') : t('events.tickets.edit_tier')}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.name_ar')} *
+                    {t('events.tickets.name_ar')} *
                   </label>
                   <Input
                     type="text"
@@ -316,7 +313,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.name_en')} *
+                    {t('events.tickets.name_en')} *
                   </label>
                   <Input
                     type="text"
@@ -330,7 +327,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.desc_ar')}
+                    {t('events.tickets.desc_ar')}
                   </label>
                   <Input
                     type="text"
@@ -341,7 +338,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.desc_en')}
+                    {t('events.tickets.desc_en')}
                   </label>
                   <Input
                     type="text"
@@ -355,7 +352,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.price')} *
+                    {t('events.tickets.price')} *
                   </label>
                   <Input
                     type="number"
@@ -367,7 +364,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.capacity')} *
+                    {t('events.tickets.capacity')} *
                   </label>
                   <Input
                     type="number"
@@ -378,7 +375,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.max_per_order')} *
+                    {t('events.tickets.max_per_order')} *
                   </label>
                   <Input
                     type="number"
@@ -390,7 +387,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {t('admin.tickets.sort_order')}
+                    {t('events.tickets.sort_order')}
                   </label>
                   <Input
                     type="number"
@@ -410,7 +407,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                   className="rounded text-rose-600 focus:ring-rose-500 w-4 h-4"
                 />
                 <label htmlFor="isActiveTier" className="text-xs font-medium text-slate-700">
-                  {t('admin.tickets.active_state')}
+                  {t('events.tickets.active_state')}
                 </label>
               </div>
 

@@ -10,9 +10,6 @@ enum TeamDepartment: string
     case Marketing = 'marketing';
     case Logistics = 'logistics';
 
-    /**
-     * Get department title in Arabic.
-     */
     public function labelAr(): string
     {
         return match ($this) {
@@ -24,9 +21,6 @@ enum TeamDepartment: string
         };
     }
 
-    /**
-     * Get department title in English.
-     */
     public function labelEn(): string
     {
         return match ($this) {
@@ -38,9 +32,6 @@ enum TeamDepartment: string
         };
     }
 
-    /**
-     * Color code for badges.
-     */
     public function color(): string
     {
         return match ($this) {
@@ -52,11 +43,6 @@ enum TeamDepartment: string
         };
     }
 
-    /**
-     * Get all department string values.
-     *
-     * @return array<string>
-     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');

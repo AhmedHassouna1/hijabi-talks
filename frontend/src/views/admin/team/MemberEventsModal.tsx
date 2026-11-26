@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../../../context/LanguageContext'
 import { Button } from '../../../components/common/Button'
+import { Select } from '../../../components/common/Select'
 import { Badge } from '../../../components/common/Badge'
 import { teamApi } from '../../../api/team'
 import { eventsService } from '../../../api/events'
@@ -45,7 +46,6 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
   const [error, setError] = useState<string | null>(null)
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
 
-  // Load events list for selection
   useEffect(() => {
     if (isOpen) {
       eventsService.getPublicEvents({ per_page: 50 }, language)
@@ -58,7 +58,6 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
     }
   }, [isOpen, language])
 
-  // Refresh member data
   const refreshMember = useCallback(async () => {
     if (!member) return
     setLoading(true)
@@ -141,7 +140,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
           exit={{ opacity: 0, scale: 0.95 }}
           className="relative bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-2xl overflow-hidden my-8"
         >
-          {/* Header */}
+
           <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
@@ -179,7 +178,6 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
               </div>
             )}
 
-            {/* Existing Assigned Events List */}
             <div className="space-y-3">
               <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-rose-800" />
@@ -236,7 +234,6 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
               )}
             </div>
 
-            {/* Add New Event Assignment Form */}
             <form onSubmit={handleAssign} className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-3">
               <h4 className="text-xs font-bold text-slate-800">
                 {t('team.assign_event')}
@@ -247,19 +244,19 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
                   <label className="text-[11px] font-bold text-slate-600">
                     {isRtl ? 'اختر الفعالية' : 'Select Event'} *
                   </label>
-                  <select
+                  <Select
                     required
-                    value={selectedEventId}
+                    size="sm"
+                    value={selectedEventId ? String(selectedEventId) : ''}
                     onChange={(e) => setSelectedEventId(e.target.value ? Number(e.target.value) : '')}
-                    className="w-full text-xs font-medium bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-                  >
-                    <option value="">{isRtl ? '-- اختر الفعالية --' : '-- Select Event --'}</option>
-                    {events.map((ev) => (
-                      <option key={ev.id} value={ev.id}>
-                        {isRtl ? ev.title_ar : ev.title_en}
-                      </option>
-                    ))}
-                  </select>
+                    options={[
+                      { value: '', label: isRtl ? '-- اختر الفعالية --' : '-- Select Event --' },
+                      ...events.map((ev) => ({
+                        value: String(ev.id),
+                        label: isRtl ? ev.title_ar : ev.title_en,
+                      })),
+                    ]}
+                  />
                 </div>
 
                 <div className="space-y-1">

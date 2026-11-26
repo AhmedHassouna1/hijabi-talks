@@ -10,15 +10,12 @@ use Illuminate\Database\Seeder;
 
 class EventsSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+
     public function run(): void
     {
         $admin = User::where('email', 'admin@hijabitalks.com')->first();
         $adminId = $admin?->id;
 
-        // 1. Featured Annual Conference 2026
         $event1 = Event::updateOrCreate(
             ['slug' => 'hijabi-talks-annual-conference-2026'],
             [
@@ -29,7 +26,7 @@ class EventsSeeder extends Seeder
                 'description_ar' => 'ملتقى استثنائي يجمع أكثر من 3,000 فتاة ورائدة من مختلف أنحاء العالم العربي والإسلامي. يركز المؤتمر على تعزيز الثقة بالنفس، تمكين المرأة في مجالات القيادة وريادة الأعمال، وبناء شبكة علاقات مهنية وأخوية مستدامة تدعم طموحات الجيل الصاعد.',
                 'description_en' => 'An exceptional summit gathering over 3,000 women and leaders from across the region. Focusing on self-confidence, leadership, entrepreneurship, and building sustainable professional sisterhood networks.',
                 'category' => EventCategory::Conference,
-                'cover_image' => 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&h=600&fit=crop',
+                'cover_image' => '/assets/event-summit.jpg',
                 'location_name_ar' => 'مركز الملك فهد الثقافي',
                 'location_name_en' => 'King Fahad Cultural Center',
                 'address_ar' => 'الرياض، حي الرفيعة',
@@ -44,7 +41,6 @@ class EventsSeeder extends Seeder
             ]
         );
 
-        // Schedules for Event 1
         $event1->schedules()->delete();
         $schedules1 = [
             [
@@ -101,26 +97,24 @@ class EventsSeeder extends Seeder
             $event1->schedules()->create($sch);
         }
 
-        // Media for Event 1
         $event1->media()->delete();
         $event1->media()->createMany([
             [
                 'media_type' => 'image',
-                'file_url' => 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&h=500&fit=crop',
+                'file_url' => '/assets/hero.jpg',
                 'caption_ar' => 'قاعة المؤتمرات الكبرى',
                 'caption_en' => 'Main Conference Hall',
                 'display_order' => 1,
             ],
             [
                 'media_type' => 'image',
-                'file_url' => 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&h=500&fit=crop',
+                'file_url' => '/assets/event-leadership.jpg',
                 'caption_ar' => 'ورش العمل القيادية التفاعلية',
                 'caption_en' => 'Interactive Leadership Workshops',
                 'display_order' => 2,
             ],
         ]);
 
-        // 2. Upcoming Workshop
         Event::updateOrCreate(
             ['slug' => 'women-leadership-impact-workshop'],
             [
@@ -131,7 +125,7 @@ class EventsSeeder extends Seeder
                 'description_ar' => 'ورشة عمل مكثفة مصممة خصيصاً للفتيات الراغبات في تطوير مهارات الإلقاء، التفاوض، وإدارة فرق العمل بكفاءة عالية وفق أعلى المعايير المهنية.',
                 'description_en' => 'An intensive workshop designed for women aiming to elevate public speaking, negotiation, and high-efficiency team management skills.',
                 'category' => EventCategory::Workshop,
-                'cover_image' => 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&h=600&fit=crop',
+                'cover_image' => '/assets/event-leadership.jpg',
                 'location_name_ar' => 'مساحة الإبداع والريادة',
                 'location_name_en' => 'Creativity & Innovation Hub',
                 'address_ar' => 'جدة، طريق الملك عبد العزيز',
@@ -146,7 +140,6 @@ class EventsSeeder extends Seeder
             ]
         );
 
-        // 3. Draft Seminar
         Event::updateOrCreate(
             ['slug' => 'tech-innovation-seminar-2026'],
             [
@@ -157,7 +150,7 @@ class EventsSeeder extends Seeder
                 'description_ar' => 'مسودة ندوة قادمة تحت التحضير تهدف إلى تسليط الضوء على أبرز المبتكرات والمطورات المسلمات واستعراض مشاريعهن الواعدة.',
                 'description_en' => 'An upcoming draft seminar under preparation aiming to spotlight prominent female Muslim innovators and developers.',
                 'category' => EventCategory::Seminar,
-                'cover_image' => 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&h=600&fit=crop',
+                'cover_image' => '/assets/event-archive-1.jpg',
                 'location_name_ar' => 'المركز الرقمي للابتكار',
                 'location_name_en' => 'Digital Innovation Center',
                 'address_ar' => 'الرياض، وادي التقنية',
@@ -172,7 +165,6 @@ class EventsSeeder extends Seeder
             ]
         );
 
-        // 4. Archived Completed Event
         $archived = Event::updateOrCreate(
             ['slug' => 'annual-hijabi-meetup-2025'],
             [
@@ -183,7 +175,7 @@ class EventsSeeder extends Seeder
                 'description_ar' => 'توثيق أرشيفي كامل لفعاليات ملتقى 2025، يضم جلسات الحوار، معرض الأسر المنتجة، والتوصيات التي تم تطبيقها خلال العام.',
                 'description_en' => 'Full archival record of the 2025 summit, featuring dialogue panels, creative showcases, and community recommendations implemented throughout the year.',
                 'category' => EventCategory::Meetup,
-                'cover_image' => 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200&h=600&fit=crop',
+                'cover_image' => '/assets/event-archive-2.jpg',
                 'location_name_ar' => 'قاعة المؤتمرات الدولية',
                 'location_name_en' => 'International Convention Hall',
                 'address_ar' => 'الدمام، الكورنيش',
@@ -202,14 +194,14 @@ class EventsSeeder extends Seeder
         $archived->media()->createMany([
             [
                 'media_type' => 'image',
-                'file_url' => 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&h=500&fit=crop',
+                'file_url' => '/assets/event-archive-1.jpg',
                 'caption_ar' => 'حفل افتتاح ملتقى 2025',
                 'caption_en' => '2025 Opening Ceremony',
                 'display_order' => 1,
             ],
             [
                 'media_type' => 'image',
-                'file_url' => 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=500&fit=crop',
+                'file_url' => '/assets/event-archive-2.jpg',
                 'caption_ar' => 'معرض رائدات الأعمال المصاحب',
                 'caption_en' => 'Entrepreneurs Exhibition',
                 'display_order' => 2,

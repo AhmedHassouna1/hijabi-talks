@@ -23,25 +23,16 @@ class TicketCheckin extends Model
         'scanned_at' => 'datetime',
     ];
 
-    /**
-     * Associated ticket.
-     */
     public function ticket(): BelongsTo
     {
         return $this->belongsTo(Ticket::class);
     }
 
-    /**
-     * Event where scan took place.
-     */
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
     }
 
-    /**
-     * Staff member / Gatekeeper who performed the scan.
-     */
     public function scanner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'scanned_by');

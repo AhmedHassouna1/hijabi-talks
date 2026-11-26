@@ -11,14 +11,12 @@ use Illuminate\Database\Seeder;
 
 class CmsSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+
     public function run(): void
     {
-        // 1. Site Settings
+
         $settings = [
-            // Hero
+
             [
                 'group' => SettingGroup::Hero->value,
                 'key' => 'hero_badge',
@@ -87,12 +85,11 @@ class CmsSeeder extends Seeder
                 'key' => 'hero_image_url',
                 'type' => 'text',
                 'value' => [
-                    'ar' => '/assets/hero.png',
-                    'en' => '/assets/hero.png',
+                    'ar' => '/assets/hero.jpg',
+                    'en' => '/assets/hero.jpg',
                 ],
             ],
 
-            // Stats
             [
                 'group' => SettingGroup::Stats->value,
                 'key' => 'events_count',
@@ -130,7 +127,6 @@ class CmsSeeder extends Seeder
                 ],
             ],
 
-            // About
             [
                 'group' => SettingGroup::About->value,
                 'key' => 'tagline',
@@ -186,7 +182,6 @@ class CmsSeeder extends Seeder
                 ],
             ],
 
-            // Contact
             [
                 'group' => SettingGroup::Contact->value,
                 'key' => 'email',
@@ -224,7 +219,6 @@ class CmsSeeder extends Seeder
                 ],
             ],
 
-            // Social Links
             [
                 'group' => SettingGroup::Social->value,
                 'key' => 'instagram',
@@ -270,7 +264,6 @@ class CmsSeeder extends Seeder
             );
         }
 
-        // 2. Partners
         $partners = [
             [
                 'name_ar' => 'مؤسسة التمكين النسائي',
@@ -313,7 +306,6 @@ class CmsSeeder extends Seeder
             );
         }
 
-        // 3. Sample Contact Messages
         $messages = [
             [
                 'name' => 'سارة المنصور',

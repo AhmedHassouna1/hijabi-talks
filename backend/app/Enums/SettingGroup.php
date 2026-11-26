@@ -11,9 +11,6 @@ enum SettingGroup: string
     case Contact = 'contact';
     case Social = 'social';
 
-    /**
-     * Get human-readable label in Arabic.
-     */
     public function labelAr(): string
     {
         return match ($this) {
@@ -26,9 +23,6 @@ enum SettingGroup: string
         };
     }
 
-    /**
-     * Get human-readable label in English.
-     */
     public function labelEn(): string
     {
         return match ($this) {
@@ -41,11 +35,6 @@ enum SettingGroup: string
         };
     }
 
-    /**
-     * Get all values.
-     *
-     * @return array<string>
-     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');

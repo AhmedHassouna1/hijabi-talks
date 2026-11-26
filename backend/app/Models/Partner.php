@@ -24,25 +24,16 @@ class Partner extends Model
         'display_order' => 'integer',
     ];
 
-    /**
-     * Scope active partners.
-     */
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true);
     }
 
-    /**
-     * Scope ordered partners.
-     */
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('display_order', 'asc')->orderBy('id', 'asc');
     }
 
-    /**
-     * Get localized name.
-     */
     public function getLocalizedName(?string $locale = null): string
     {
         $locale = $locale ?: app()->getLocale();

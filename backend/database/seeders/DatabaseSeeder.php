@@ -10,12 +10,10 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed default user accounts for all roles.
-     */
+
     public function run(): void
     {
-        // 1. Administrator Account
+
         User::updateOrCreate(
             ['email' => 'admin@hijabitalks.com'],
             [
@@ -28,7 +26,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Team Member Account
         User::updateOrCreate(
             ['email' => 'team@hijabitalks.com'],
             [
@@ -41,7 +38,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 3. Visitor / Buyer Account
         User::updateOrCreate(
             ['email' => 'visitor@hijabitalks.com'],
             [
@@ -54,13 +50,10 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 4. Seed CMS and Site Content
         $this->call(CmsSeeder::class);
 
-        // 5. Seed Events, Schedules & Media
         $this->call(EventsSeeder::class);
 
-        // 6. Seed Ticket Tiers & Sample Bookings
         $this->call(TicketTiersSeeder::class);
     }
 }

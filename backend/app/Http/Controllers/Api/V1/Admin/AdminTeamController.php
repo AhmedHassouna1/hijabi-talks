@@ -20,9 +20,6 @@ class AdminTeamController extends BaseApiController
         protected TeamManagementService $teamService
     ) {}
 
-    /**
-     * List all team members with search and department filtering.
-     */
     public function index(Request $request): JsonResponse
     {
         $filters = $request->only(['search', 'department', 'status', 'is_lead', 'event_id']);
@@ -42,9 +39,6 @@ class AdminTeamController extends BaseApiController
         ], 'Team members retrieved successfully');
     }
 
-    /**
-     * Store and onboard a new team member.
-     */
     public function store(StoreTeamMemberRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -79,9 +73,6 @@ class AdminTeamController extends BaseApiController
         );
     }
 
-    /**
-     * Show a team member's full profile and event assignments.
-     */
     public function show(User $user): JsonResponse
     {
         $user->load(['teamProfile', 'assignedEvents']);
@@ -92,9 +83,6 @@ class AdminTeamController extends BaseApiController
         );
     }
 
-    /**
-     * Update an existing team member and profile.
-     */
     public function update(UpdateTeamMemberRequest $request, User $user): JsonResponse
     {
         $validated = $request->validated();
@@ -110,12 +98,9 @@ class AdminTeamController extends BaseApiController
         );
     }
 
-    /**
-     * Delete or de-register a team member.
-     */
     public function destroy(User $user): JsonResponse
     {
-        // Don't delete the authenticated admin user
+
         if ($user->id === auth()->id()) {
             return $this->errorResponse('Cannot delete your own administrator account', 422);
         }
@@ -125,9 +110,6 @@ class AdminTeamController extends BaseApiController
         return $this->successResponse(null, 'Team member removed successfully');
     }
 
-    /**
-     * Assign team member to an event.
-     */
     public function assignEvent(AssignEventRequest $request, User $user): JsonResponse
     {
         $validated = $request->validated();
@@ -147,9 +129,6 @@ class AdminTeamController extends BaseApiController
         );
     }
 
-    /**
-     * Unassign team member from an event.
-     */
     public function unassignEvent(User $user, Event $event): JsonResponse
     {
         $this->teamService->unassignMemberFromEvent($user, $event);
@@ -157,9 +136,6 @@ class AdminTeamController extends BaseApiController
         return $this->successResponse(null, 'Team member unassigned from event successfully');
     }
 
-    /**
-     * Get team members assigned to a specific event.
-     */
     public function eventTeam(Event $event): JsonResponse
     {
         $team = $this->teamService->getEventTeam($event);
@@ -170,9 +146,6 @@ class AdminTeamController extends BaseApiController
         );
     }
 
-    /**
-     * Get aggregate team KPIs.
-     */
     public function stats(): JsonResponse
     {
         $stats = $this->teamService->getTeamStats();

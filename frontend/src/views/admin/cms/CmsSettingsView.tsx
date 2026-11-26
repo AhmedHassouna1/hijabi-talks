@@ -25,7 +25,6 @@ export const CmsSettingsView: React.FC = () => {
   const [saving, setSaving] = useState<boolean>(false)
   const [activeTab, setActiveTab] = useState<string>('hero')
 
-  // Form state: key -> { ar: string, en: string } or raw value
   const [formState, setFormState] = useState<Record<string, any>>({})
 
   const loadSettings = async () => {
@@ -92,7 +91,7 @@ export const CmsSettingsView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-xs">
         <div>
           <h1 className="text-2xl font-black text-slate-900">{t('cms.admin.settings_title')}</h1>
@@ -110,21 +109,18 @@ export const CmsSettingsView: React.FC = () => {
         </Button>
       </div>
 
-      {/* Tabs */}
       <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs">
         <Tabs tabs={tabItems} activeTab={activeTab} onChange={setActiveTab} />
       </div>
 
-      {/* Tab Panels */}
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xs space-y-6">
-        {/* HERO TAB */}
+
         {activeTab === 'hero' && (
           <div className="space-y-6">
             <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">
               {t('cms.admin.tab_hero')}
             </h3>
 
-            {/* hero_badge */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Input
                 label="شارة البانر العلوي (عربي)"
@@ -139,7 +135,6 @@ export const CmsSettingsView: React.FC = () => {
               />
             </div>
 
-            {/* hero_title */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Input
                 label="العنوان الرئيسي الأكبر (عربي)"
@@ -154,7 +149,6 @@ export const CmsSettingsView: React.FC = () => {
               />
             </div>
 
-            {/* hero_subtitle */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Textarea
                 label="الوصف التعريفي للبانر (عربي)"
@@ -171,7 +165,6 @@ export const CmsSettingsView: React.FC = () => {
               />
             </div>
 
-            {/* Action buttons text */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Input
                 label="نص زر الفعاليات (عربي)"
@@ -202,7 +195,6 @@ export const CmsSettingsView: React.FC = () => {
           </div>
         )}
 
-        {/* STATS TAB */}
         {activeTab === 'stats' && (
           <div className="space-y-6">
             <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">
@@ -267,7 +259,6 @@ export const CmsSettingsView: React.FC = () => {
           </div>
         )}
 
-        {/* ABOUT TAB */}
         {activeTab === 'about' && (
           <div className="space-y-6">
             <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">
@@ -352,7 +343,6 @@ export const CmsSettingsView: React.FC = () => {
           </div>
         )}
 
-        {/* CONTACT TAB */}
         {activeTab === 'contact' && (
           <div className="space-y-6">
             <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">
@@ -410,7 +400,6 @@ export const CmsSettingsView: React.FC = () => {
           </div>
         )}
 
-        {/* SOCIAL TAB */}
         {activeTab === 'social' && (
           <div className="space-y-6">
             <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">

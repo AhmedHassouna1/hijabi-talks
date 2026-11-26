@@ -18,9 +18,7 @@ use Illuminate\Http\Request;
 
 class CheckoutController extends BaseApiController
 {
-    /**
-     * Initiate a Stripe Checkout session for a pending booking.
-     */
+
     public function createSession(Request $request, StripeService $stripeService): JsonResponse
     {
         $validated = $request->validate([
@@ -47,13 +45,12 @@ class CheckoutController extends BaseApiController
             );
         }
 
-        $frontendUrl = rtrim(config('app.url', 'http://localhost:5173'), '/');
+        $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:5173'), '/');
         $successUrl = $validated['success_url'] ?? "{$frontendUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}";
         $cancelUrl = $validated['cancel_url'] ?? "{$frontendUrl}/checkout/cancel?booking_number={$booking->booking_number}";
 
         $session = $stripeService->createCheckoutSession($booking, $successUrl, $cancelUrl);
 
-        // Record or update pending payment record
         Payment::updateOrCreate(
             ['booking_id' => $booking->id, 'status' => PaymentStatus::PENDING->value],
             [
@@ -75,9 +72,6 @@ class CheckoutController extends BaseApiController
         ], 'Stripe checkout session created successfully');
     }
 
-    /**
-     * Verify payment session and fetch issued tickets.
-     */
     public function verifySession(string $sessionId): JsonResponse
     {
         $payment = Payment::with([
@@ -97,9 +91,6 @@ class CheckoutController extends BaseApiController
         ], 'Checkout session verification retrieved successfully');
     }
 
-    /**
-     * Complete a test mock checkout session (Sandbox helper).
-     */
     public function mockComplete(Request $request, TicketService $ticketService): JsonResponse
     {
         $validated = $request->validate([
@@ -118,9 +109,6 @@ class CheckoutController extends BaseApiController
         ], 'Mock payment completed and tickets issued successfully');
     }
 
-    /**
-     * Public ticket details lookup by code.
-     */
     public function ticket(string $ticketCode): JsonResponse
     {
         $ticket = Ticket::with(['ticketTier', 'booking.event'])

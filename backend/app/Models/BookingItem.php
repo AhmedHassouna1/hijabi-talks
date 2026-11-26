@@ -26,25 +26,16 @@ class BookingItem extends Model
         'attendee_details' => 'array',
     ];
 
-    /**
-     * Parent booking relationship.
-     */
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class);
     }
 
-    /**
-     * Target ticket tier relationship.
-     */
     public function ticketTier(): BelongsTo
     {
         return $this->belongsTo(TicketTier::class);
     }
 
-    /**
-     * Issued tickets for this booking item.
-     */
     public function tickets(): HasMany
     {
         return $this->hasMany(Ticket::class);

@@ -10,9 +10,6 @@ enum TaskStatus: string
     case Completed = 'completed';
     case Cancelled = 'cancelled';
 
-    /**
-     * Get Arabic label.
-     */
     public function labelAr(): string
     {
         return match ($this) {
@@ -24,9 +21,6 @@ enum TaskStatus: string
         };
     }
 
-    /**
-     * Get English label.
-     */
     public function labelEn(): string
     {
         return match ($this) {
@@ -38,9 +32,6 @@ enum TaskStatus: string
         };
     }
 
-    /**
-     * Get badge color style.
-     */
     public function color(): string
     {
         return match ($this) {
@@ -52,11 +43,6 @@ enum TaskStatus: string
         };
     }
 
-    /**
-     * All values.
-     *
-     * @return array<string>
-     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');

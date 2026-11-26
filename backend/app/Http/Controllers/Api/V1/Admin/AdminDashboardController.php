@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class AdminDashboardController extends BaseApiController
 {
-    /**
-     * Get admin-only metrics (Admin role required).
-     */
+
     public function stats(Request $request): JsonResponse
     {
         return $this->successResponse([
@@ -24,9 +22,6 @@ class AdminDashboardController extends BaseApiController
         ], 'Admin dashboard metrics retrieved successfully');
     }
 
-    /**
-     * Get team-level tasks preview (Admin & Team Member roles allowed).
-     */
     public function teamPreview(Request $request): JsonResponse
     {
         return $this->successResponse([

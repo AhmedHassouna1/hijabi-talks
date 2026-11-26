@@ -19,9 +19,6 @@ class AdminTaskController extends BaseApiController
         protected TaskService $taskService
     ) {}
 
-    /**
-     * List tasks with filters and stats.
-     */
     public function index(Request $request): JsonResponse
     {
         $filters = $request->only(['event_id', 'status', 'priority', 'assignee_id', 'search', 'overdue']);
@@ -42,9 +39,6 @@ class AdminTaskController extends BaseApiController
         ], 'Tasks retrieved successfully');
     }
 
-    /**
-     * Store a new task.
-     */
     public function store(StoreTaskRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -60,9 +54,6 @@ class AdminTaskController extends BaseApiController
         );
     }
 
-    /**
-     * Show task details.
-     */
     public function show(Task $task): JsonResponse
     {
         $task->load(['event', 'creator', 'assignees.teamProfile']);
@@ -73,9 +64,6 @@ class AdminTaskController extends BaseApiController
         );
     }
 
-    /**
-     * Update an existing task.
-     */
     public function update(UpdateTaskRequest $request, Task $task): JsonResponse
     {
         $validated = $request->validated();
@@ -90,9 +78,6 @@ class AdminTaskController extends BaseApiController
         );
     }
 
-    /**
-     * Quick status update.
-     */
     public function updateStatus(UpdateTaskStatusRequest $request, Task $task): JsonResponse
     {
         $validated = $request->validated();
@@ -104,9 +89,6 @@ class AdminTaskController extends BaseApiController
         );
     }
 
-    /**
-     * Delete a task.
-     */
     public function destroy(Task $task): JsonResponse
     {
         $this->taskService->deleteTask($task);
@@ -114,9 +96,6 @@ class AdminTaskController extends BaseApiController
         return $this->successResponse(null, 'Task deleted successfully');
     }
 
-    /**
-     * Get tasks for a specific event.
-     */
     public function eventTasks(Event $event): JsonResponse
     {
         $tasks = $this->taskService->listTasks(['event_id' => $event->id], 100);
@@ -127,9 +106,6 @@ class AdminTaskController extends BaseApiController
         ], 'Event tasks retrieved successfully');
     }
 
-    /**
-     * Get global task KPIs.
-     */
     public function stats(Request $request): JsonResponse
     {
         $eventId = $request->input('event_id') ? (int) $request->input('event_id') : null;

@@ -157,7 +157,6 @@ class BookingTest extends TestCase
             'quantity' => 2,
         ]);
 
-        // Verify remaining capacity decreased
         $this->assertEquals(8, $this->standardTier->fresh()->remaining_capacity);
         $this->assertEquals(4, $this->vipTier->fresh()->remaining_capacity);
     }
@@ -171,7 +170,7 @@ class BookingTest extends TestCase
             'items' => [
                 [
                     'ticket_tier_id' => $this->vipTier->id,
-                    'quantity' => 4, // Max allowed is 2
+                    'quantity' => 4,
                 ],
             ],
         ];
@@ -184,7 +183,7 @@ class BookingTest extends TestCase
 
     public function test_booking_creation_strictly_prevents_overselling(): void
     {
-        // Standard tier has capacity of 10. Let's fill 9 seats.
+
         $payload1 = [
             'event_id' => $this->publishedEvent->id,
             'customer_name' => 'عميل 1',
@@ -211,7 +210,6 @@ class BookingTest extends TestCase
         ];
         $this->postJson('/api/v1/bookings', $payload2)->assertStatus(201);
 
-        // Now remaining capacity is 1. Attempting to book 2 should fail with 422!
         $payload3 = [
             'event_id' => $this->publishedEvent->id,
             'customer_name' => 'عميل 3',
@@ -270,13 +268,12 @@ class BookingTest extends TestCase
 
     public function test_admin_can_manage_ticket_tiers(): void
     {
-        // 1. List tiers
+
         $this->actingAs($this->admin)
             ->getJson("/api/v1/admin/events/{$this->publishedEvent->id}/ticket-tiers")
             ->assertStatus(200)
             ->assertJsonCount(2, 'data');
 
-        // 2. Create tier
         $createRes = $this->actingAs($this->admin)
             ->postJson("/api/v1/admin/events/{$this->publishedEvent->id}/ticket-tiers", [
                 'name_ar' => 'فئة افتراضية',
@@ -293,7 +290,6 @@ class BookingTest extends TestCase
 
         $newTierId = $createRes->json('data.id');
 
-        // 3. Update tier
         $this->actingAs($this->admin)
             ->putJson("/api/v1/admin/ticket-tiers/{$newTierId}", [
                 'name_en' => 'Virtual Pass Updated',
@@ -303,7 +299,6 @@ class BookingTest extends TestCase
             ->assertJsonPath('data.name_en', 'Virtual Pass Updated')
             ->assertJsonPath('data.price', 45);
 
-        // 4. Delete tier (empty tier without bookings)
         $this->actingAs($this->admin)
             ->deleteJson("/api/v1/admin/ticket-tiers/{$newTierId}")
             ->assertStatus(200);
@@ -313,7 +308,7 @@ class BookingTest extends TestCase
 
     public function test_admin_can_list_and_update_bookings(): void
     {
-        // Create sample booking
+
         $booking = Booking::create([
             'event_id' => $this->publishedEvent->id,
             'customer_name' => 'مريم يوسف',
@@ -325,19 +320,16 @@ class BookingTest extends TestCase
             'expires_at' => now()->addMinutes(15),
         ]);
 
-        // 1. Admin lists bookings
         $this->actingAs($this->admin)
             ->getJson('/api/v1/admin/bookings')
             ->assertStatus(200)
             ->assertJsonPath('success', true);
 
-        // 2. Admin views single booking
         $this->actingAs($this->admin)
             ->getJson("/api/v1/admin/bookings/{$booking->id}")
             ->assertStatus(200)
             ->assertJsonPath('data.customer_name', 'مريم يوسف');
 
-        // 3. Admin confirms booking
         $this->actingAs($this->admin)
             ->patchJson("/api/v1/admin/bookings/{$booking->id}/status", [
                 'status' => 'confirmed',

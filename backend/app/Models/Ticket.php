@@ -30,9 +30,6 @@ class Ticket extends Model
         'used_at' => 'datetime',
     ];
 
-    /**
-     * Boot logic: auto-generate unique ticket code and security hash if not provided.
-     */
     protected static function boot(): void
     {
         parent::boot();
@@ -57,49 +54,31 @@ class Ticket extends Model
         });
     }
 
-    /**
-     * Parent booking relationship.
-     */
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class);
     }
 
-    /**
-     * Parent booking item relationship.
-     */
     public function bookingItem(): BelongsTo
     {
         return $this->belongsTo(BookingItem::class);
     }
 
-    /**
-     * Associated ticket tier.
-     */
     public function ticketTier(): BelongsTo
     {
         return $this->belongsTo(TicketTier::class);
     }
 
-    /**
-     * Check if ticket is currently valid for gate entry.
-     */
     public function isValid(): bool
     {
         return $this->status === TicketStatus::VALID;
     }
 
-    /**
-     * User who checked in this ticket.
-     */
     public function checkedInBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'checked_in_by');
     }
 
-    /**
-     * Check-in scan audit history.
-     */
     public function checkins(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(TicketCheckin::class);

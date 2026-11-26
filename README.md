@@ -1,55 +1,38 @@
-# مشروع Hijabi Talks (حجابي توكس)
+# Hijabi Talks
 
-منصة متكاملة لإدارة وتنظيم الفعاليات، حجز التذاكر، جمع التبرعات، واستقبال طلبات الانضمام للفريق.
+منصة متكاملة لإدارة وتنظيم الفعاليات، حجز التذاكر الإلكترونية، جمع التبرعات، وإدارة طلبات الانضمام للفريق.
 
----
+## هيكلية المشروع
 
-## 📚 وثائق المشروع ودستور التطوير (Project Documentation)
-تم توثيق وتثبيت كافة تفاصيل المشروع في مسار `docs/` والملفات الإرشادية للمشروع:
-- **[وثيقة المتطلبات والتصور الوظيفي](file:///d:/hijabi-talks/docs/01-PROJECT_SPECIFICATION.md):** تشمل تفاصيل واجهة الزوار، لوحة التحكم، التبرعات، ونظام التوظيف.
-- **[دستور التطوير والقواعد الهندسية](file:///d:/hijabi-talks/docs/02-ENGINEERING_CONSTITUTION.md):** معايير الكود، Clean Architecture، الـ Design Patterns، وقواعد Laravel و React.
-- **[خارطة طريق التنفيذ (15 مرحلة)](file:///d:/hijabi-talks/docs/03-ROADMAP.md):** التدرج المنطقي للتنفيذ وقاعدة الإنجاز المتكامل (Backend + Frontend).
-
----
-
-## 🏗️ هيكلية المشروع
-```
+```text
 hijabi-talks/
-├── backend/       # مشروع Laravel (API)
-├── frontend/      # مشروع React (Vite + TypeScript)
-├── docs/          # الوثائق الرسمية ودستور التطوير
-├── GEMINI.md      # القواعد الإرشادية لنظام الذكاء الاصطناعي والمطورين
-└── AGENTS.md      # تعليمات الوكلاء البرمجيين
+├── backend/       # Laravel REST API (PHP 8.2+)
+├── frontend/      # React + TypeScript (Vite)
+└── docs/          # المواصفات والمعايير الهندسية
 ```
 
----
+## التشغيل المحلي
 
-## 🚀 طريقة تشغيل المشروع محلياً
-
-### 1. تشغيل الباك إند (Backend - Laravel):
-افتح نافذة تيرمينال جديدة وتوجه لمجلد الباك:
+### 1. الخلفية (Backend - Laravel)
 ```bash
 cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
 php artisan serve
 ```
-> سيعمل السيرفر افتراضياً على: `http://127.0.0.1:8000`  
-> مسار اختبار الـ API هو: `http://127.0.0.1:8000/api/test`
+يعمل الخادم افتراضياً على `http://127.0.0.1:8000`، ونقطة فحص الحالة على `/api/v1/health`.
 
----
-
-### 2. تشغيل الفرونت إند (Frontend - React):
-افتح نافذة تيرمينال أخرى وتوجه لمجلد الفرونت:
+### 2. الواجهة الأمامية (Frontend - React)
 ```bash
 cd frontend
+npm install
 npm run dev
 ```
-> سيعمل التطبيق افتراضياً على: `http://localhost:5173`
+يعمل التطبيق افتراضياً على `http://localhost:5173`.
 
----
-
-## ⚙️ تفاصيل الإعدادات المجهزة مسبقاً
-- **Laravel 12** مع PHP 8.2+
-- **Laravel Sanctum** و مسارات `routes/api.php` جاهزة لبناء الـ APIs.
-- إعدادات **CORS** مفعلة للاتصال المباشر بين React و Laravel.
-- قاعدة بيانات SQLite الافتراضية مهيأة ومشغّل عليها Migrations الأولية (يمكنك التبديل إلى MySQL في ملف `.env` لاحقاً).
-- **React 19 + Vite** مع مكتبة **Axios** جاهزة لربط الطلبات.
+## المكونات التقنية الرئيسية
+- **Backend:** Laravel 12، PHP 8.2+، Laravel Sanctum للمصادقة، وواجهات RESTful API بإصدار `/api/v1`.
+- **Frontend:** React 19، TypeScript، Vite، Tailwind CSS، Framer Motion، ودعم ثنائي اللغة (العربية RTL / الإنجليزية LTR).
+- **Payments & Ticketing:** تكامل Stripe Checkout وWebhooks، وحجز التذاكر مع قفل المعاملات وإصدار رموز QR.

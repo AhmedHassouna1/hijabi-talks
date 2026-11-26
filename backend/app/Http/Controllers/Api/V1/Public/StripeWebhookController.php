@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api\V1\Public;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\Donation;
 use App\Models\Payment;
+use App\Services\DonationService;
 use App\Services\StripeService;
 use App\Services\TicketService;
 use Illuminate\Http\JsonResponse;
@@ -14,18 +16,16 @@ use Illuminate\Support\Facades\Log;
 
 class StripeWebhookController extends Controller
 {
-    /**
-     * Handle incoming signed Stripe Webhook events.
-     */
+
     public function handle(
         Request $request,
         StripeService $stripeService,
-        TicketService $ticketService
+        TicketService $ticketService,
+        DonationService $donationService
     ): JsonResponse {
         $payload = $request->getContent();
         $signatureHeader = $request->header('Stripe-Signature');
 
-        // 1. Mandatory Webhook Signature Verification
         if (! $stripeService->verifyWebhookSignature($payload, $signatureHeader)) {
             Log::warning('Rejected Stripe webhook with invalid signature.');
 
@@ -44,14 +44,36 @@ class StripeWebhookController extends Controller
 
         Log::info("Processing Stripe webhook: {$eventType}", ['id' => $event['id'] ?? null]);
 
-        // 2. Handle Checkout Session Completed
         if ($eventType === 'checkout.session.completed') {
             $sessionId = $eventData['id'] ?? null;
             $paymentIntentId = $eventData['payment_intent'] ?? null;
-            $bookingId = $eventData['metadata']['booking_id'] ?? null;
-            $bookingNumber = $eventData['metadata']['booking_number'] ?? null;
+            $metadata = $eventData['metadata'] ?? [];
 
-            // Find payment by session ID
+            if (($metadata['payment_type'] ?? null) === 'donation' || ! empty($metadata['donation_id'])) {
+                $donation = null;
+                if (! empty($metadata['donation_id'])) {
+                    $donation = Donation::find($metadata['donation_id']);
+                } elseif ($sessionId) {
+                    $donation = Donation::where('stripe_session_id', $sessionId)->first();
+                }
+
+                if ($donation) {
+                    if ($donation->isCompleted()) {
+                        return response()->json([
+                            'received' => true,
+                            'idempotent' => true,
+                        ]);
+                    }
+
+                    $donationService->completeDonation($donation, $paymentIntentId, $eventData);
+                }
+
+                return response()->json(['received' => true]);
+            }
+
+            $bookingId = $metadata['booking_id'] ?? null;
+            $bookingNumber = $metadata['booking_number'] ?? null;
+
             $payment = Payment::where('stripe_session_id', $sessionId)->first();
 
             // Idempotency check: if payment already succeeded, skip duplicated execution
@@ -62,7 +84,6 @@ class StripeWebhookController extends Controller
                 ]);
             }
 
-            // Find target booking
             $booking = null;
             if ($bookingId) {
                 $booking = Booking::with(['items.ticketTier', 'event'])->find($bookingId);
@@ -92,17 +113,20 @@ class StripeWebhookController extends Controller
                     ]);
                 }
 
-                // Issue tickets and mark booking as confirmed
                 $ticketService->issueTicketsForBooking($booking, $payment);
             }
         }
 
-        // 3. Handle Payment Intent Failed
         if ($eventType === 'payment_intent.payment_failed') {
             $paymentIntentId = $eventData['id'] ?? null;
             if ($paymentIntentId) {
                 Payment::where('stripe_payment_intent_id', $paymentIntentId)
                     ->update(['status' => PaymentStatus::FAILED]);
+
+                $donation = Donation::where('stripe_payment_intent_id', $paymentIntentId)->first();
+                if ($donation) {
+                    $donationService->markFailed($donation, $eventData);
+                }
             }
         }
 

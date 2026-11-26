@@ -2,9 +2,7 @@ import { apiClient as api } from './client'
 import type { Payment, PaymentStats } from '../types/payments'
 
 export const paymentsService = {
-  /**
-   * Admin: List payments with filters & metrics
-   */
+
   async getAdminPayments(params?: {
     status?: string
     search?: string
@@ -28,17 +26,11 @@ export const paymentsService = {
     }
   },
 
-  /**
-   * Admin: Get single payment transaction details
-   */
   async getAdminPayment(id: number): Promise<Payment> {
     const res = await api.get(`/admin/payments/${id}`)
     return res.data.data
   },
 
-  /**
-   * Admin: Process refund for a payment
-   */
   async refundAdminPayment(id: number): Promise<Payment> {
     const res = await api.post(`/admin/payments/${id}/refund`)
     return res.data.data

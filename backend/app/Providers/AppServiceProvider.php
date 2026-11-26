@@ -9,20 +9,15 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+
     public function register(): void
     {
-        //
+
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Configure strict rate limiter for login attempts (5 attempts per minute)
+
         RateLimiter::for('login', function (Request $request) {
             $email = (string) $request->input('email');
 
@@ -40,7 +35,6 @@ class AppServiceProvider extends ServiceProvider
                 });
         });
 
-        // Configure rate limiter for contact form inquiries (5 submissions per minute per IP)
         RateLimiter::for('contact', function (Request $request) {
             return Limit::perMinute(5)
                 ->by($request->ip())

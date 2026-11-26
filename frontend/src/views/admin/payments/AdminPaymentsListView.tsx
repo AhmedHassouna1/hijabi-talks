@@ -68,7 +68,7 @@ export const AdminPaymentsListView: React.FC = () => {
   }, [loadPayments])
 
   const handleRefund = async (paymentId: number) => {
-    if (!window.confirm(t('admin.payments.confirm_refund'))) return
+    if (!window.confirm(t('events.payments.confirm_refund'))) return
 
     setRefunding(true)
     try {
@@ -112,7 +112,7 @@ export const AdminPaymentsListView: React.FC = () => {
     },
     {
       key: 'booking',
-      header: t('admin.payments.booking'),
+      header: t('events.payments.booking'),
       render: (item: Payment) => (
         <div className="text-xs space-y-0.5">
           <div className="font-mono font-bold text-rose-700">{item.booking_number || 'N/A'}</div>
@@ -123,7 +123,7 @@ export const AdminPaymentsListView: React.FC = () => {
     },
     {
       key: 'amount',
-      header: t('admin.payments.amount'),
+      header: t('events.payments.amount'),
       render: (item: Payment) => (
         <div className="text-sm font-black text-slate-900">
           ${item.amount.toFixed(2)} <span className="text-[10px] text-slate-400 font-normal">{item.currency}</span>
@@ -132,7 +132,7 @@ export const AdminPaymentsListView: React.FC = () => {
     },
     {
       key: 'method',
-      header: t('admin.payments.method'),
+      header: t('events.payments.method'),
       render: (item: Payment) => (
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">
           <CreditCard className="w-3.5 h-3.5 text-[#635bff]" />
@@ -142,12 +142,12 @@ export const AdminPaymentsListView: React.FC = () => {
     },
     {
       key: 'status',
-      header: t('admin.payments.status'),
+      header: t('events.payments.status'),
       render: (item: Payment) => getStatusBadge(item.status, item.status_label),
     },
     {
       key: 'date',
-      header: t('admin.payments.date'),
+      header: t('events.payments.date'),
       render: (item: Payment) => (
         <div className="text-[11px] text-slate-500">
           {new Date(item.created_at).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US', {
@@ -179,7 +179,7 @@ export const AdminPaymentsListView: React.FC = () => {
               size="sm"
               variant="outline"
               className="p-1.5 h-auto rounded-lg text-amber-700 hover:bg-amber-50 hover:border-amber-200"
-              title={t('admin.payments.refund_button')}
+              title={t('events.payments.refund_button')}
               onClick={() => handleRefund(item.id)}
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -192,11 +192,11 @@ export const AdminPaymentsListView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-xs">
         <div>
-          <h1 className="text-2xl font-black text-slate-900">{t('admin.payments.title')}</h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1">{t('admin.payments.subtitle')}</p>
+          <h1 className="text-2xl font-black text-slate-900">{t('events.payments.title')}</h1>
+          <p className="text-slate-500 text-xs sm:text-sm mt-1">{t('events.payments.subtitle')}</p>
         </div>
 
         <Button
@@ -211,35 +211,33 @@ export const AdminPaymentsListView: React.FC = () => {
         </Button>
       </div>
 
-      {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="col-span-2 lg:col-span-1 bg-gradient-to-br from-emerald-800 to-teal-900 text-white p-4 rounded-2xl shadow-sm space-y-1">
-          <div className="text-xs font-semibold text-emerald-200">{t('admin.payments.stat_revenue')}</div>
+          <div className="text-xs font-semibold text-emerald-200">{t('events.payments.stat_revenue')}</div>
           <div className="text-2xl font-black text-white">${stats.total_revenue.toFixed(2)}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
-          <div className="text-xs font-semibold text-emerald-600">{t('admin.payments.stat_succeeded')}</div>
+          <div className="text-xs font-semibold text-emerald-600">{t('events.payments.stat_succeeded')}</div>
           <div className="text-2xl font-black text-emerald-700">{stats.succeeded_count}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
-          <div className="text-xs font-semibold text-amber-600">{t('admin.payments.stat_pending')}</div>
+          <div className="text-xs font-semibold text-amber-600">{t('events.payments.stat_pending')}</div>
           <div className="text-2xl font-black text-amber-700">{stats.pending_count}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
-          <div className="text-xs font-semibold text-rose-500">{t('admin.payments.stat_failed')}</div>
+          <div className="text-xs font-semibold text-rose-500">{t('events.payments.stat_failed')}</div>
           <div className="text-2xl font-black text-rose-600">{stats.failed_count}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
-          <div className="text-xs font-semibold text-slate-400">{t('admin.payments.stat_refunded')}</div>
+          <div className="text-xs font-semibold text-slate-400">{t('events.payments.stat_refunded')}</div>
           <div className="text-2xl font-black text-slate-700">{stats.refunded_count}</div>
         </div>
       </div>
 
-      {/* Search and Filters */}
       <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-slate-400 absolute inset-y-0 my-auto start-3 pointer-events-none" />
@@ -249,12 +247,11 @@ export const AdminPaymentsListView: React.FC = () => {
               setSearch(e.target.value)
               setCurrentPage(1)
             }}
-            placeholder={t('admin.payments.search_placeholder')}
+            placeholder={t('events.payments.search_placeholder')}
             className="ps-9"
           />
         </div>
 
-        {/* Status Filters */}
         <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto text-xs">
           {[
             { id: '', label: t('states.filter_all') },
@@ -281,12 +278,11 @@ export const AdminPaymentsListView: React.FC = () => {
         </div>
       </div>
 
-      {/* DataTable */}
       <DataTable
         data={payments}
         columns={columns}
         isLoading={loading}
-        emptyMessage={t('admin.payments.empty')}
+        emptyMessage={t('events.payments.empty')}
         emptySubtitle={isRtl ? 'لا توجد عمليات تطابق البحث.' : 'No transactions matching query.'}
         currentPage={currentPage}
         totalPages={totalPages}
@@ -294,7 +290,6 @@ export const AdminPaymentsListView: React.FC = () => {
         keyExtractor={(item) => item.id}
       />
 
-      {/* Payment Details Modal */}
       {selectedPayment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
           <motion.div
@@ -302,7 +297,7 @@ export const AdminPaymentsListView: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-8"
           >
-            {/* Header */}
+
             <div className="bg-gradient-to-r from-slate-900 to-slate-950 p-6 text-white flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold">{isRtl ? 'تفاصيل المعاملة المالية' : 'Transaction Details'}</h3>
@@ -320,7 +315,7 @@ export const AdminPaymentsListView: React.FC = () => {
             <div className="p-6 space-y-5 text-xs sm:text-sm">
               <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
                 <div>
-                  <div className="text-xs text-slate-400 font-semibold">{t('admin.payments.amount')}</div>
+                  <div className="text-xs text-slate-400 font-semibold">{t('events.payments.amount')}</div>
                   <div className="text-2xl font-black text-rose-700 mt-1">
                     ${selectedPayment.amount.toFixed(2)} {selectedPayment.currency}
                   </div>
@@ -329,14 +324,13 @@ export const AdminPaymentsListView: React.FC = () => {
                 <div>{getStatusBadge(selectedPayment.status, selectedPayment.status_label)}</div>
               </div>
 
-              {/* Stripe Session & IDs */}
               <div className="space-y-2 bg-slate-50 p-4 rounded-2xl border border-slate-100 font-mono text-xs">
                 <div>
                   <span className="text-slate-400 block text-[10px] font-sans">
-                    {t('admin.payments.session_id')}:
+                    {t('events.payments.session_id')}:
                   </span>
                   <div className="flex items-center justify-between text-slate-700 mt-0.5">
-                    <span className="truncate max-w-[320px]">{selectedPayment.stripe_session_id || 'N/A'}</span>
+                    <span className="truncate max-w-full sm:w-[320px]">{selectedPayment.stripe_session_id || 'N/A'}</span>
                     {selectedPayment.stripe_session_id && (
                       <button onClick={() => copyText(selectedPayment.stripe_session_id!)} className="hover:text-rose-700">
                         {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -353,16 +347,14 @@ export const AdminPaymentsListView: React.FC = () => {
                 )}
               </div>
 
-              {/* Customer details */}
               <div className="space-y-1.5 p-4 rounded-2xl border border-slate-200/80">
                 <div className="font-bold text-slate-800">{selectedPayment.customer_name}</div>
                 <div className="text-slate-500 text-xs font-mono">{selectedPayment.customer_email}</div>
                 <div className="text-slate-400 text-xs">
-                  {t('admin.payments.booking')}: <strong>{selectedPayment.booking_number}</strong>
+                  {t('events.payments.booking')}: <strong>{selectedPayment.booking_number}</strong>
                 </div>
               </div>
 
-              {/* Footer Actions */}
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                 {selectedPayment.status === 'succeeded' ? (
                   <Button
@@ -373,7 +365,7 @@ export const AdminPaymentsListView: React.FC = () => {
                     className="rounded-xl"
                   >
                     <RotateCcw className="w-3.5 h-3.5 me-1.5" />
-                    <span>{refunding ? t('states.loading') : t('admin.payments.refund_button')}</span>
+                    <span>{refunding ? t('states.loading') : t('events.payments.refund_button')}</span>
                   </Button>
                 ) : <div />}
 

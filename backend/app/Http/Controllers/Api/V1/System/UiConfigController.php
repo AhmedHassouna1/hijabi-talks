@@ -8,15 +8,12 @@ use Illuminate\Http\Request;
 
 class UiConfigController extends BaseApiController
 {
-    /**
-     * Get system UI configuration, brand identity, and role-based navigation menus.
-     */
+
     public function config(Request $request): JsonResponse
     {
         $user = $request->user('sanctum') ?? $request->user();
         $role = $user ? $user->role->value : 'guest';
 
-        // 1. Brand Identity Metadata
         $brand = [
             'name' => 'Hijabi Talks',
             'tagline_ar' => 'المنصة الرسمية لإدارة الفعاليات وحجز التذاكر',
@@ -32,7 +29,6 @@ class UiConfigController extends BaseApiController
             'copyright_en' => 'All rights reserved © Hijabi Talks',
         ];
 
-        // 2. Public Navigation Links (Guest & General)
         $publicMenu = [
             ['key' => 'home', 'label_ar' => 'الرئيسية', 'label_en' => 'Home', 'path' => '/'],
             ['key' => 'events', 'label_ar' => 'الفعاليات', 'label_en' => 'Events', 'path' => '/events'],
@@ -43,7 +39,6 @@ class UiConfigController extends BaseApiController
             ['key' => 'design_system', 'label_ar' => 'نظام التصميم', 'label_en' => 'Design System', 'path' => '/design-system'],
         ];
 
-        // 3. Dynamic Dashboard Navigation by Role
         $dashboardMenu = match ($role) {
             'admin' => [
                 [
@@ -108,11 +103,14 @@ class UiConfigController extends BaseApiController
             default => [],
         };
 
-        // 4. Feature Flags
+        $recruitmentOpen = \Illuminate\Support\Facades\Schema::hasTable('recruitment_forms')
+            ? (\App\Models\RecruitmentForm::query()->value('is_open') ?? true)
+            : true;
+
         $featureFlags = [
             'ticketing_active' => true,
             'donations_enabled' => true,
-            'recruitment_open' => true,
+            'recruitment_open' => (bool) $recruitmentOpen,
             'qr_checkin_enabled' => true,
         ];
 

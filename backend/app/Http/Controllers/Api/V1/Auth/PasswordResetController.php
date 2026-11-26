@@ -13,9 +13,7 @@ use Illuminate\Support\Str;
 
 class PasswordResetController extends BaseApiController
 {
-    /**
-     * Send or generate password reset token.
-     */
+
     public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
         $email = strtolower(trim($request->validated()['email']));
@@ -29,7 +27,6 @@ class PasswordResetController extends BaseApiController
             ]
         );
 
-        // For local development and verification, we include the raw token in debug data
         $isDebug = config('app.debug') || config('app.env') === 'local';
 
         return $this->successResponse([
@@ -39,9 +36,6 @@ class PasswordResetController extends BaseApiController
         ], 'Password reset instructions generated successfully');
     }
 
-    /**
-     * Reset user password using token.
-     */
     public function resetPassword(ResetPasswordRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -57,7 +51,6 @@ class PasswordResetController extends BaseApiController
             );
         }
 
-        // Verify token expiry (60 minutes)
         if (now()->diffInMinutes($record->created_at) > 60) {
             DB::table('password_reset_tokens')->where('email', $email)->delete();
 
@@ -67,7 +60,6 @@ class PasswordResetController extends BaseApiController
             );
         }
 
-        // Verify token hash
         if (! Hash::check($rawToken, $record->token)) {
             return $this->errorResponse(
                 'رمز الاستعادة غير صحيح / Invalid reset token',
@@ -84,10 +76,8 @@ class PasswordResetController extends BaseApiController
             'password' => Hash::make($validated['password']),
         ]);
 
-        // Revoke all existing tokens for safety
         $user->tokens()->delete();
 
-        // Remove token from database
         DB::table('password_reset_tokens')->where('email', $email)->delete();
 
         return $this->successResponse(

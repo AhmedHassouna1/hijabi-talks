@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import {
   User as UserIcon,
   Mail,
@@ -6,10 +6,7 @@ import {
   Shield,
   Clock,
   LogOut,
-  ShieldCheck,
-  ShieldAlert,
   Activity,
-  Layers,
   Sparkles,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -17,68 +14,10 @@ import { useLanguage } from '../../context/LanguageContext'
 import { Card } from '../../components/common/Card'
 import { Button } from '../../components/common/Button'
 import { Badge } from '../../components/common/Badge'
-import { authService } from '../../api/auth'
-import type { AdminStatsData, TeamPreviewData } from '../../types/auth'
-import type { ApiError } from '../../types/api'
 
 export const DashboardView: React.FC = () => {
   const { user, logout, logoutAll, isLoading } = useAuth()
   const { t, language } = useLanguage()
-
-  const [testingAdmin, setTestingAdmin] = useState(false)
-  const [testingTeam, setTestingTeam] = useState(false)
-  const [testResult, setTestResult] = useState<{
-    type: 'admin' | 'team'
-    success: boolean
-    message: string
-    data?: AdminStatsData | TeamPreviewData
-  } | null>(null)
-
-  const handleTestAdminApi = async () => {
-    setTestingAdmin(true)
-    setTestResult(null)
-    try {
-      const response = await authService.getAdminStats()
-      setTestResult({
-        type: 'admin',
-        success: true,
-        message: t('auth.admin_api_success'),
-        data: response.data,
-      })
-    } catch (err: unknown) {
-      const apiErr = err as ApiError
-      setTestResult({
-        type: 'admin',
-        success: false,
-        message: apiErr.status === 403 ? t('auth.admin_api_forbidden') : apiErr.message,
-      })
-    } finally {
-      setTestingAdmin(false)
-    }
-  }
-
-  const handleTestTeamApi = async () => {
-    setTestingTeam(true)
-    setTestResult(null)
-    try {
-      const response = await authService.getTeamPreview()
-      setTestResult({
-        type: 'team',
-        success: true,
-        message: t('auth.team_api_success'),
-        data: response.data,
-      })
-    } catch (err: unknown) {
-      const apiErr = err as ApiError
-      setTestResult({
-        type: 'team',
-        success: false,
-        message: apiErr.status === 403 ? t('auth.team_api_forbidden') : apiErr.message,
-      })
-    } finally {
-      setTestingTeam(false)
-    }
-  }
 
   if (!user) return null
 
@@ -87,7 +26,7 @@ export const DashboardView: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Top Welcome Banner */}
+
       <div className="bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 text-xs font-medium">
@@ -95,10 +34,11 @@ export const DashboardView: React.FC = () => {
             <span>{user.role_label[language]}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            مرحباً بك، {user.name}
+            {language === 'ar' ? `مرحباً بك، ${user.name}` : `Welcome back, ${user.name}`}
           </h1>
           <p className="text-slate-300 text-xs sm:text-sm">
-            أنت مسجل حالياً ومخول بصلاحيات دور: <strong className="text-rose-300">{user.role_label[language]}</strong>
+            {language === 'ar' ? 'أنت مسجل حالياً ومخول بصلاحيات دور: ' : 'Signed in with role: '}
+            <strong className="text-rose-300">{user.role_label[language]}</strong>
           </p>
         </div>
 
@@ -126,7 +66,6 @@ export const DashboardView: React.FC = () => {
         </div>
       </div>
 
-      {/* Profile Details & Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card title={t('auth.profile_summary')} subtitle="Account Information">
           <div className="space-y-4">
@@ -168,8 +107,7 @@ export const DashboardView: React.FC = () => {
           </div>
         </Card>
 
-        {/* Role & Status Card */}
-        <Card title={t('auth.role')} subtitle="RBAC Level">
+        <Card title={t('auth.role')}>
           <div className="space-y-4">
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
               <div className="flex items-center gap-2">
@@ -205,87 +143,39 @@ export const DashboardView: React.FC = () => {
           </div>
         </Card>
 
-        {/* Active Modules by Role */}
-        <Card title="الوحدات المتاحة لك (Active Modules)" subtitle="Based on RBAC">
+        <Card title={language === 'ar' ? 'الصلاحيات المتاحة' : 'Available Access'}>
           <div className="space-y-2">
             <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 text-xs">
-              <span className="font-medium text-slate-700">تصفح الفعاليات والتذاكر</span>
-              <Badge variant="success">متاح</Badge>
+              <span className="font-medium text-slate-700">
+                {language === 'ar' ? 'تصفح الفعاليات والتذاكر' : 'Browse Events & Tickets'}
+              </span>
+              <Badge variant="success">{language === 'ar' ? 'متاح' : 'Available'}</Badge>
             </div>
 
             <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 text-xs">
-              <span className="font-medium text-slate-700">إدارة مهام وتنسيق الفعاليات</span>
+              <span className="font-medium text-slate-700">
+                {language === 'ar' ? 'إدارة مهام وتنسيق الفعاليات' : 'Tasks & Event Coordination'}
+              </span>
               <Badge variant={user.role === 'visitor' ? 'neutral' : 'success'}>
-                {user.role === 'visitor' ? 'غير مصرح' : 'متاح'}
+                {user.role === 'visitor'
+                  ? (language === 'ar' ? 'غير مصرح' : 'Restricted')
+                  : (language === 'ar' ? 'متاح' : 'Available')}
               </Badge>
             </div>
 
             <div className="flex items-center justify-between p-2.5 rounded-xl border border-slate-100 text-xs">
-              <span className="font-medium text-slate-700">لوحة الإدارة الشاملة (Admin Controls)</span>
+              <span className="font-medium text-slate-700">
+                {language === 'ar' ? 'لوحة الإدارة الشاملة (Admin Controls)' : 'Full Admin Controls'}
+              </span>
               <Badge variant={user.role === 'admin' ? 'success' : 'neutral'}>
-                {user.role === 'admin' ? 'متاح بالكامل' : 'غير مصرح'}
+                {user.role === 'admin'
+                  ? (language === 'ar' ? 'متاح بالكامل' : 'Full Access')
+                  : (language === 'ar' ? 'غير مصرح' : 'Restricted')}
               </Badge>
             </div>
           </div>
         </Card>
       </div>
-
-      {/* Interactive RBAC Verification Panel */}
-      <Card
-        title={t('auth.rbac_test_title')}
-        subtitle={t('auth.rbac_test_desc')}
-        className="border-slate-300"
-      >
-        <div className="space-y-6">
-          <div className="flex flex-wrap gap-3">
-            <Button
-              variant="primary"
-              onClick={handleTestAdminApi}
-              isLoading={testingAdmin}
-              leftIcon={<ShieldCheck className="w-4 h-4" />}
-              className="bg-rose-700 hover:bg-rose-800"
-            >
-              {t('auth.test_admin_api')}
-            </Button>
-
-            <Button
-              variant="secondary"
-              onClick={handleTestTeamApi}
-              isLoading={testingTeam}
-              leftIcon={<Layers className="w-4 h-4" />}
-              className="bg-amber-600 hover:bg-amber-700"
-            >
-              {t('auth.test_team_api')}
-            </Button>
-          </div>
-
-          {/* Result Alert */}
-          {testResult && (
-            <div
-              className={`p-4 rounded-2xl border text-xs leading-relaxed space-y-3 transition-all ${
-                testResult.success
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                  : 'bg-rose-50 border-rose-200 text-rose-900'
-              }`}
-            >
-              <div className="flex items-center gap-2 font-bold text-sm">
-                {testResult.success ? (
-                  <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                ) : (
-                  <ShieldAlert className="w-5 h-5 text-rose-600" />
-                )}
-                <span>{testResult.message}</span>
-              </div>
-
-              {testResult.data && (
-                <pre className="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] font-mono overflow-x-auto text-left dir-ltr">
-                  {JSON.stringify(testResult.data, null, 2)}
-                </pre>
-              )}
-            </div>
-          )}
-        </div>
-      </Card>
     </div>
   )
 }

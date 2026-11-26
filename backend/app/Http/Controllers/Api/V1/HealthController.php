@@ -9,11 +9,7 @@ use Throwable;
 
 class HealthController extends BaseApiController
 {
-    /**
-     * Check system health and service availability.
-     *
-     * @return JsonResponse
-     */
+
     public function check(): JsonResponse
     {
         $dbStatus = 'disconnected';

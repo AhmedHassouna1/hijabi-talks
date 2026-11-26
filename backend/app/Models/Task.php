@@ -58,9 +58,6 @@ class Task extends Model
         return $this->hasMany(TaskAssignee::class);
     }
 
-    /**
-     * Check if task is overdue.
-     */
     public function isOverdue(): bool
     {
         if ($this->status === TaskStatus::Completed || $this->status === TaskStatus::Cancelled) {
@@ -70,26 +67,17 @@ class Task extends Model
         return $this->due_date !== null && $this->due_date->isPast();
     }
 
-    /**
-     * Scope for filtering by event.
-     */
     public function scopeForEvent(Builder $query, int $eventId): Builder
     {
         return $query->where('event_id', $eventId);
     }
 
-    /**
-     * Scope for filtering by status.
-     */
     public function scopeStatus(Builder $query, string|TaskStatus $status): Builder
     {
         $val = $status instanceof TaskStatus ? $status->value : $status;
         return $query->where('status', $val);
     }
 
-    /**
-     * Scope for overdue tasks.
-     */
     public function scopeOverdue(Builder $query): Builder
     {
         return $query->whereNotIn('status', [TaskStatus::Completed->value, TaskStatus::Cancelled->value])

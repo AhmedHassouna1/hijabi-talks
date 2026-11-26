@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Booking;
+use App\Models\Donation;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -19,9 +20,6 @@ class StripeService
         $this->webhookSecret = (string) config('services.stripe.webhook_secret');
     }
 
-    /**
-     * Create a Stripe Checkout Session for a booking.
-     */
     public function createCheckoutSession(Booking $booking, string $successUrl, string $cancelUrl): array
     {
         if ($booking->total_amount <= 0) {
@@ -31,20 +29,18 @@ class StripeService
         $sessionId = 'cs_test_' . Str::random(24);
         $paymentIntentId = 'pi_test_' . Str::random(24);
 
-        // Build line items
         $lineItems = [];
         foreach ($booking->items as $item) {
             $lineItems[] = [
                 'name' => $item->ticketTier?->name_en ?: 'Event Ticket',
-                'amount' => (int) round($item->unit_price * 100), // cents
+                'amount' => (int) round($item->unit_price * 100),
                 'currency' => strtolower($booking->currency),
                 'quantity' => $item->quantity,
             ];
         }
 
-        // Standard Stripe checkout URL for test/sandbox redirect
-        $frontendUrl = rtrim(config('app.url', 'http://localhost:5173'), '/');
-        // If testing locally or frontend port is 5173
+        $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:5173'), '/');
+
         $checkoutUrl = "{$frontendUrl}/checkout/mock-stripe?session_id={$sessionId}&booking_number={$booking->booking_number}";
 
         return [
@@ -62,9 +58,35 @@ class StripeService
         ];
     }
 
-    /**
-     * Verify Stripe Webhook Signature with HMAC-SHA256 standard algorithm.
-     */
+    public function createDonationCheckoutSession(Donation $donation, string $successUrl, string $cancelUrl): array
+    {
+        if ($donation->amount <= 0) {
+            throw new InvalidArgumentException('Cannot initiate payment for non-positive donation amount.');
+        }
+
+        $sessionId = 'cs_don_' . Str::random(24);
+        $paymentIntentId = 'pi_don_' . Str::random(24);
+
+        $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:5173'), '/');
+        $checkoutUrl = "{$frontendUrl}/checkout/mock-stripe?session_id={$sessionId}&type=donation&donation_number={$donation->donation_number}";
+
+        return [
+            'session_id' => $sessionId,
+            'payment_intent_id' => $paymentIntentId,
+            'checkout_url' => $checkoutUrl,
+            'success_url' => $successUrl,
+            'cancel_url' => $cancelUrl,
+            'amount_total' => (int) round($donation->amount * 100),
+            'currency' => strtolower($donation->currency),
+            'metadata' => [
+                'payment_type' => 'donation',
+                'donation_id' => (string) $donation->id,
+                'donation_number' => $donation->donation_number,
+                'donor_email' => $donation->donor_email,
+            ],
+        ];
+    }
+
     public function verifyWebhookSignature(string $payload, ?string $signatureHeader, ?string $secret = null): bool
     {
         $secret = $secret ?: $this->webhookSecret;
@@ -108,9 +130,6 @@ class StripeService
         return false;
     }
 
-    /**
-     * Generate a valid test signature for unit/feature tests.
-     */
     public function generateTestSignature(string $payload, ?string $secret = null, ?int $timestamp = null): string
     {
         $secret = $secret ?: $this->webhookSecret;
@@ -121,9 +140,6 @@ class StripeService
         return "t={$timestamp},v1={$signature}";
     }
 
-    /**
-     * Construct and parse verified event payload.
-     */
     public function constructEvent(string $payload, string $signatureHeader): array
     {
         if (! $this->verifyWebhookSignature($payload, $signatureHeader)) {

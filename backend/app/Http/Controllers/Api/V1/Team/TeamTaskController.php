@@ -16,9 +16,6 @@ class TeamTaskController extends BaseApiController
         protected TaskService $taskService
     ) {}
 
-    /**
-     * List tasks assigned to the authenticated team member.
-     */
     public function myTasks(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -32,14 +29,10 @@ class TeamTaskController extends BaseApiController
         );
     }
 
-    /**
-     * Update the status of an assigned task.
-     */
     public function updateStatus(UpdateTaskStatusRequest $request, Task $task): JsonResponse
     {
         $user = $request->user();
 
-        // Team members can only update tasks assigned to them, unless admin
         if (! $user->isAdmin() && ! $task->assignees()->where('users.id', $user->id)->exists()) {
             return $this->errorResponse('Unauthorized to update this task', 403);
         }

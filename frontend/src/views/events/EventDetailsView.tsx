@@ -102,7 +102,6 @@ export const EventDetailsView: React.FC = () => {
     },
   ]
 
-  // Group schedules by day_number
   const schedulesByDay = (event.schedules || []).reduce<Record<number, EventSchedule[]>>((acc, sch) => {
     const list = acc[sch.day_number] ?? []
     list.push(sch)
@@ -112,7 +111,7 @@ export const EventDetailsView: React.FC = () => {
 
   return (
     <div className="space-y-10 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-      {/* Back Link */}
+
       <div>
         <Link
           to="/events"
@@ -123,7 +122,6 @@ export const EventDetailsView: React.FC = () => {
         </Link>
       </div>
 
-      {/* Hero Banner */}
       <div className="relative rounded-3xl overflow-hidden bg-slate-900 shadow-xl border border-slate-800">
         <div className="h-80 sm:h-96 w-full relative">
           <img
@@ -172,15 +170,13 @@ export const EventDetailsView: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Content + Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        {/* Left/Main Column */}
+
         <div className="lg:col-span-2 space-y-8">
           <div className="bg-white p-3 rounded-2xl border border-slate-100 shadow-xs">
             <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
           </div>
 
-          {/* TAB 1: ABOUT */}
           {activeTab === 'about' && (
             <div className="bg-white rounded-3xl border border-slate-100 p-8 shadow-xs space-y-6">
               <h3 className="text-xl font-bold text-slate-900 border-b border-slate-100 pb-4">
@@ -199,7 +195,6 @@ export const EventDetailsView: React.FC = () => {
             </div>
           )}
 
-          {/* TAB 2: AGENDA */}
           {activeTab === 'agenda' && (
             <div className="bg-white rounded-3xl border border-slate-100 p-8 shadow-xs space-y-8">
               <h3 className="text-xl font-bold text-slate-900 border-b border-slate-100 pb-4">
@@ -249,7 +244,6 @@ export const EventDetailsView: React.FC = () => {
             </div>
           )}
 
-          {/* TAB 3: MEDIA */}
           {activeTab === 'media' && (
             <div className="bg-white rounded-3xl border border-slate-100 p-8 shadow-xs space-y-6">
               <h3 className="text-xl font-bold text-slate-900 border-b border-slate-100 pb-4">
@@ -285,7 +279,6 @@ export const EventDetailsView: React.FC = () => {
           )}
         </div>
 
-        {/* Right/Sidebar Column */}
         <div className="space-y-6">
           <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-sm space-y-6 sticky top-24">
             <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">
@@ -293,7 +286,7 @@ export const EventDetailsView: React.FC = () => {
             </h3>
 
             <div className="space-y-4 text-xs sm:text-sm">
-              {/* Date */}
+
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
                   <Calendar className="w-5 h-5" />
@@ -310,7 +303,6 @@ export const EventDetailsView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Location */}
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
@@ -322,7 +314,6 @@ export const EventDetailsView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Capacity */}
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
                   <Users className="w-5 h-5" />
@@ -334,7 +325,6 @@ export const EventDetailsView: React.FC = () => {
               </div>
             </div>
 
-            {/* Google maps link */}
             {event.google_maps_url && (
               <a
                 href={event.google_maps_url}
@@ -350,7 +340,6 @@ export const EventDetailsView: React.FC = () => {
               </a>
             )}
 
-            {/* Reserve Ticket CTA Box */}
             <div className="bg-gradient-to-br from-rose-700 via-rose-800 to-rose-950 text-white rounded-3xl p-6 space-y-4 shadow-xl shadow-rose-900/15 border border-rose-600/30">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-bold text-sm">
@@ -404,7 +393,6 @@ export const EventDetailsView: React.FC = () => {
         </div>
       </div>
 
-      {/* Booking Wizard Modal */}
       {event && (
         <BookingWizardModal
           isOpen={isBookingModalOpen}

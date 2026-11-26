@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import {
-  Sparkles,
   Globe,
   LayoutDashboard,
   Calendar,
@@ -15,17 +14,17 @@ import {
   ChevronLeft,
   Menu,
   X,
-  Palette,
   FileText,
   Handshake,
   Mail,
   QrCode,
+  UserPlus,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
 import { Avatar } from '../components/common/Avatar'
-import { Badge } from '../components/common/Badge'
+import { BrandLogo } from '../components/common/BrandLogo'
 
 export const DashboardLayout: React.FC = () => {
   const { language, setLanguage, t } = useLanguage()
@@ -41,14 +40,12 @@ export const DashboardLayout: React.FC = () => {
 
   const role = user?.role || 'visitor'
 
-  // Define sidebar menu sections by role
   const adminSections = [
     {
       title_ar: 'الرئيسية',
       title_en: 'Main',
       items: [
         { label_ar: 'لوحة التحكم', label_en: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
-        { label_ar: 'نظام التصميم', label_en: 'Design System', path: '/design-system', icon: <Palette className="w-4 h-4" /> },
         { label_ar: 'التقارير والمؤشرات', label_en: 'Reports', path: '/admin/reports', icon: <BarChart3 className="w-4 h-4" /> },
       ],
     },
@@ -67,6 +64,7 @@ export const DashboardLayout: React.FC = () => {
       title_en: 'Team & Organization',
       items: [
         { label_ar: 'إدارة فريق العمل', label_en: 'Team Members', path: '/admin/team', icon: <Users className="w-4 h-4" /> },
+        { label_ar: 'طلبات الانضمام للفريق', label_en: 'Recruitment', path: '/admin/recruitment', icon: <UserPlus className="w-4 h-4" /> },
         { label_ar: 'متابعة المهام', label_en: 'Tasks', path: '/admin/tasks', icon: <CheckSquare className="w-4 h-4" /> },
       ],
     },
@@ -87,7 +85,6 @@ export const DashboardLayout: React.FC = () => {
       title_en: 'Workspace',
       items: [
         { label_ar: 'لوحة التحكم', label_en: 'Dashboard', path: '/dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
-        { label_ar: 'نظام التصميم', label_en: 'Design System', path: '/design-system', icon: <Palette className="w-4 h-4" /> },
         { label_ar: 'مهامي المكلفة', label_en: 'My Tasks', path: '/team/tasks', icon: <CheckSquare className="w-4 h-4" /> },
         { label_ar: 'فحص التذاكر (QR)', label_en: 'QR Scanner', path: '/team/scanner', icon: <Ticket className="w-4 h-4" /> },
       ],
@@ -100,7 +97,6 @@ export const DashboardLayout: React.FC = () => {
       title_en: 'My Account',
       items: [
         { label_ar: 'لوحة التحكم', label_en: 'Overview', path: '/dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
-        { label_ar: 'نظام التصميم', label_en: 'Design System', path: '/design-system', icon: <Palette className="w-4 h-4" /> },
         { label_ar: 'تذاكري المحجوزة', label_en: 'My Tickets', path: '/my-tickets', icon: <Ticket className="w-4 h-4" /> },
       ],
     },
@@ -114,25 +110,34 @@ export const DashboardLayout: React.FC = () => {
   const SidebarContent = () => (
     <div className="flex flex-col h-full justify-between">
       <div className="space-y-6">
-        {/* Brand header */}
-        <div className="flex items-center justify-between px-3 py-2">
-          <Link to="/" className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-700 to-rose-950 flex items-center justify-center text-white shrink-0 shadow-sm">
-              <Sparkles className="w-5 h-5 text-rose-200" />
-            </div>
-            {!sidebarCollapsed && (
+
+        <div className="flex items-center justify-between px-2 py-2 gap-2">
+          <Link
+            to="/"
+            className={`flex items-center overflow-hidden ${sidebarCollapsed ? 'mx-auto justify-center' : 'gap-2.5'}`}
+          >
+            {sidebarCollapsed ? (
+              <BrandLogo
+                variant="center"
+                size="sm"
+                alt={t('app.title')}
+                className="h-10"
+              />
+            ) : (
               <div className="min-w-0">
-                <span className="font-bold text-base text-slate-900 block truncate">
-                  {t('app.title')}
-                </span>
-                <span className="text-[10px] text-slate-400 block truncate">
+                <BrandLogo
+                  variant="horizontal"
+                  size="sm"
+                  alt={t('app.title')}
+                  className="h-8"
+                />
+                <span className="text-[10px] text-slate-400 block truncate mt-0.5 ps-0.5">
                   {user?.role_label[language]}
                 </span>
               </div>
             )}
           </Link>
 
-          {/* Desktop collapse toggle */}
           <button
             type="button"
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -147,7 +152,6 @@ export const DashboardLayout: React.FC = () => {
           </button>
         </div>
 
-        {/* Navigation Sections */}
         <nav className="space-y-6">
           {sections.map((section, idx) => (
             <div key={idx} className="space-y-1">
@@ -186,7 +190,6 @@ export const DashboardLayout: React.FC = () => {
         </nav>
       </div>
 
-      {/* User profile footer */}
       <div className="pt-4 border-t border-slate-100 space-y-2">
         <div className={`flex items-center gap-3 p-2 rounded-xl bg-slate-50 ${sidebarCollapsed ? 'justify-center p-1' : ''}`}>
           <Avatar name={user?.name || 'User'} size="sm" status="online" />
@@ -215,7 +218,7 @@ export const DashboardLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex bg-slate-50 text-slate-800">
-      {/* Desktop Persistent Sidebar */}
+
       <aside
         className={`
           hidden md:block sticky top-0 h-screen border-e border-slate-200/80 bg-white p-4 transition-all duration-200 z-30 shrink-0
@@ -225,7 +228,6 @@ export const DashboardLayout: React.FC = () => {
         <SidebarContent />
       </aside>
 
-      {/* Mobile Drawer Sidebar */}
       <AnimatePresence>
         {mobileSidebarOpen && (
           <div className="fixed inset-0 z-50 md:hidden">
@@ -260,9 +262,8 @@ export const DashboardLayout: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Main Layout Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Topbar */}
+
         <header className="sticky top-0 z-20 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
@@ -275,7 +276,7 @@ export const DashboardLayout: React.FC = () => {
 
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
               <Link to="/dashboard" className="hover:text-slate-900">
-                لوحة التحكم
+                {t('nav.dashboard')}
               </Link>
               <span className="text-slate-300">/</span>
               <span className="text-slate-800 font-bold capitalize">
@@ -285,10 +286,6 @@ export const DashboardLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <Badge variant="success" dot className="text-xs hidden sm:inline-flex">
-              {t('app.status_operational')}
-            </Badge>
-
             <button
               onClick={toggleLanguage}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
@@ -300,7 +297,6 @@ export const DashboardLayout: React.FC = () => {
           </div>
         </header>
 
-        {/* Content Canvas */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>

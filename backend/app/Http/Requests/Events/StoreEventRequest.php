@@ -9,11 +9,7 @@ use Illuminate\Validation\Rule;
 
 class StoreEventRequest extends BaseFormRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+
     public function rules(): array
     {
         return [
@@ -36,14 +32,26 @@ class StoreEventRequest extends BaseFormRequest
             'capacity' => ['required', 'integer', 'min:1'],
             'is_featured' => ['nullable', 'boolean'],
             'status' => ['nullable', Rule::in(EventStatus::values())],
+            'schedules' => ['nullable', 'array'],
+            'schedules.*.day_number' => ['nullable', 'integer', 'min:1'],
+            'schedules.*.start_time' => ['required_with:schedules', 'string', 'max:20'],
+            'schedules.*.end_time' => ['required_with:schedules', 'string', 'max:20'],
+            'schedules.*.title_ar' => ['required_with:schedules', 'string', 'max:200'],
+            'schedules.*.title_en' => ['required_with:schedules', 'string', 'max:200'],
+            'schedules.*.speaker_name_ar' => ['nullable', 'string', 'max:150'],
+            'schedules.*.speaker_name_en' => ['nullable', 'string', 'max:150'],
+            'schedules.*.description_ar' => ['nullable', 'string', 'max:1000'],
+            'schedules.*.description_en' => ['nullable', 'string', 'max:1000'],
+            'schedules.*.order' => ['nullable', 'integer', 'min:0'],
+            'media' => ['nullable', 'array'],
+            'media.*.media_type' => ['nullable', 'string', 'in:image,video'],
+            'media.*.file_url' => ['required_with:media', 'string', 'max:1000'],
+            'media.*.caption_ar' => ['nullable', 'string', 'max:255'],
+            'media.*.caption_en' => ['nullable', 'string', 'max:255'],
+            'media.*.display_order' => ['nullable', 'integer', 'min:0'],
         ];
     }
 
-    /**
-     * Custom messages.
-     *
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [

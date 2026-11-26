@@ -11,19 +11,15 @@ use Illuminate\Http\Request;
 
 class EventController extends BaseApiController
 {
-    /**
-     * Get published upcoming events list with filtering.
-     */
+
     public function index(Request $request): JsonResponse
     {
         $query = Event::published()->upcoming()->with(['schedules', 'media']);
 
-        // Filter by category
         if ($request->filled('category')) {
             $query->where('category', $request->query('category'));
         }
 
-        // Search in titles & summaries
         if ($request->filled('search')) {
             $search = $request->query('search');
             $query->where(function ($q) use ($search) {
@@ -48,9 +44,6 @@ class EventController extends BaseApiController
         ], 'Upcoming published events retrieved successfully');
     }
 
-    /**
-     * Get featured event for hero spotlight.
-     */
     public function featured(Request $request): JsonResponse
     {
         $event = Event::published()->featured()->upcoming()->with(['schedules', 'media'])->first()
@@ -62,9 +55,6 @@ class EventController extends BaseApiController
         );
     }
 
-    /**
-     * Get archived / past completed events.
-     */
     public function archive(Request $request): JsonResponse
     {
         $perPage = min((int) $request->query('per_page', 12), 50);
@@ -85,9 +75,6 @@ class EventController extends BaseApiController
         ], 'Past events archive retrieved successfully');
     }
 
-    /**
-     * Get single event details by slug.
-     */
     public function show(Request $request, string $slug): JsonResponse
     {
         $event = Event::where('slug', $slug)
@@ -98,7 +85,6 @@ class EventController extends BaseApiController
             return $this->errorResponse('الفعالية المطلوبة غير موجودة / Event not found', 404);
         }
 
-        // Guests cannot view drafts
         if ($event->status === EventStatus::Draft) {
             $user = $request->user('sanctum');
             if (!$user || !$user->isAdmin()) {

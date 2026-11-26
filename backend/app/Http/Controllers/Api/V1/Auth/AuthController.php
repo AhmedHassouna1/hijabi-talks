@@ -15,9 +15,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends BaseApiController
 {
-    /**
-     * Register a new visitor account.
-     */
+
     public function register(RegisterRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -41,9 +39,6 @@ class AuthController extends BaseApiController
         ], 'Account created successfully', 201);
     }
 
-    /**
-     * Authenticate user credentials and return Sanctum Bearer token.
-     */
     public function login(LoginRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -76,9 +71,6 @@ class AuthController extends BaseApiController
         ], 'Login successful');
     }
 
-    /**
-     * Get authenticated user profile and roles.
-     */
     public function me(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -88,9 +80,6 @@ class AuthController extends BaseApiController
         ], 'Profile retrieved successfully');
     }
 
-    /**
-     * Revoke current access token (logout).
-     */
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()->delete();
@@ -101,9 +90,6 @@ class AuthController extends BaseApiController
         );
     }
 
-    /**
-     * Revoke all access tokens for the user (logout all devices).
-     */
     public function logoutAll(Request $request): JsonResponse
     {
         $request->user()->tokens()->delete();

@@ -9,9 +9,6 @@ enum BookingStatus: string
     case CANCELLED = 'cancelled';
     case EXPIRED = 'expired';
 
-    /**
-     * Get human-readable label in Arabic or English.
-     */
     public function label(string $locale = 'ar'): string
     {
         return match ($this) {
@@ -22,9 +19,6 @@ enum BookingStatus: string
         };
     }
 
-    /**
-     * Get badge color class for UI.
-     */
     public function color(): string
     {
         return match ($this) {

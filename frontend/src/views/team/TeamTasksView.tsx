@@ -11,6 +11,7 @@ import {
 import { useLanguage } from '../../context/LanguageContext'
 import { Badge } from '../../components/common/Badge'
 import { Button } from '../../components/common/Button'
+import { Select } from '../../components/common/Select'
 import { tasksApi } from '../../api/tasks'
 import type { Task, TaskPriority, TaskStatus } from '../../types/tasks'
 
@@ -63,7 +64,7 @@ export const TeamTasksView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto pb-12">
-      {/* Top Banner Header */}
+
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center font-bold">
@@ -90,22 +91,23 @@ export const TeamTasksView: React.FC = () => {
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </Button>
 
-          {/* Status Filter */}
-          <select
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            className="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-          >
-            <option value="all">{isRtl ? 'جميع المهام' : 'All Tasks'}</option>
-            <option value="todo">{t('tasks.status.todo')}</option>
-            <option value="in_progress">{t('tasks.status.in_progress')}</option>
-            <option value="in_review">{t('tasks.status.in_review')}</option>
-            <option value="completed">{t('tasks.status.completed')}</option>
-          </select>
+          <div className="w-40">
+            <Select
+              size="sm"
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value)}
+              options={[
+                { value: 'all', label: isRtl ? 'جميع المهام' : 'All Tasks' },
+                { value: 'todo', label: t('tasks.status.todo') },
+                { value: 'in_progress', label: t('tasks.status.in_progress') },
+                { value: 'in_review', label: t('tasks.status.in_review') },
+                { value: 'completed', label: t('tasks.status.completed') },
+              ]}
+            />
+          </div>
         </div>
       </div>
 
-      {/* KPI Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
           <div className="text-[11px] font-semibold text-slate-400">{t('tasks.kpis.total')}</div>
@@ -123,7 +125,6 @@ export const TeamTasksView: React.FC = () => {
         </div>
       </div>
 
-      {/* Tasks List */}
       <div className="space-y-3">
         {loading ? (
           <div className="bg-white rounded-3xl p-12 text-center text-slate-400 border border-slate-200/90 shadow-sm">
@@ -143,7 +144,7 @@ export const TeamTasksView: React.FC = () => {
                     : 'border-slate-200/90 hover:shadow-md'
                 }`}
               >
-                {/* Header row: Event & Priority */}
+
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {task.event && (
@@ -175,7 +176,6 @@ export const TeamTasksView: React.FC = () => {
                   </Badge>
                 </div>
 
-                {/* Title & Description */}
                 <div>
                   <h3 className={`text-sm font-bold text-slate-900 ${isCompleted ? 'line-through text-slate-500' : ''}`}>
                     {task.title}
@@ -187,7 +187,6 @@ export const TeamTasksView: React.FC = () => {
                   )}
                 </div>
 
-                {/* Meta details & Quick Status Actions */}
                 <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-3 text-slate-400 text-[11px]">
                     {task.due_date && (
@@ -216,7 +215,6 @@ export const TeamTasksView: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Action buttons */}
                   <div className="flex items-center gap-2">
                     {task.status === 'todo' && (
                       <Button

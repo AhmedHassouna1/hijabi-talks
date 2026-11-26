@@ -69,7 +69,7 @@ export const EventsListView: React.FC = () => {
 
   return (
     <div className="space-y-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-      {/* 1. Header */}
+
       <section className="text-center space-y-3 max-w-3xl mx-auto">
         <FadeIn delay={0.1}>
           <Badge variant="info">
@@ -88,10 +88,9 @@ export const EventsListView: React.FC = () => {
         </FadeIn>
       </section>
 
-      {/* 2. Filter & Search Controls Bar */}
       <div className="bg-white rounded-3xl border border-slate-100 p-4 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Categories Pill Tabs */}
+
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             {categories.map((cat) => (
               <button
@@ -111,7 +110,6 @@ export const EventsListView: React.FC = () => {
             ))}
           </div>
 
-          {/* Search Box & Archive link */}
           <div className="flex items-center gap-3 w-full md:w-auto">
             <div className="relative flex-1 md:w-64">
               <Input
@@ -135,7 +133,6 @@ export const EventsListView: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. Events Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[1, 2, 3].map((i) => (
@@ -174,7 +171,7 @@ export const EventsListView: React.FC = () => {
               key={event.id}
               className="group bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-xs hover:shadow-xl hover:border-rose-100 transition-all duration-300 flex flex-col justify-between"
             >
-              {/* Cover Image & Badges */}
+
               <div className="relative h-52 overflow-hidden bg-slate-100">
                 <img
                   src={event.cover_image}
@@ -194,7 +191,6 @@ export const EventsListView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Card Body */}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <h3 className="text-xl font-bold text-slate-900 group-hover:text-rose-700 transition-colors line-clamp-2 leading-snug">
@@ -206,7 +202,6 @@ export const EventsListView: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Details Footer info */}
                 <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-rose-700 shrink-0" />
@@ -244,7 +239,6 @@ export const EventsListView: React.FC = () => {
         </div>
       )}
 
-      {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-2 pt-6">
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (

@@ -32,7 +32,7 @@ export const FadeIn: React.FC<FadeInProps> = ({
       transition={{
         duration,
         delay,
-        ease: [0.16, 1, 0.3, 1], // Custom smooth ease
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
       {...props}

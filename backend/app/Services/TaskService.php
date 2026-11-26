@@ -12,29 +12,23 @@ use Illuminate\Support\Facades\DB;
 
 class TaskService
 {
-    /**
-     * List tasks with comprehensive filtering and eager loading.
-     */
+
     public function listTasks(array $filters = [], int $perPage = 50): LengthAwarePaginator
     {
         $query = Task::with(['event', 'creator', 'assignees.teamProfile']);
 
-        // Filter by specific event
         if (isset($filters['event_id']) && $filters['event_id'] !== '' && $filters['event_id'] !== 'all') {
             $query->where('event_id', (int) $filters['event_id']);
         }
 
-        // Filter by task status
         if (! empty($filters['status']) && $filters['status'] !== 'all') {
             $query->where('status', $filters['status']);
         }
 
-        // Filter by task priority
         if (! empty($filters['priority']) && $filters['priority'] !== 'all') {
             $query->where('priority', $filters['priority']);
         }
 
-        // Filter by assigned user
         if (! empty($filters['assignee_id'])) {
             $userId = (int) $filters['assignee_id'];
             $query->whereHas('assignees', function ($q) use ($userId) {
@@ -42,7 +36,6 @@ class TaskService
             });
         }
 
-        // Search in title or description
         if (! empty($filters['search'])) {
             $search = trim($filters['search']);
             $query->where(function ($q) use ($search) {
@@ -51,12 +44,10 @@ class TaskService
             });
         }
 
-        // Filter overdue tasks
         if (! empty($filters['overdue'])) {
             $query->overdue();
         }
 
-        // Ordering: Urgent and high priority first, then due date
         return $query->orderByRaw("
             CASE priority
                 WHEN 'urgent' THEN 1
@@ -71,9 +62,6 @@ class TaskService
         ->paginate($perPage);
     }
 
-    /**
-     * Create a new task and associate assignees.
-     */
     public function createTask(array $data, ?User $creator, array $assigneeIds = []): Task
     {
         return DB::transaction(function () use ($data, $creator, $assigneeIds) {
@@ -112,9 +100,6 @@ class TaskService
         });
     }
 
-    /**
-     * Update an existing task and sync assignees.
-     */
     public function updateTask(Task $task, array $data, ?array $assigneeIds = null): Task
     {
         return DB::transaction(function () use ($task, $data, $assigneeIds) {
@@ -149,9 +134,6 @@ class TaskService
         });
     }
 
-    /**
-     * Quick status update for Kanban or quick action.
-     */
     public function updateStatus(Task $task, TaskStatus|string $status): Task
     {
         $newStatus = $status instanceof TaskStatus ? $status : TaskStatus::from($status);
@@ -172,17 +154,11 @@ class TaskService
         return $task->fresh(['event', 'creator', 'assignees.teamProfile']);
     }
 
-    /**
-     * Delete a task.
-     */
     public function deleteTask(Task $task): bool
     {
         return (bool) $task->delete();
     }
 
-    /**
-     * Get tasks assigned to a specific team member.
-     */
     public function getMyTasks(User $user, array $filters = []): Collection
     {
         $query = $user->assignedTasks()
@@ -201,9 +177,6 @@ class TaskService
             ->get();
     }
 
-    /**
-     * Calculate live Task KPIs.
-     */
     public function getTaskStats(?int $eventId = null): array
     {
         $baseQuery = Task::query();

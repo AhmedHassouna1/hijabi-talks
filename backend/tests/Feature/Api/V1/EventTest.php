@@ -8,6 +8,8 @@ use App\Models\Event;
 use App\Models\EventSchedule;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class EventTest extends TestCase
@@ -26,9 +28,6 @@ class EventTest extends TestCase
         $this->visitor = User::where('email', 'visitor@hijabitalks.com')->firstOrFail();
     }
 
-    /**
-     * Test public events listing returns upcoming published events.
-     */
     public function test_guest_can_list_published_upcoming_events(): void
     {
         $response = $this->getJson('/api/v1/events');
@@ -58,14 +57,10 @@ class EventTest extends TestCase
                 ],
             ]);
 
-        // Draft events must NOT appear in public list
         $slugs = collect($response->json('data.events'))->pluck('slug');
         $this->assertNotContains('tech-innovation-seminar-2026', $slugs);
     }
 
-    /**
-     * Test category filtering on public events list.
-     */
     public function test_guest_can_filter_events_by_category(): void
     {
         $response = $this->getJson('/api/v1/events?category=' . EventCategory::Workshop->value);
@@ -79,9 +74,6 @@ class EventTest extends TestCase
         }
     }
 
-    /**
-     * Test search query on public events.
-     */
     public function test_guest_can_search_events(): void
     {
         $response = $this->getJson('/api/v1/events?search=السنوي');
@@ -90,9 +82,6 @@ class EventTest extends TestCase
         $this->assertNotEmpty($response->json('data.events'));
     }
 
-    /**
-     * Test featured event retrieval for hero spotlight.
-     */
     public function test_guest_can_fetch_featured_event(): void
     {
         $response = $this->getJson('/api/v1/events/featured');
@@ -106,9 +95,6 @@ class EventTest extends TestCase
             ]);
     }
 
-    /**
-     * Test public event details retrieval by slug with schedules and media.
-     */
     public function test_guest_can_fetch_event_details_by_slug(): void
     {
         $event = Event::where('slug', 'hijabi-talks-annual-conference-2026')->firstOrFail();
@@ -135,9 +121,6 @@ class EventTest extends TestCase
             ]);
     }
 
-    /**
-     * Test guest cannot view draft event by slug.
-     */
     public function test_guest_cannot_view_draft_event(): void
     {
         $draft = Event::where('status', EventStatus::Draft->value)->firstOrFail();
@@ -146,9 +129,6 @@ class EventTest extends TestCase
         $response->assertStatus(404);
     }
 
-    /**
-     * Test public archive events list.
-     */
     public function test_guest_can_fetch_archived_events(): void
     {
         $response = $this->getJson('/api/v1/events/archive');
@@ -168,23 +148,16 @@ class EventTest extends TestCase
         $this->assertContains('annual-hijabi-meetup-2025', $slugs);
     }
 
-    /**
-     * Test unauthorized users cannot access admin events CRUD.
-     */
     public function test_unauthorized_users_blocked_from_admin_events(): void
     {
-        // Guest
+
         $this->getJson('/api/v1/admin/events')->assertStatus(401);
 
-        // Visitor role
         $this->actingAs($this->visitor, 'sanctum')
             ->getJson('/api/v1/admin/events')
             ->assertStatus(403);
     }
 
-    /**
-     * Test admin can list events with stats summary.
-     */
     public function test_admin_can_list_events_with_stats(): void
     {
         $response = $this->actingAs($this->admin, 'sanctum')
@@ -200,9 +173,6 @@ class EventTest extends TestCase
             ]);
     }
 
-    /**
-     * Test admin can create a new event with auto-generated slug.
-     */
     public function test_admin_can_create_event(): void
     {
         $payload = [
@@ -242,9 +212,6 @@ class EventTest extends TestCase
         ]);
     }
 
-    /**
-     * Test event creation validation: end_date must be after or equal to start_date.
-     */
     public function test_create_event_fails_when_dates_are_invalid(): void
     {
         $payload = [
@@ -257,7 +224,7 @@ class EventTest extends TestCase
             'location_name_ar' => 'المقر',
             'location_name_en' => 'Location',
             'start_date' => now()->addDays(10)->toDateTimeString(),
-            'end_date' => now()->addDays(5)->toDateTimeString(), // Invalid: before start
+            'end_date' => now()->addDays(5)->toDateTimeString(),
             'capacity' => 50,
         ];
 
@@ -268,9 +235,6 @@ class EventTest extends TestCase
             ->assertJsonValidationErrors(['end_date']);
     }
 
-    /**
-     * Test admin can update an existing event.
-     */
     public function test_admin_can_update_event(): void
     {
         $event = Event::firstOrFail();
@@ -300,14 +264,10 @@ class EventTest extends TestCase
         ]);
     }
 
-    /**
-     * Test admin can manage event schedule items.
-     */
     public function test_admin_can_manage_event_schedules(): void
     {
         $event = Event::firstOrFail();
 
-        // 1. Create schedule item
         $schedulePayload = [
             'day_number' => 1,
             'start_time' => '14:00',
@@ -333,7 +293,6 @@ class EventTest extends TestCase
 
         $scheduleId = $createResponse->json('data.id');
 
-        // 2. Delete schedule item
         $deleteResponse = $this->actingAs($this->admin, 'sanctum')
             ->deleteJson("/api/v1/admin/events/schedules/{$scheduleId}");
 
@@ -341,9 +300,6 @@ class EventTest extends TestCase
         $this->assertDatabaseMissing('event_schedules', ['id' => $scheduleId]);
     }
 
-    /**
-     * Test admin can update event status.
-     */
     public function test_admin_can_update_event_status(): void
     {
         $event = Event::where('status', EventStatus::Draft->value)->firstOrFail();
@@ -364,9 +320,6 @@ class EventTest extends TestCase
         $this->assertEquals(EventStatus::Published, $event->fresh()->status);
     }
 
-    /**
-     * Test admin can delete an event.
-     */
     public function test_admin_can_delete_event(): void
     {
         $event = Event::where('slug', 'tech-innovation-seminar-2026')->firstOrFail();
@@ -376,5 +329,100 @@ class EventTest extends TestCase
 
         $response->assertStatus(200);
         $this->assertDatabaseMissing('events', ['id' => $event->id]);
+    }
+
+    public function test_admin_can_create_event_with_optional_schedules_and_media(): void
+    {
+        $payload = [
+            'title_ar' => 'فعالية مع أجندة ومعرض',
+            'title_en' => 'Event With Agenda & Media',
+            'description_ar' => 'وصف تفصيلي للفعالية',
+            'description_en' => 'Detailed event description',
+            'category' => EventCategory::Conference->value,
+            'cover_image' => 'https://example.com/cover.jpg',
+            'location_name_ar' => 'الرياض',
+            'location_name_en' => 'Riyadh',
+            'start_date' => '2026-12-01 09:00:00',
+            'end_date' => '2026-12-01 17:00:00',
+            'capacity' => 200,
+            'status' => EventStatus::Published->value,
+            'schedules' => [
+                [
+                    'day_number' => 1,
+                    'start_time' => '09:30',
+                    'end_time' => '10:30',
+                    'title_ar' => 'الجلسة الافتتاحية',
+                    'title_en' => 'Opening Keynote',
+                    'speaker_name_ar' => 'أ. سارة',
+                    'speaker_name_en' => 'Sara',
+                ],
+            ],
+            'media' => [
+                [
+                    'media_type' => 'image',
+                    'file_url' => 'https://example.com/gallery1.jpg',
+                    'caption_ar' => 'صورة من القاعة',
+                    'caption_en' => 'Hall photo',
+                ],
+            ],
+        ];
+
+        $response = $this->actingAs($this->admin, 'sanctum')
+            ->postJson('/api/v1/admin/events', $payload);
+
+        $response->assertStatus(201)
+            ->assertJson([
+                'success' => true,
+            ])
+            ->assertJsonCount(1, 'data.schedules')
+            ->assertJsonCount(1, 'data.media');
+    }
+
+    public function test_admin_can_upload_and_manage_event_media(): void
+    {
+        Storage::fake('public');
+
+        $file = UploadedFile::fake()->image('banner.jpg', 800, 600);
+
+        $uploadResponse = $this->actingAs($this->admin, 'sanctum')
+            ->postJson('/api/v1/admin/events/upload-media', [
+                'file' => $file,
+            ]);
+
+        $uploadResponse->assertStatus(201)
+            ->assertJsonStructure([
+                'success',
+                'data' => ['url', 'path'],
+            ]);
+
+        $uploadedPath = $uploadResponse->json('data.path');
+        Storage::disk('public')->assertExists($uploadedPath);
+
+        $event = Event::firstOrFail();
+
+        $addMediaResponse = $this->actingAs($this->admin, 'sanctum')
+            ->postJson("/api/v1/admin/events/{$event->id}/media", [
+                'media_type' => 'image',
+                'file_url' => $uploadResponse->json('data.url'),
+                'caption_ar' => 'صورة مرفوعة',
+                'caption_en' => 'Uploaded photo',
+            ]);
+
+        $addMediaResponse->assertStatus(201)
+            ->assertJson([
+                'success' => true,
+                'data' => [
+                    'media_type' => 'image',
+                    'caption_ar' => 'صورة مرفوعة',
+                ],
+            ]);
+
+        $mediaId = $addMediaResponse->json('data.id');
+
+        $deleteResponse = $this->actingAs($this->admin, 'sanctum')
+            ->deleteJson("/api/v1/admin/events/media/{$mediaId}");
+
+        $deleteResponse->assertStatus(200);
+        $this->assertDatabaseMissing('event_media', ['id' => $mediaId]);
     }
 }

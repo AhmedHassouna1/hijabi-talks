@@ -16,9 +16,6 @@ class UiConfigTest extends TestCase
         $this->seed();
     }
 
-    /**
-     * Test public UI config retrieval for guest visitor.
-     */
     public function test_guest_can_fetch_ui_config(): void
     {
         $response = $this->getJson('/api/v1/system/ui-config');
@@ -54,9 +51,6 @@ class UiConfigTest extends TestCase
             ]);
     }
 
-    /**
-     * Test admin user receives full administrative menu sections.
-     */
     public function test_admin_receives_admin_dashboard_menu(): void
     {
         $admin = User::where('email', 'admin@hijabitalks.com')->first();
@@ -78,9 +72,6 @@ class UiConfigTest extends TestCase
         $this->assertGreaterThanOrEqual(3, count($dashboardMenu));
     }
 
-    /**
-     * Test team member receives team workspace menu.
-     */
     public function test_team_member_receives_team_workspace_menu(): void
     {
         $team = User::where('email', 'team@hijabitalks.com')->first();

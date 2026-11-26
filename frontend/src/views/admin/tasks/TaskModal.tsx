@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../../../context/LanguageContext'
 import { Button } from '../../../components/common/Button'
+import { Select } from '../../../components/common/Select'
 import { tasksApi } from '../../../api/tasks'
 import { eventsService } from '../../../api/events'
 import { teamApi } from '../../../api/team'
@@ -49,7 +50,6 @@ export const TaskModal: React.FC<TaskModalProps> = ({
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Load events and team members when modal opens
   useEffect(() => {
     if (isOpen) {
       eventsService.getPublicEvents({ per_page: 50 }, language)
@@ -66,7 +66,6 @@ export const TaskModal: React.FC<TaskModalProps> = ({
     }
   }, [isOpen, language])
 
-  // Populate form fields
   useEffect(() => {
     if (task) {
       setTitle(task.title || '')
@@ -139,7 +138,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
           exit={{ opacity: 0, scale: 0.95 }}
           className="relative bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-2xl overflow-hidden my-8"
         >
-          {/* Header */}
+
           <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
@@ -162,7 +161,6 @@ export const TaskModal: React.FC<TaskModalProps> = ({
             </button>
           </div>
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
             {error && (
               <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-800 flex items-center gap-2">
@@ -171,7 +169,6 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               </div>
             )}
 
-            {/* Title */}
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-700">
                 {t('tasks.fields.title')} *
@@ -186,25 +183,24 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               />
             </div>
 
-            {/* Event Selector & Due Date */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-rose-800" />
                   <span>{t('tasks.fields.event')}</span>
                 </label>
-                <select
-                  value={eventId}
+                <Select
+                  size="sm"
+                  value={eventId ? String(eventId) : ''}
                   onChange={(e) => setEventId(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-                >
-                  <option value="">{t('tasks.fields.select_event')}</option>
-                  {events.map((ev) => (
-                    <option key={ev.id} value={ev.id}>
-                      {isRtl ? ev.title_ar : ev.title_en}
-                    </option>
-                  ))}
-                </select>
+                  options={[
+                    { value: '', label: t('tasks.fields.select_event') },
+                    ...events.map((ev) => ({
+                      value: String(ev.id),
+                      label: isRtl ? ev.title_ar : ev.title_en,
+                    })),
+                  ]}
+                />
               </div>
 
               <div className="space-y-1">
@@ -221,43 +217,43 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               </div>
             </div>
 
-            {/* Priority & Status */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700">
                   {t('tasks.fields.priority')} *
                 </label>
-                <select
+                <Select
+                  size="sm"
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as TaskPriority)}
-                  className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-                >
-                  <option value="low">{t('tasks.priority.low')}</option>
-                  <option value="medium">{t('tasks.priority.medium')}</option>
-                  <option value="high">{t('tasks.priority.high')}</option>
-                  <option value="urgent">{t('tasks.priority.urgent')}</option>
-                </select>
+                  options={[
+                    { value: 'low', label: t('tasks.priority.low') },
+                    { value: 'medium', label: t('tasks.priority.medium') },
+                    { value: 'high', label: t('tasks.priority.high') },
+                    { value: 'urgent', label: t('tasks.priority.urgent') },
+                  ]}
+                />
               </div>
 
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700">
                   {t('tasks.fields.status')} *
                 </label>
-                <select
+                <Select
+                  size="sm"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as TaskStatus)}
-                  className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-                >
-                  <option value="todo">{t('tasks.status.todo')}</option>
-                  <option value="in_progress">{t('tasks.status.in_progress')}</option>
-                  <option value="in_review">{t('tasks.status.in_review')}</option>
-                  <option value="completed">{t('tasks.status.completed')}</option>
-                  <option value="cancelled">{t('tasks.status.cancelled')}</option>
-                </select>
+                  options={[
+                    { value: 'todo', label: t('tasks.status.todo') },
+                    { value: 'in_progress', label: t('tasks.status.in_progress') },
+                    { value: 'in_review', label: t('tasks.status.in_review') },
+                    { value: 'completed', label: t('tasks.status.completed') },
+                    { value: 'cancelled', label: t('tasks.status.cancelled') },
+                  ]}
+                />
               </div>
             </div>
 
-            {/* Description / Checklist */}
             <div className="space-y-1">
               <label className="text-xs font-bold text-slate-700">
                 {t('tasks.fields.description')}
@@ -271,7 +267,6 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               />
             </div>
 
-            {/* Assignees (Multi-select) */}
             <div className="space-y-2 pt-2 border-t border-slate-100">
               <label className="text-xs font-bold text-slate-700 flex items-center justify-between">
                 <span>{t('tasks.fields.assignees')}</span>
@@ -323,7 +318,6 @@ export const TaskModal: React.FC<TaskModalProps> = ({
               )}
             </div>
 
-            {/* Actions */}
             <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
               <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
                 {t('states.cancel')}

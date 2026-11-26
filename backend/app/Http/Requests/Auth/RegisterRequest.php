@@ -7,11 +7,7 @@ use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends BaseFormRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+
     public function rules(): array
     {
         return [
@@ -29,9 +25,6 @@ class RegisterRequest extends BaseFormRequest
         ];
     }
 
-    /**
-     * Custom validation messages in Arabic and English.
-     */
     public function messages(): array
     {
         return [

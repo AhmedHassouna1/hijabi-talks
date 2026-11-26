@@ -29,35 +29,23 @@ class EventSchedule extends Model
         'order' => 'integer',
     ];
 
-    /**
-     * Parent event relationship.
-     */
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
     }
 
-    /**
-     * Localized title.
-     */
     public function getLocalizedTitle(?string $locale = null): string
     {
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->title_en) ? $this->title_en : $this->title_ar;
     }
 
-    /**
-     * Localized speaker name.
-     */
     public function getLocalizedSpeakerName(?string $locale = null): ?string
     {
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->speaker_name_en) ? $this->speaker_name_en : $this->speaker_name_ar;
     }
 
-    /**
-     * Localized description.
-     */
     public function getLocalizedDescription(?string $locale = null): ?string
     {
         $locale = $locale ?: app()->getLocale();

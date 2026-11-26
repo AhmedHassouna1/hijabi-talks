@@ -12,9 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class CheckInService
 {
-    /**
-     * Validate and process ticket check-in with strict pessimistic locking.
-     */
+
     public function validateAndCheckIn(
         string $ticketCode,
         ?string $securityHash = null,
@@ -40,7 +38,6 @@ class CheckInService
             $event = $ticket->booking?->event;
             $eventRecordId = $event?->id ?? $eventId;
 
-            // 2. Check if ticket is already used (Duplicate Attempt Guard)
             if ($ticket->status === TicketStatus::USED) {
                 if ($eventRecordId) {
                     TicketCheckin::create([
@@ -63,7 +60,6 @@ class CheckInService
                 ];
             }
 
-            // 3. Check if ticket is cancelled or refunded
             if ($ticket->status !== TicketStatus::VALID) {
                 if ($eventRecordId) {
                     TicketCheckin::create([
@@ -84,7 +80,6 @@ class CheckInService
                 ];
             }
 
-            // 4. Check event match if gate is filtered for specific event
             if ($eventId && $event && $event->id !== (int) $eventId) {
                 TicketCheckin::create([
                     'ticket_id' => $ticket->id,
@@ -103,7 +98,6 @@ class CheckInService
                 ];
             }
 
-            // 5. Check security hash if provided
             if ($securityHash && $ticket->security_hash !== $securityHash) {
                 if ($eventRecordId) {
                     TicketCheckin::create([
@@ -131,7 +125,6 @@ class CheckInService
                 'checked_in_by' => $scannedBy?->id,
             ]);
 
-            // 7. Record Audit Log
             if ($eventRecordId) {
                 TicketCheckin::create([
                     'ticket_id' => $ticket->id,
@@ -152,9 +145,6 @@ class CheckInService
         });
     }
 
-    /**
-     * Get live attendance and check-in KPIs for a specific event.
-     */
     public function getEventCheckInStats(Event $event): array
     {
         $totalIssued = Ticket::whereHas('booking', function ($q) use ($event) {
@@ -195,9 +185,6 @@ class CheckInService
         ];
     }
 
-    /**
-     * Get recent scan activity for a specific staff member.
-     */
     public function getGatekeeperHistory(?User $user, int $limit = 20): Collection
     {
         return TicketCheckin::with(['ticket.booking.event', 'ticket.ticketTier'])

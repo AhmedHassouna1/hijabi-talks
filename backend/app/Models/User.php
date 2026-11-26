@@ -12,14 +12,12 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
-     *
      * @var list<string>
-     */
+ */
     protected $fillable = [
         'name',
         'email',
@@ -32,20 +30,13 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
      * @var list<string>
-     */
+ */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -57,43 +48,26 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Check if user is an Administrator.
-     */
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
     }
 
-    /**
-     * Check if user is a Team Member.
-     */
     public function isTeamMember(): bool
     {
         return $this->role === UserRole::TeamMember;
     }
 
-    /**
-     * Check if user is a Visitor.
-     */
     public function isVisitor(): bool
     {
         return $this->role === UserRole::Visitor;
     }
 
-    /**
-     * Check if user is active.
-     */
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
     }
 
-    /**
-     * Check if user has any of the given roles.
-     *
-     * @param UserRole|string|array<UserRole|string> $roles
-     */
     public function hasRole(UserRole|string|array $roles): bool
     {
         if (! is_array($roles)) {
@@ -110,17 +84,11 @@ class User extends Authenticatable
         return false;
     }
 
-    /**
-     * Team profile with operational details.
-     */
     public function teamProfile(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(TeamProfile::class);
     }
 
-    /**
-     * Events this team member is assigned to.
-     */
     public function assignedEvents(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(Event::class, 'event_team_members')
@@ -128,17 +96,11 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
-    /**
-     * Event team assignment pivot records.
-     */
     public function eventTeamMembers(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(EventTeamMember::class);
     }
 
-    /**
-     * Tasks assigned to this user.
-     */
     public function assignedTasks(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(Task::class, 'task_assignees')
@@ -146,9 +108,6 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
-    /**
-     * Tasks created by this user.
-     */
     public function createdTasks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Task::class, 'created_by');

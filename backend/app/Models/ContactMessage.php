@@ -26,17 +26,11 @@ class ContactMessage extends Model
         'status' => ContactMessageStatus::class,
     ];
 
-    /**
-     * Scope unread messages.
-     */
     public function scopeUnread(Builder $query): Builder
     {
         return $query->where('status', ContactMessageStatus::Unread->value);
     }
 
-    /**
-     * Scope by status.
-     */
     public function scopeByStatus(Builder $query, string $status): Builder
     {
         return $query->where('status', $status);

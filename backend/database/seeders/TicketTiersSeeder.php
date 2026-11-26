@@ -12,19 +12,16 @@ use Illuminate\Database\Seeder;
 
 class TicketTiersSeeder extends Seeder
 {
-    /**
-     * Run the ticket tiers & sample bookings database seeds.
-     */
+
     public function run(): void
     {
         $events = Event::all();
         $visitor = User::where('email', 'visitor@hijabitalks.com')->first();
 
         foreach ($events as $event) {
-            // Delete existing tiers for clean re-seeding
+
             $event->ticketTiers()->delete();
 
-            // Tier 1: Standard
             $standard = TicketTier::create([
                 'event_id' => $event->id,
                 'name_ar' => 'التذكرة العامة (Standard Pass)',
@@ -38,7 +35,6 @@ class TicketTiersSeeder extends Seeder
                 'sort_order' => 1,
             ]);
 
-            // Tier 2: VIP
             $vip = TicketTier::create([
                 'event_id' => $event->id,
                 'name_ar' => 'تذكرة كبار الشخصيات (VIP Pass)',
@@ -52,7 +48,6 @@ class TicketTiersSeeder extends Seeder
                 'sort_order' => 2,
             ]);
 
-            // Tier 3: Student
             TicketTier::create([
                 'event_id' => $event->id,
                 'name_ar' => 'تذكرة الطالبات والباحثات (Student Pass)',
@@ -66,7 +61,6 @@ class TicketTiersSeeder extends Seeder
                 'sort_order' => 3,
             ]);
 
-            // If event is the featured annual conference, seed a sample confirmed booking
             if ($event->slug === 'hijabi-talks-annual-conference-2026') {
                 $booking = Booking::create([
                     'event_id' => $event->id,

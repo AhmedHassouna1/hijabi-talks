@@ -13,9 +13,7 @@ use Illuminate\Http\Request;
 
 class AdminPaymentController extends BaseApiController
 {
-    /**
-     * List all payments with filtering and KPI metrics.
-     */
+
     public function index(Request $request): JsonResponse
     {
         $query = Payment::with(['booking.event'])->latest();
@@ -60,9 +58,6 @@ class AdminPaymentController extends BaseApiController
         ], 'Payments ledger retrieved successfully');
     }
 
-    /**
-     * Show single payment transaction details.
-     */
     public function show(Payment $payment): JsonResponse
     {
         $payment->load(['booking.event', 'booking.tickets.ticketTier']);
@@ -73,9 +68,6 @@ class AdminPaymentController extends BaseApiController
         );
     }
 
-    /**
-     * Refund a successful payment and cancel associated tickets.
-     */
     public function refund(Payment $payment, TicketService $ticketService): JsonResponse
     {
         if ($payment->status !== PaymentStatus::SUCCEEDED) {

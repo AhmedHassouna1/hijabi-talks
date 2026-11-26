@@ -8,9 +8,6 @@ enum UserRole: string
     case TeamMember = 'team_member';
     case Visitor = 'visitor';
 
-    /**
-     * Get human-readable label in Arabic.
-     */
     public function labelAr(): string
     {
         return match ($this) {
@@ -20,9 +17,6 @@ enum UserRole: string
         };
     }
 
-    /**
-     * Get human-readable label in English.
-     */
     public function labelEn(): string
     {
         return match ($this) {
@@ -32,11 +26,6 @@ enum UserRole: string
         };
     }
 
-    /**
-     * Get all role string values.
-     *
-     * @return array<string>
-     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');

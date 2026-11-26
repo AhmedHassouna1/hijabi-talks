@@ -15,6 +15,7 @@ import { Badge } from '../../components/common/Badge'
 import { Button } from '../../components/common/Button'
 import { Skeleton } from '../../components/common/Skeleton'
 import { FadeIn } from '../../components/motion/FadeIn'
+import { BrandLogo } from '../../components/common/BrandLogo'
 import { cmsService } from '../../api/cms'
 import type { AboutCmsData } from '../../types/cms'
 
@@ -86,8 +87,11 @@ export const AboutView: React.FC = () => {
 
   return (
     <div className="space-y-20 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-      {/* 1. Header Hero */}
+
       <section className="text-center space-y-4 max-w-3xl mx-auto">
+        <FadeIn delay={0.05}>
+          <BrandLogo variant="center" size="xl" className="h-28 sm:h-32 mx-auto mb-2" />
+        </FadeIn>
         <FadeIn delay={0.1}>
           <Badge variant="info">
             {isRtl ? 'عن مبادرة Hijabi Talks' : 'About Hijabi Talks'}
@@ -105,7 +109,6 @@ export const AboutView: React.FC = () => {
         </FadeIn>
       </section>
 
-      {/* 2. Our Journey & Story */}
       <section className="bg-white rounded-3xl border border-slate-100 p-8 sm:p-12 shadow-sm space-y-6">
         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
           <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
@@ -116,13 +119,14 @@ export const AboutView: React.FC = () => {
 
         <p className="text-slate-600 leading-relaxed text-base sm:text-lg">
           {about.story_short ||
-            'بدأنا كحلقات نقاشية شبابية ملهمة، ونمت المبادرة لتصبح ملتقى دولياً يجمع آلاف الحاضرات سنوياً من مختلف التخصصات والخلفيات لصناعة أثر ملموس.'}
+            (isRtl
+              ? 'بدأنا كحلقات نقاشية شبابية ملهمة، ونمت المبادرة لتصبح ملتقى دولياً يجمع آلاف الحاضرات سنوياً من مختلف التخصصات والخلفيات لصناعة أثر ملموس.'
+              : 'We started as inspiring youth discussion circles, growing into an international forum uniting thousands of attendees annually across diverse fields to create tangible impact.')}
         </p>
       </section>
 
-      {/* 3. Vision & Mission Cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Vision */}
+
         <div className="bg-gradient-to-br from-primary-50/70 to-white rounded-3xl border border-primary-100 p-8 shadow-sm space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-primary-600 text-white flex items-center justify-center shadow-md shadow-primary-500/20">
             <Compass className="w-6 h-6" />
@@ -130,11 +134,12 @@ export const AboutView: React.FC = () => {
           <h3 className="text-2xl font-bold text-slate-900">{t('cms.about.vision_title')}</h3>
           <p className="text-slate-600 leading-relaxed">
             {about.vision ||
-              'أن نكون المنصة العالمية الأولى في تمكين المرأة المسلمة وتأهيلها لتكون رائدة فاعلة ومؤثرة في مجتمعها مع الحفاظ على هويتها وقيمها.'}
+              (isRtl
+                ? 'أن نكون المنصة العالمية الأولى في تمكين المرأة المسلمة وتأهيلها لتكون رائدة فاعلة ومؤثرة في مجتمعها مع الحفاظ على هويتها وقيمها.'
+                : 'To be the premier global platform empowering Muslim women to become active, impactful leaders in their communities while upholding their identity and values.')}
           </p>
         </div>
 
-        {/* Mission */}
         <div className="bg-gradient-to-br from-secondary-50/70 to-white rounded-3xl border border-secondary-100 p-8 shadow-sm space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-secondary-600 text-white flex items-center justify-center shadow-md shadow-secondary-500/20">
             <Target className="w-6 h-6" />
@@ -142,12 +147,13 @@ export const AboutView: React.FC = () => {
           <h3 className="text-2xl font-bold text-slate-900">{t('cms.about.mission_title')}</h3>
           <p className="text-slate-600 leading-relaxed">
             {about.mission ||
-              'تنظيم فعاليات ومؤتمرات وورش عمل بمعايير احترافية تعزز الثقة بالنفس، تصقل المهارات القيادية، وتتيح فرص حقيقية للتواصل والنمو.'}
+              (isRtl
+                ? 'تنظيم فعاليات ومؤتمرات وورش عمل بمعايير احترافية تعزز الثقة بالنفس، تصقل المهارات القيادية، وتتيح فرص حقيقية للتواصل والنمو.'
+                : 'Organizing conferences, events, and workshops to professional standards that build confidence, sharpen leadership skills, and create real opportunities for connection and growth.')}
           </p>
         </div>
       </section>
 
-      {/* 4. Core Values */}
       <section className="space-y-8">
         <div className="text-center max-w-xl mx-auto space-y-2">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -201,7 +207,6 @@ export const AboutView: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Partners */}
       {partners && partners.length > 0 && (
         <section className="space-y-6 pt-6">
           <div className="text-center max-w-xl mx-auto">

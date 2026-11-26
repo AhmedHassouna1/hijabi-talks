@@ -34,7 +34,6 @@ export const ContactMessagesView: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1)
   const [totalPages, setTotalPages] = useState<number>(1)
 
-  // Details Modal
   const [selectedMessage, setSelectedMessage] = useState<ContactMessage | null>(null)
   const [modalOpen, setModalOpen] = useState<boolean>(false)
   const [modalStatus, setModalStatus] = useState<string>('read')
@@ -71,7 +70,6 @@ export const ContactMessagesView: React.FC = () => {
       setModalNotes(fresh.admin_notes || '')
       setModalOpen(true)
 
-      // Update message in state to 'read' if it was unread
       if (message.status === 'unread') {
         setMessages((prev) =>
           prev.map((m) => (m.id === message.id ? { ...m, status: 'read' } : m))
@@ -194,7 +192,7 @@ export const ContactMessagesView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center">
@@ -214,7 +212,6 @@ export const ContactMessagesView: React.FC = () => {
         </div>
       </div>
 
-      {/* Filters Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Input
@@ -246,7 +243,6 @@ export const ContactMessagesView: React.FC = () => {
         </div>
       </div>
 
-      {/* Messages DataTable */}
       <DataTable
         data={messages}
         columns={columns}
@@ -259,7 +255,6 @@ export const ContactMessagesView: React.FC = () => {
         keyExtractor={(item) => item.id}
       />
 
-      {/* Message Details Modal */}
       <Modal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -268,7 +263,7 @@ export const ContactMessagesView: React.FC = () => {
       >
         {selectedMessage && (
           <div className="space-y-6 pt-2">
-            {/* Sender card */}
+
             <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
@@ -298,7 +293,6 @@ export const ContactMessagesView: React.FC = () => {
               </div>
             </div>
 
-            {/* Subject & Message */}
             <div className="space-y-2">
               <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                 {t('cms.contact.subject_label')}
@@ -315,7 +309,6 @@ export const ContactMessagesView: React.FC = () => {
               </div>
             </div>
 
-            {/* Status & Admin Notes */}
             <div className="border-t border-slate-100 pt-4 space-y-4">
               <Select
                 label={t('cms.admin.status')}

@@ -13,9 +13,7 @@ use Illuminate\Http\Request;
 
 class AdminBookingController extends BaseApiController
 {
-    /**
-     * List bookings with search, status filter, and pagination.
-     */
+
     public function index(Request $request): JsonResponse
     {
         $query = Booking::with(['event', 'items.ticketTier'])->latest();
@@ -61,9 +59,6 @@ class AdminBookingController extends BaseApiController
         ], 'Bookings retrieved successfully');
     }
 
-    /**
-     * Show booking details.
-     */
     public function show(Booking $booking): JsonResponse
     {
         $booking->load(['event', 'items.ticketTier', 'user']);
@@ -74,9 +69,6 @@ class AdminBookingController extends BaseApiController
         );
     }
 
-    /**
-     * Update booking status (e.g., confirm or cancel).
-     */
     public function updateStatus(
         UpdateBookingStatusRequest $request,
         Booking $booking,

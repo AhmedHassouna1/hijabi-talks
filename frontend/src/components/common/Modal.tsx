@@ -53,7 +53,7 @@ export const Modal: React.FC<ModalProps> = ({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          {/* Backdrop */}
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -63,7 +63,6 @@ export const Modal: React.FC<ModalProps> = ({
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
           />
 
-          {/* Modal Container */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -74,7 +73,7 @@ export const Modal: React.FC<ModalProps> = ({
               overflow-hidden z-10 my-8
             `}
           >
-            {/* Header */}
+
             {(title || subtitle) && (
               <div className="px-6 py-5 border-b border-slate-100 flex items-start justify-between gap-4">
                 <div>
@@ -92,12 +91,10 @@ export const Modal: React.FC<ModalProps> = ({
               </div>
             )}
 
-            {/* Body */}
             <div className="p-6 text-sm text-slate-700 max-h-[75vh] overflow-y-auto">
               {children}
             </div>
 
-            {/* Footer */}
             {footer && (
               <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3 rounded-b-3xl">
                 {footer}

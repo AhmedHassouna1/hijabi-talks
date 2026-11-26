@@ -11,22 +11,11 @@ abstract class BaseFormRequest extends FormRequest
 {
     use ApiResponse;
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Handle a failed validation attempt with standardized API JSON.
-     *
-     * @param Validator $validator
-     * @return void
-     *
-     * @throws HttpResponseException
-     */
     protected function failedValidation(Validator $validator): void
     {
         if ($this->expectsJson() || $this->is('api/*')) {

@@ -84,7 +84,7 @@ export const CheckoutSuccessView: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-      {/* Top Navigation */}
+
       <div className="flex items-center justify-between">
         <Link
           to={booking.event ? `/events/${booking.event.slug}` : '/events'}
@@ -103,7 +103,6 @@ export const CheckoutSuccessView: React.FC = () => {
         </button>
       </div>
 
-      {/* Success Banner */}
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -125,7 +124,6 @@ export const CheckoutSuccessView: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Tickets Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
@@ -141,7 +139,6 @@ export const CheckoutSuccessView: React.FC = () => {
         </div>
       </div>
 
-      {/* Gate Entry Instruction Card */}
       <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs flex items-start gap-3">
         <Sparkles className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
         <p className="leading-relaxed">

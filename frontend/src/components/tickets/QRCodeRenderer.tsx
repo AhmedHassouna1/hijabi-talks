@@ -22,7 +22,7 @@ export const QRCodeRenderer: React.FC<QRCodeRendererProps> = ({
       width: size * 2,
       margin: 1.5,
       color: {
-        dark: '#4c0519', // deep rose brand tone
+        dark: '#4c0519',
         light: '#ffffff',
       },
       errorCorrectionLevel: 'M',

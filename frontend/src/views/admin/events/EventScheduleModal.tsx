@@ -91,7 +91,7 @@ export const EventScheduleModal: React.FC<EventScheduleModalProps> = ({
       maxWidth="2xl"
     >
       <div className="space-y-8 pt-2">
-        {/* Existing Schedules List */}
+
         <div className="space-y-3">
           <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
             <Clock className="w-4 h-4 text-rose-700" />
@@ -139,7 +139,6 @@ export const EventScheduleModal: React.FC<EventScheduleModalProps> = ({
           )}
         </div>
 
-        {/* Form: Add New Session */}
         <form onSubmit={handleAddSchedule} className="bg-rose-50/50 p-5 rounded-2xl border border-rose-100/60 space-y-4">
           <h5 className="font-bold text-sm text-rose-900 flex items-center gap-2">
             <Plus className="w-4 h-4" />

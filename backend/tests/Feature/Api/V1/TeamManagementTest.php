@@ -74,10 +74,9 @@ class TeamManagementTest extends TestCase
 
     public function test_unauthenticated_and_visitor_blocked_from_admin_team(): void
     {
-        // Unauthenticated
+
         $this->getJson('/api/v1/admin/team')->assertStatus(401);
 
-        // Visitor role (403 Forbidden)
         $this->actingAs($this->visitor, 'sanctum')
             ->getJson('/api/v1/admin/team')
             ->assertStatus(403);
@@ -93,7 +92,6 @@ class TeamManagementTest extends TestCase
             ->assertJsonPath('data.stats.total_members', 2)
             ->assertJsonPath('data.stats.active_members', 2);
 
-        // Filter by department
         $filteredResponse = $this->actingAs($this->admin, 'sanctum')
             ->getJson('/api/v1/admin/team?department=operations');
 
@@ -150,7 +148,7 @@ class TeamManagementTest extends TestCase
     {
         $payload = [
             'name' => 'Duplicate User',
-            'email' => 'fatima@hijabitalks.com', // Already taken by $this->teamMember
+            'email' => 'fatima@hijabitalks.com',
             'job_title_ar' => 'منسقة',
             'job_title_en' => 'Coordinator',
             'department' => TeamDepartment::Operations->value,
@@ -189,7 +187,7 @@ class TeamManagementTest extends TestCase
 
     public function test_admin_can_assign_and_unassign_team_member_to_event(): void
     {
-        // 1. Assign member to event
+
         $assignResponse = $this->actingAs($this->admin, 'sanctum')
             ->postJson("/api/v1/admin/team/{$this->teamMember->id}/assign-event", [
                 'event_id' => $this->event->id,
@@ -207,7 +205,6 @@ class TeamManagementTest extends TestCase
             'role_in_event' => 'قائدة إدارة المسرح والضيوف',
         ]);
 
-        // 2. Unassign member from event
         $unassignResponse = $this->actingAs($this->admin, 'sanctum')
             ->deleteJson("/api/v1/admin/team/{$this->teamMember->id}/events/{$this->event->id}");
 
@@ -222,13 +219,12 @@ class TeamManagementTest extends TestCase
 
     public function test_team_member_can_fetch_their_own_assigned_events_and_profile(): void
     {
-        // Assign first
+
         $this->teamMember->assignedEvents()->attach($this->event->id, [
             'role_in_event' => 'منسقة الاستقبال',
             'assigned_at' => now(),
         ]);
 
-        // Get profile
         $profileResponse = $this->actingAs($this->teamMember, 'sanctum')
             ->getJson('/api/v1/team/my-profile');
 
@@ -236,7 +232,6 @@ class TeamManagementTest extends TestCase
             ->assertJsonPath('data.email', 'fatima@hijabitalks.com')
             ->assertJsonPath('data.profile.department', TeamDepartment::Operations->value);
 
-        // Get assigned events
         $eventsResponse = $this->actingAs($this->teamMember, 'sanctum')
             ->getJson('/api/v1/team/my-events');
 

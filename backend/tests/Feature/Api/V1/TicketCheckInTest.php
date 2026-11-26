@@ -129,12 +129,11 @@ class TicketCheckInTest extends TestCase
 
     public function test_guest_or_visitor_cannot_access_checkin_verify(): void
     {
-        // Unauthenticated
+
         $this->postJson('/api/v1/checkin/verify', [
             'ticket_code' => $this->validTicket->ticket_code,
         ])->assertStatus(401);
 
-        // Visitor role (403 Forbidden)
         $this->actingAs($this->visitor, 'sanctum')
             ->postJson('/api/v1/checkin/verify', [
                 'ticket_code' => $this->validTicket->ticket_code,
@@ -155,14 +154,12 @@ class TicketCheckInTest extends TestCase
             ->assertJsonPath('data.status', 'used')
             ->assertJsonPath('data.ticket_code', $this->validTicket->ticket_code);
 
-        // Assert database state updated atomically
         $this->assertDatabaseHas('tickets', [
             'id' => $this->validTicket->id,
             'status' => TicketStatus::USED->value,
             'checked_in_by' => $this->teamMember->id,
         ]);
 
-        // Assert check-in audit log recorded
         $this->assertDatabaseHas('ticket_checkins', [
             'ticket_id' => $this->validTicket->id,
             'event_id' => $this->event->id,
@@ -173,13 +170,12 @@ class TicketCheckInTest extends TestCase
 
     public function test_duplicate_checkin_attempt_is_rejected_with_409_and_audited(): void
     {
-        // First check-in: Success
+
         $this->actingAs($this->teamMember, 'sanctum')
             ->postJson('/api/v1/checkin/verify', [
                 'ticket_code' => $this->validTicket->ticket_code,
             ])->assertStatus(200);
 
-        // Second check-in: Rejected with 409 Conflict
         $response = $this->actingAs($this->admin, 'sanctum')
             ->postJson('/api/v1/checkin/verify', [
                 'ticket_code' => $this->validTicket->ticket_code,
@@ -189,7 +185,6 @@ class TicketCheckInTest extends TestCase
             ->assertJsonPath('success', false)
             ->assertJsonPath('status', 409);
 
-        // Assert duplicate attempt recorded in audit log
         $this->assertDatabaseHas('ticket_checkins', [
             'ticket_id' => $this->validTicket->id,
             'status' => 'duplicate_attempt',
@@ -230,7 +225,7 @@ class TicketCheckInTest extends TestCase
         $response = $this->actingAs($this->teamMember, 'sanctum')
             ->postJson('/api/v1/checkin/verify', [
                 'ticket_code' => $this->validTicket->ticket_code,
-                'event_id' => $this->otherEvent->id, // Gate is set for other event
+                'event_id' => $this->otherEvent->id,
             ]);
 
         $response->assertStatus(422)
@@ -262,7 +257,7 @@ class TicketCheckInTest extends TestCase
 
     public function test_live_attendance_stats_calculation(): void
     {
-        // Currently 1 ticket issued, 0 attended
+
         $response = $this->actingAs($this->admin, 'sanctum')
             ->getJson("/api/v1/checkin/events/{$this->event->id}/stats");
 
@@ -273,13 +268,11 @@ class TicketCheckInTest extends TestCase
             ->assertJsonPath('data.remaining_to_arrive', 1)
             ->assertJsonPath('data.attendance_rate', 0);
 
-        // Check-in the ticket
         $this->actingAs($this->teamMember, 'sanctum')
             ->postJson('/api/v1/checkin/verify', [
                 'ticket_code' => $this->validTicket->ticket_code,
             ])->assertStatus(200);
 
-        // Re-check stats: 1 issued, 1 attended, 100% attendance
         $updatedStats = $this->actingAs($this->admin, 'sanctum')
             ->getJson("/api/v1/checkin/events/{$this->event->id}/stats");
 
@@ -292,7 +285,7 @@ class TicketCheckInTest extends TestCase
 
     public function test_gatekeeper_history_retrieval(): void
     {
-        // Check in as team member
+
         $this->actingAs($this->teamMember, 'sanctum')
             ->postJson('/api/v1/checkin/verify', [
                 'ticket_code' => $this->validTicket->ticket_code,

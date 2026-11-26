@@ -9,9 +9,6 @@ enum EventCategory: string
     case Seminar = 'seminar';
     case Meetup = 'meetup';
 
-    /**
-     * Human-readable label in Arabic.
-     */
     public function labelAr(): string
     {
         return match ($this) {
@@ -22,9 +19,6 @@ enum EventCategory: string
         };
     }
 
-    /**
-     * Human-readable label in English.
-     */
     public function labelEn(): string
     {
         return match ($this) {
@@ -35,11 +29,6 @@ enum EventCategory: string
         };
     }
 
-    /**
-     * Get all values.
-     *
-     * @return array<string>
-     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');

@@ -24,7 +24,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
-  // Hydrate user profile on application boot if token exists
   const refreshProfile = useCallback(async () => {
     const savedToken = localStorage.getItem(TOKEN_KEY)
     if (!savedToken) {
@@ -37,7 +36,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const response = await authService.getMe()
       setUser(response.data.user)
     } catch {
-      // Invalid or expired token
+
       localStorage.removeItem(TOKEN_KEY)
       setToken(null)
       setUser(null)
@@ -85,7 +84,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await authService.logout()
       }
     } catch {
-      // Ignore network errors on logout
+
     } finally {
       localStorage.removeItem(TOKEN_KEY)
       setToken(null)
@@ -101,7 +100,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await authService.logoutAll()
       }
     } catch {
-      // Ignore network errors on logout
+
     } finally {
       localStorage.removeItem(TOKEN_KEY)
       setToken(null)

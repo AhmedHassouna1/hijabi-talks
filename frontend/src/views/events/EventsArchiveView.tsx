@@ -49,7 +49,7 @@ export const EventsArchiveView: React.FC = () => {
 
   return (
     <div className="space-y-10 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-      {/* Back Link */}
+
       <div>
         <Link
           to="/events"
@@ -60,7 +60,6 @@ export const EventsArchiveView: React.FC = () => {
         </Link>
       </div>
 
-      {/* Header */}
       <section className="text-center space-y-3 max-w-2xl mx-auto">
         <FadeIn delay={0.1}>
           <Badge variant="neutral">
@@ -80,7 +79,6 @@ export const EventsArchiveView: React.FC = () => {
         </FadeIn>
       </section>
 
-      {/* Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[1, 2].map((i) => (
@@ -145,7 +143,6 @@ export const EventsArchiveView: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Media Preview Thumbnails */}
                 {event.media && event.media.length > 0 && (
                   <div className="pt-4 border-t border-slate-100 space-y-2">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
@@ -167,7 +164,6 @@ export const EventsArchiveView: React.FC = () => {
         </div>
       )}
 
-      {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-2 pt-6">
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (

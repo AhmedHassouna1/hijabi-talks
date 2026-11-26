@@ -93,10 +93,9 @@ class TaskManagementTest extends TestCase
 
     public function test_unauthenticated_and_visitor_blocked_from_admin_tasks(): void
     {
-        // Unauthenticated
+
         $this->getJson('/api/v1/admin/tasks')->assertStatus(401);
 
-        // Visitor role (403 Forbidden)
         $this->actingAs($this->visitor, 'sanctum')
             ->getJson('/api/v1/admin/tasks')
             ->assertStatus(403);
@@ -104,7 +103,7 @@ class TaskManagementTest extends TestCase
 
     public function test_admin_can_list_tasks_with_stats_and_filters(): void
     {
-        // Create sample task
+
         $task = Task::create([
             'event_id' => $this->event->id,
             'title' => 'تجهيز أجهزة المسح الميداني للبوابات',
@@ -124,7 +123,6 @@ class TaskManagementTest extends TestCase
             ->assertJsonPath('data.stats.in_progress', 1)
             ->assertJsonCount(1, 'data.tasks');
 
-        // Filter by event
         $eventFilterResponse = $this->actingAs($this->admin, 'sanctum')
             ->getJson("/api/v1/admin/tasks?event_id={$this->event->id}");
 
@@ -177,7 +175,6 @@ class TaskManagementTest extends TestCase
             'created_by' => $this->admin->id,
         ]);
 
-        // Complete the task
         $response = $this->actingAs($this->admin, 'sanctum')
             ->putJson("/api/v1/admin/tasks/{$task->id}", [
                 'status' => TaskStatus::Completed->value,
@@ -190,7 +187,6 @@ class TaskManagementTest extends TestCase
         $this->assertNotNull($response->json('data.completed_at'));
         $this->assertNotNull($task->fresh()->completed_at);
 
-        // Re-open the task
         $reopenResponse = $this->actingAs($this->admin, 'sanctum')
             ->putJson("/api/v1/admin/tasks/{$task->id}", [
                 'status' => TaskStatus::InProgress->value,
@@ -255,7 +251,6 @@ class TaskManagementTest extends TestCase
         ]);
         $task->assignees()->attach($this->teamMember1->id);
 
-        // Unassigned task (should not appear in teamMember1 list)
         Task::create([
             'title' => 'مهمة عضو آخر',
             'priority' => TaskPriority::Low,
@@ -263,7 +258,6 @@ class TaskManagementTest extends TestCase
             'created_by' => $this->admin->id,
         ]);
 
-        // 1. Team member fetches own tasks
         $response = $this->actingAs($this->teamMember1, 'sanctum')
             ->getJson('/api/v1/team/my-tasks');
 
@@ -271,7 +265,6 @@ class TaskManagementTest extends TestCase
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.id', $task->id);
 
-        // 2. Team member updates status of own task
         $patchResponse = $this->actingAs($this->teamMember1, 'sanctum')
             ->patchJson("/api/v1/team/tasks/{$task->id}/status", [
                 'status' => TaskStatus::InProgress->value,
@@ -293,7 +286,6 @@ class TaskManagementTest extends TestCase
         ]);
         $task->assignees()->attach($this->teamMember1->id);
 
-        // teamMember2 attempts to update teamMember1's task
         $response = $this->actingAs($this->teamMember2, 'sanctum')
             ->patchJson("/api/v1/team/tasks/{$task->id}/status", [
                 'status' => TaskStatus::Completed->value,
@@ -308,7 +300,7 @@ class TaskManagementTest extends TestCase
             'title' => 'مهمة منتهية الموعد النهائي',
             'priority' => TaskPriority::Urgent,
             'status' => TaskStatus::Todo,
-            'due_date' => now()->subDay(), // Past due
+            'due_date' => now()->subDay(),
             'created_by' => $this->admin->id,
         ]);
 

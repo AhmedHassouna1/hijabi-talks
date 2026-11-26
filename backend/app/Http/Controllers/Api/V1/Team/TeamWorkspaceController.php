@@ -15,9 +15,6 @@ class TeamWorkspaceController extends BaseApiController
         protected TeamManagementService $teamService
     ) {}
 
-    /**
-     * Get the authenticated team member's operational profile.
-     */
     public function myProfile(Request $request): JsonResponse
     {
         $user = $request->user()->load(['teamProfile', 'assignedEvents']);
@@ -28,9 +25,6 @@ class TeamWorkspaceController extends BaseApiController
         );
     }
 
-    /**
-     * Get events assigned to the authenticated team member.
-     */
     public function myEvents(Request $request): JsonResponse
     {
         $user = $request->user();

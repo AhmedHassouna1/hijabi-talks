@@ -16,9 +16,7 @@ use Illuminate\Http\Request;
 
 class CmsController extends BaseApiController
 {
-    /**
-     * Get home page aggregated content.
-     */
+
     public function home(Request $request): JsonResponse
     {
         $locale = $request->header('X-Locale', $request->query('locale', app()->getLocale()));
@@ -49,9 +47,6 @@ class CmsController extends BaseApiController
         ], 'Home page CMS data retrieved successfully');
     }
 
-    /**
-     * Get detailed about page content.
-     */
     public function about(Request $request): JsonResponse
     {
         $locale = $request->header('X-Locale', $request->query('locale', app()->getLocale()));
@@ -67,9 +62,6 @@ class CmsController extends BaseApiController
         ], 'About page CMS data retrieved successfully');
     }
 
-    /**
-     * Get contact info and social channels.
-     */
     public function contactInfo(Request $request): JsonResponse
     {
         $locale = $request->header('X-Locale', $request->query('locale', app()->getLocale()));
@@ -83,9 +75,6 @@ class CmsController extends BaseApiController
         ], 'Contact information retrieved successfully');
     }
 
-    /**
-     * Store an incoming contact message.
-     */
     public function submitContact(StoreContactMessageRequest $request): JsonResponse
     {
         $validated = $request->validated();

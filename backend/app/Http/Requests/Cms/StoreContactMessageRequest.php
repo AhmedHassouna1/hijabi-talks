@@ -6,11 +6,7 @@ use App\Http\Requests\BaseFormRequest;
 
 class StoreContactMessageRequest extends BaseFormRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+
     public function rules(): array
     {
         return [
@@ -22,11 +18,6 @@ class StoreContactMessageRequest extends BaseFormRequest
         ];
     }
 
-    /**
-     * Custom messages for validation errors.
-     *
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [

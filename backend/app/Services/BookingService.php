@@ -14,15 +14,11 @@ use Illuminate\Validation\ValidationException;
 
 class BookingService
 {
-    /**
-     * Create a new booking reservation with strict pessimistic locking to prevent overselling.
-     *
-     * @throws ValidationException
-     */
+
     public function createBooking(array $data, ?User $user = null): Booking
     {
         return DB::transaction(function () use ($data, $user) {
-            // 1. Lock and verify event
+
             $event = Event::where('id', $data['event_id'])->lockForUpdate()->firstOrFail();
 
             if ($event->status !== EventStatus::Published) {
@@ -37,7 +33,6 @@ class BookingService
                 ]);
             }
 
-            // 2. Aggregate quantities by tier
             $requestedQuantities = [];
             $attendeeDetailsByTier = [];
             foreach ($data['items'] as $item) {
@@ -49,7 +44,6 @@ class BookingService
                 }
             }
 
-            // 3. Lock requested tiers
             $tierIds = array_keys($requestedQuantities);
             $tiers = TicketTier::where('event_id', $event->id)
                 ->whereIn('id', $tierIds)
@@ -63,13 +57,12 @@ class BookingService
                 ]);
             }
 
-            // 4. Validate tier availability, limits, and capacity
             $totalQuantity = 0;
             $totalAmount = 0.00;
             $itemsToCreate = [];
 
             foreach ($requestedQuantities as $tierId => $requestedQty) {
-                /** @var TicketTier $tier */
+
                 $tier = $tiers->get($tierId);
 
                 if (! $tier->is_active) {
@@ -100,7 +93,6 @@ class BookingService
                     ]);
                 }
 
-                // Calculate currently reserved seats with active locks
                 $reservedSeats = (int) BookingItem::where('ticket_tier_id', $tier->id)
                     ->whereHas('booking', function ($q) {
                         $q->where('status', BookingStatus::CONFIRMED->value)
@@ -135,7 +127,6 @@ class BookingService
                 ];
             }
 
-            // 5. Create Booking record (15-minute hold window)
             $booking = Booking::create([
                 'event_id' => $event->id,
                 'user_id' => $user?->id,
@@ -150,7 +141,6 @@ class BookingService
                 'notes' => $data['notes'] ?? null,
             ]);
 
-            // 6. Create Booking Items
             foreach ($itemsToCreate as $itemData) {
                 $booking->items()->create($itemData);
             }
@@ -159,9 +149,6 @@ class BookingService
         });
     }
 
-    /**
-     * Confirm a booking (e.g. after successful payment in Phase 7 or admin manual confirmation).
-     */
     public function confirmBooking(Booking $booking): Booking
     {
         $booking->update([
@@ -172,9 +159,6 @@ class BookingService
         return $booking->fresh(['items.ticketTier', 'event']);
     }
 
-    /**
-     * Cancel an active booking and immediately release seats back to pool.
-     */
     public function cancelBooking(Booking $booking, ?string $reason = null): Booking
     {
         $booking->update([
@@ -185,9 +169,6 @@ class BookingService
         return $booking->fresh(['items.ticketTier', 'event']);
     }
 
-    /**
-     * Release expired pending reservations.
-     */
     public function releaseExpiredBookings(): int
     {
         return Booking::where('status', BookingStatus::PENDING->value)

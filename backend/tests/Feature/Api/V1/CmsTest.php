@@ -26,9 +26,6 @@ class CmsTest extends TestCase
         $this->visitor = User::where('email', 'visitor@hijabitalks.com')->firstOrFail();
     }
 
-    /**
-     * Test public home CMS data retrieval.
-     */
     public function test_guest_can_fetch_home_cms_data(): void
     {
         $response = $this->getJson('/api/v1/cms/home');
@@ -49,9 +46,6 @@ class CmsTest extends TestCase
             ]);
     }
 
-    /**
-     * Test public about page CMS data retrieval.
-     */
     public function test_guest_can_fetch_about_cms_data(): void
     {
         $response = $this->getJson('/api/v1/cms/about');
@@ -69,9 +63,6 @@ class CmsTest extends TestCase
             ]);
     }
 
-    /**
-     * Test public contact info retrieval.
-     */
     public function test_guest_can_fetch_contact_info(): void
     {
         $response = $this->getJson('/api/v1/cms/contact-info');
@@ -88,9 +79,6 @@ class CmsTest extends TestCase
             ]);
     }
 
-    /**
-     * Test visitor can submit a valid contact message.
-     */
     public function test_visitor_can_submit_contact_message(): void
     {
         $payload = [
@@ -119,9 +107,6 @@ class CmsTest extends TestCase
         ]);
     }
 
-    /**
-     * Test contact submission validation failure.
-     */
     public function test_contact_submission_fails_on_invalid_data(): void
     {
         $response = $this->postJson('/api/v1/cms/contact', [
@@ -138,9 +123,6 @@ class CmsTest extends TestCase
             ->assertJsonValidationErrors(['name', 'email', 'subject', 'message']);
     }
 
-    /**
-     * Test contact submission rate limiting.
-     */
     public function test_contact_submission_rate_limiting(): void
     {
         $payload = [
@@ -150,34 +132,25 @@ class CmsTest extends TestCase
             'message' => 'هذه رسالة اختبار للتأكد من عمل حماية تقييد الطلبات المتكررة rate limiter.',
         ];
 
-        // 5 allowed per minute
         for ($i = 0; $i < 5; $i++) {
             $this->postJson('/api/v1/cms/contact', $payload);
         }
 
-        // 6th attempt should be blocked with 429
         $response = $this->postJson('/api/v1/cms/contact', $payload);
         $response->assertStatus(429);
     }
 
-    /**
-     * Test unauthorized access to admin CMS is blocked.
-     */
     public function test_unauthorized_user_cannot_access_admin_cms(): void
     {
-        // Guest
+
         $response = $this->getJson('/api/v1/admin/cms/settings');
         $response->assertStatus(401);
 
-        // Visitor role
         $visitorResponse = $this->actingAs($this->visitor, 'sanctum')
             ->getJson('/api/v1/admin/cms/settings');
         $visitorResponse->assertStatus(403);
     }
 
-    /**
-     * Test admin can fetch and update site settings.
-     */
     public function test_admin_can_retrieve_and_update_site_settings(): void
     {
         $getResponse = $this->actingAs($this->admin, 'sanctum')
@@ -191,7 +164,6 @@ class CmsTest extends TestCase
                 ],
             ]);
 
-        // Update settings
         $updatePayload = [
             'settings' => [
                 'hero_title' => [
@@ -213,17 +185,13 @@ class CmsTest extends TestCase
         $this->assertEquals('عنوان محدث بواسطة المشرف', $setting->value['ar']);
     }
 
-    /**
-     * Test admin can perform CRUD operations on partners.
-     */
     public function test_admin_can_manage_partners_crud(): void
     {
-        // 1. List
+
         $listResponse = $this->actingAs($this->admin, 'sanctum')
             ->getJson('/api/v1/admin/cms/partners');
         $listResponse->assertStatus(200);
 
-        // 2. Create
         $createPayload = [
             'name_ar' => 'شريك جديد للتطوير',
             'name_en' => 'New Development Partner',
@@ -245,7 +213,6 @@ class CmsTest extends TestCase
 
         $partnerId = $createResponse->json('data.id');
 
-        // 3. Update
         $updateResponse = $this->actingAs($this->admin, 'sanctum')
             ->putJson("/api/v1/admin/cms/partners/{$partnerId}", [
                 'name_ar' => 'شريك معدل الاسم',
@@ -260,7 +227,6 @@ class CmsTest extends TestCase
                 ],
             ]);
 
-        // 4. Delete
         $deleteResponse = $this->actingAs($this->admin, 'sanctum')
             ->deleteJson("/api/v1/admin/cms/partners/{$partnerId}");
 
@@ -268,14 +234,10 @@ class CmsTest extends TestCase
         $this->assertDatabaseMissing('partners', ['id' => $partnerId]);
     }
 
-    /**
-     * Test admin can manage contact messages (list, view, update status, delete).
-     */
     public function test_admin_can_manage_contact_messages(): void
     {
         $message = ContactMessage::where('status', ContactMessageStatus::Unread->value)->firstOrFail();
 
-        // 1. List messages
         $listResponse = $this->actingAs($this->admin, 'sanctum')
             ->getJson('/api/v1/admin/cms/messages');
 
@@ -288,7 +250,6 @@ class CmsTest extends TestCase
                 ],
             ]);
 
-        // 2. View message details (auto-marks read)
         $detailResponse = $this->actingAs($this->admin, 'sanctum')
             ->getJson("/api/v1/admin/cms/messages/{$message->id}");
 
@@ -305,7 +266,6 @@ class CmsTest extends TestCase
             'status' => ContactMessageStatus::Read->value,
         ]);
 
-        // 3. Update status and add admin notes
         $statusResponse = $this->actingAs($this->admin, 'sanctum')
             ->patchJson("/api/v1/admin/cms/messages/{$message->id}/status", [
                 'status' => ContactMessageStatus::Replied->value,
@@ -320,7 +280,6 @@ class CmsTest extends TestCase
                 ],
             ]);
 
-        // 4. Delete message
         $deleteResponse = $this->actingAs($this->admin, 'sanctum')
             ->deleteJson("/api/v1/admin/cms/messages/{$message->id}");
 

@@ -5,10 +5,11 @@ import { authService } from '../../api/auth'
 import { useLanguage } from '../../context/LanguageContext'
 import { Button } from '../../components/common/Button'
 import { Card } from '../../components/common/Card'
+import { BrandLogo } from '../../components/common/BrandLogo'
 import type { ApiError } from '../../types/api'
 
 export const ResetPasswordView: React.FC = () => {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
@@ -46,6 +47,9 @@ export const ResetPasswordView: React.FC = () => {
 
   return (
     <div className="max-w-md w-full mx-auto px-4 py-8">
+      <div className="flex justify-center mb-5">
+        <BrandLogo variant="center" size="lg" alt={t('app.title')} className="h-24" />
+      </div>
       <Card
         title={t('auth.reset_password_title')}
         subtitle={t('auth.reset_password_subtitle')}
@@ -65,7 +69,9 @@ export const ResetPasswordView: React.FC = () => {
             </div>
             <h3 className="font-bold text-slate-800 text-base">{t('states.success')}</h3>
             <p className="text-xs text-slate-500">
-              تم تغيير كلمة المرور بنجاح. جاري تحويلك لصفحة الدخول...
+              {language === 'ar'
+                ? 'تم تغيير كلمة المرور بنجاح. جاري تحويلك لصفحة الدخول...'
+                : 'Your password has been reset successfully. Redirecting to login...'}
             </p>
           </div>
         ) : (

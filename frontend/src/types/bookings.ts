@@ -1,4 +1,5 @@
 import type { Event } from './events'
+import type { DigitalTicket } from './tickets'
 
 export interface TicketTier {
   id: number
@@ -59,6 +60,7 @@ export interface Booking {
   is_expired: boolean
   notes?: string | null
   items: BookingItem[]
+  tickets?: DigitalTicket[]
   created_at: string
 }
 

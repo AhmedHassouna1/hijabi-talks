@@ -27,7 +27,6 @@ export const PartnersManagementView: React.FC = () => {
   const [editingPartner, setEditingPartner] = useState<Partner | null>(null)
   const [saving, setSaving] = useState<boolean>(false)
 
-  // Form state
   const [formData, setFormData] = useState<Partial<Partner>>({
     name_ar: '',
     name_en: '',
@@ -213,7 +212,7 @@ export const PartnersManagementView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-xs">
         <div>
           <h1 className="text-2xl font-black text-slate-900">{t('cms.admin.partners_title')}</h1>
@@ -230,7 +229,6 @@ export const PartnersManagementView: React.FC = () => {
         </Button>
       </div>
 
-      {/* Table */}
       <DataTable
         data={partners}
         columns={columns}
@@ -240,7 +238,6 @@ export const PartnersManagementView: React.FC = () => {
         keyExtractor={(item) => item.id}
       />
 
-      {/* Add / Edit Modal */}
       <Modal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}

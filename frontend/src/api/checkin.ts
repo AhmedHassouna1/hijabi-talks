@@ -4,9 +4,7 @@ import type { CheckInLog, CheckInStats, CheckInVerifyPayload, CheckInVerifyResul
 import type { DigitalTicket } from '../types/tickets'
 
 export const checkInApi = {
-  /**
-   * Verify and process ticket check-in at gate
-   */
+
   async verify(payload: CheckInVerifyPayload): Promise<CheckInVerifyResult> {
     try {
       const response = await api.post<ApiResponse<DigitalTicket>>('/checkin/verify', payload)
@@ -17,7 +15,7 @@ export const checkInApi = {
         ticket: response.data.data,
       }
     } catch (err: any) {
-      // Formatted API response errors from client interceptor
+
       const status = err.status
       const errors = err.errors || {}
 
@@ -57,17 +55,11 @@ export const checkInApi = {
     }
   },
 
-  /**
-   * Fetch live gate attendance KPIs for an event
-   */
   async getEventStats(eventId: number): Promise<CheckInStats> {
     const response = await api.get<ApiResponse<CheckInStats>>(`/checkin/events/${eventId}/stats`)
     return response.data.data
   },
 
-  /**
-   * Fetch gatekeeper's recent check-in scan history
-   */
   async getGatekeeperHistory(limit: number = 20): Promise<CheckInLog[]> {
     const response = await api.get<ApiResponse<CheckInLog[]>>('/checkin/history', {
       params: { limit },

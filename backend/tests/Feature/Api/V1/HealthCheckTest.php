@@ -6,9 +6,7 @@ use Tests\TestCase;
 
 class HealthCheckTest extends TestCase
 {
-    /**
-     * Test the API v1 health check endpoint.
-     */
+
     public function test_health_check_returns_successful_standardized_response(): void
     {
         $response = $this->getJson('/api/v1/health');
@@ -60,9 +58,6 @@ class HealthCheckTest extends TestCase
             ]);
     }
 
-    /**
-     * Test standardized 404 error format for non-existent API routes.
-     */
     public function test_non_existent_api_route_returns_standardized_404_json(): void
     {
         $response = $this->getJson('/api/v1/non-existent-route-xyz');

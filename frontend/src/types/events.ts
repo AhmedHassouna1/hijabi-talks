@@ -97,6 +97,27 @@ export interface AdminEventsResponse {
   }
 }
 
+export interface CreateEventScheduleInput {
+  day_number: number
+  start_time: string
+  end_time: string
+  title_ar: string
+  title_en: string
+  speaker_name_ar?: string | null
+  speaker_name_en?: string | null
+  description_ar?: string | null
+  description_en?: string | null
+  order?: number
+}
+
+export interface CreateEventMediaInput {
+  media_type: 'image' | 'video'
+  file_url: string
+  caption_ar?: string | null
+  caption_en?: string | null
+  display_order?: number
+}
+
 export interface CreateEventPayload {
   title_ar: string
   title_en: string
@@ -117,4 +138,6 @@ export interface CreateEventPayload {
   capacity: number
   is_featured?: boolean
   status?: EventStatus
+  schedules?: CreateEventScheduleInput[]
+  media?: CreateEventMediaInput[]
 }

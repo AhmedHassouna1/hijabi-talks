@@ -17,13 +17,10 @@ class AuthTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        // Seed database roles
+
         $this->seed();
     }
 
-    /**
-     * Test successful visitor registration.
-     */
     public function test_visitor_can_register_successfully(): void
     {
         $payload = [
@@ -56,14 +53,11 @@ class AuthTest extends TestCase
         ]);
     }
 
-    /**
-     * Test registration validation failure on duplicate email.
-     */
     public function test_registration_fails_on_duplicate_email(): void
     {
         $payload = [
             'name' => 'Admin Copy',
-            'email' => 'admin@hijabitalks.com', // Already seeded
+            'email' => 'admin@hijabitalks.com',
             'password' => 'Password123',
             'password_confirmation' => 'Password123',
         ];
@@ -78,9 +72,6 @@ class AuthTest extends TestCase
             ->assertJsonStructure(['errors' => ['email']]);
     }
 
-    /**
-     * Test user login with valid credentials.
-     */
     public function test_user_can_login_with_valid_credentials(): void
     {
         $response = $this->postJson('/api/v1/auth/login', [
@@ -103,9 +94,6 @@ class AuthTest extends TestCase
         $this->assertNotEmpty($response->json('data.token'));
     }
 
-    /**
-     * Test login failure with incorrect password.
-     */
     public function test_login_fails_with_invalid_credentials(): void
     {
         $response = $this->postJson('/api/v1/auth/login', [
@@ -120,9 +108,6 @@ class AuthTest extends TestCase
             ]);
     }
 
-    /**
-     * Test suspended user cannot login.
-     */
     public function test_suspended_user_cannot_login(): void
     {
         $suspendedUser = User::create([
@@ -145,9 +130,6 @@ class AuthTest extends TestCase
             ]);
     }
 
-    /**
-     * Test authenticated user can retrieve profile via Sanctum token.
-     */
     public function test_authenticated_user_can_fetch_profile(): void
     {
         $admin = User::where('email', 'admin@hijabitalks.com')->first();
@@ -168,9 +150,6 @@ class AuthTest extends TestCase
             ]);
     }
 
-    /**
-     * Test unauthenticated access returns 401.
-     */
     public function test_unauthenticated_request_returns_401(): void
     {
         $response = $this->getJson('/api/v1/auth/me');
@@ -182,9 +161,6 @@ class AuthTest extends TestCase
             ]);
     }
 
-    /**
-     * Test user logout revokes access token.
-     */
     public function test_user_can_logout_and_revoke_token(): void
     {
         $user = User::where('email', 'visitor@hijabitalks.com')->first();
@@ -198,19 +174,14 @@ class AuthTest extends TestCase
 
         $this->assertDatabaseCount('personal_access_tokens', 0);
 
-        // Reset auth guards for fresh request in test environment
         $this->app['auth']->forgetGuards();
 
-        // Attempting to use the revoked token must return 401
         $subsequentResponse = $this->withHeader('Authorization', "Bearer {$token}")
             ->getJson('/api/v1/auth/me');
 
         $subsequentResponse->assertStatus(401);
     }
 
-    /**
-     * Test RBAC: Admin can access admin stats route.
-     */
     public function test_admin_can_access_admin_stats_route(): void
     {
         $admin = User::where('email', 'admin@hijabitalks.com')->first();
@@ -228,9 +199,6 @@ class AuthTest extends TestCase
             ]);
     }
 
-    /**
-     * Test RBAC: Visitor is forbidden (403) from accessing admin stats route.
-     */
     public function test_visitor_cannot_access_admin_stats_route(): void
     {
         $visitor = User::where('email', 'visitor@hijabitalks.com')->first();
@@ -246,9 +214,6 @@ class AuthTest extends TestCase
             ]);
     }
 
-    /**
-     * Test RBAC: Team member can access team tasks preview route.
-     */
     public function test_team_member_can_access_team_preview_route(): void
     {
         $teamMember = User::where('email', 'team@hijabitalks.com')->first();
@@ -266,12 +231,9 @@ class AuthTest extends TestCase
             ]);
     }
 
-    /**
-     * Test password reset workflow.
-     */
     public function test_password_reset_cycle_completes_successfully(): void
     {
-        // 1. Request forgot password
+
         $forgotResponse = $this->postJson('/api/v1/auth/forgot-password', [
             'email' => 'visitor@hijabitalks.com',
         ]);
@@ -282,7 +244,6 @@ class AuthTest extends TestCase
         $resetToken = $forgotResponse->json('data.reset_token');
         $this->assertNotEmpty($resetToken);
 
-        // 2. Perform reset
         $resetResponse = $this->postJson('/api/v1/auth/reset-password', [
             'email' => 'visitor@hijabitalks.com',
             'token' => $resetToken,
@@ -293,7 +254,6 @@ class AuthTest extends TestCase
         $resetResponse->assertStatus(200)
             ->assertJson(['success' => true]);
 
-        // 3. Login with new password
         $loginResponse = $this->postJson('/api/v1/auth/login', [
             'email' => 'visitor@hijabitalks.com',
             'password' => 'NewPassword123',

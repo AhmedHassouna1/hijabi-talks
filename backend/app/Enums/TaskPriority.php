@@ -9,9 +9,6 @@ enum TaskPriority: string
     case High = 'high';
     case Urgent = 'urgent';
 
-    /**
-     * Get Arabic label.
-     */
     public function labelAr(): string
     {
         return match ($this) {
@@ -22,9 +19,6 @@ enum TaskPriority: string
         };
     }
 
-    /**
-     * Get English label.
-     */
     public function labelEn(): string
     {
         return match ($this) {
@@ -35,9 +29,6 @@ enum TaskPriority: string
         };
     }
 
-    /**
-     * Badge color style.
-     */
     public function color(): string
     {
         return match ($this) {
@@ -48,11 +39,6 @@ enum TaskPriority: string
         };
     }
 
-    /**
-     * All values.
-     *
-     * @return array<string>
-     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');

@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import {
-  Sparkles,
   Globe,
   Menu,
   X,
@@ -9,13 +8,12 @@ import {
   LayoutDashboard,
   Heart,
   Calendar,
-  Layers,
-  Palette,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../context/LanguageContext'
 import { useAuth } from '../context/AuthContext'
-import { Badge } from '../components/common/Badge'
+import { BrandLogo } from '../components/common/BrandLogo'
+import { FloatingDonateButton } from '../components/common/FloatingDonateButton'
 
 export const PublicLayout: React.FC = () => {
   const { language, setLanguage, t } = useLanguage()
@@ -32,7 +30,7 @@ export const PublicLayout: React.FC = () => {
     { key: 'about', label: t('nav.about'), path: '/about' },
     { key: 'contact', label: t('nav.contact'), path: '/contact' },
     { key: 'events', label: t('nav.events'), path: '/events', icon: <Calendar className="w-3.5 h-3.5" /> },
-    { key: 'design_system', label: t('nav.design_system'), path: '/design-system', icon: <Palette className="w-3.5 h-3.5" /> },
+    { key: 'join', label: t('nav.join'), path: '/join' },
     { key: 'donate', label: t('nav.donate'), path: '/donate', icon: <Heart className="w-3.5 h-3.5 text-rose-500" /> },
   ]
 
@@ -40,30 +38,19 @@ export const PublicLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
-      {/* Sticky Top Navbar */}
+
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Logo & Platform Name */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-700 via-rose-800 to-rose-950 flex items-center justify-center text-white shadow-md shadow-rose-900/10 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5 text-rose-200" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-lg text-slate-900 tracking-tight">
-                  {t('app.title')}
-                </span>
-                <Badge variant="neutral" className="text-[10px] hidden sm:inline-flex">
-                  {t('app.phase_badge')}
-                </Badge>
-              </div>
-              <p className="text-[11px] text-slate-500 hidden md:block">
-                {t('app.subtitle')}
-              </p>
-            </div>
+
+          <Link to="/" className="flex items-center gap-3 group shrink-0">
+            <BrandLogo
+              variant="horizontal"
+              size="md"
+              alt={t('app.title')}
+              className="h-9 sm:h-11 transition-transform duration-200 group-hover:scale-[1.02]"
+            />
           </Link>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
@@ -83,9 +70,8 @@ export const PublicLayout: React.FC = () => {
             ))}
           </nav>
 
-          {/* Right Action Controls */}
           <div className="flex items-center gap-2.5">
-            {/* Language Switcher */}
+
             <button
               onClick={toggleLanguage}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
@@ -95,7 +81,6 @@ export const PublicLayout: React.FC = () => {
               <span>{language === 'ar' ? 'English' : 'العربية'}</span>
             </button>
 
-            {/* Auth / Dashboard Button */}
             {isAuthenticated && user ? (
               <Link
                 to="/dashboard"
@@ -114,7 +99,6 @@ export const PublicLayout: React.FC = () => {
               </Link>
             )}
 
-            {/* Mobile Hamburger Trigger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -127,11 +111,10 @@ export const PublicLayout: React.FC = () => {
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 md:hidden">
-            {/* Backdrop */}
+
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -140,7 +123,6 @@ export const PublicLayout: React.FC = () => {
               className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
             />
 
-            {/* Drawer */}
             <motion.div
               initial={{ x: language === 'ar' ? '100%' : '-100%' }}
               animate={{ x: 0 }}
@@ -150,12 +132,9 @@ export const PublicLayout: React.FC = () => {
             >
               <div className="space-y-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-rose-700 text-white flex items-center justify-center">
-                      <Sparkles className="w-4 h-4 text-rose-200" />
-                    </div>
-                    <span className="font-bold text-slate-900">{t('app.title')}</span>
-                  </div>
+                  <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center">
+                    <BrandLogo variant="horizontal" size="sm" alt={t('app.title')} className="h-9" />
+                  </Link>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
                     className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"
@@ -211,60 +190,59 @@ export const PublicLayout: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Outlet />
       </main>
 
-      {/* Rich Footer */}
       <footer className="border-t border-slate-200/80 bg-white py-10 mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-100 text-xs">
-            {/* Column 1: Brand */}
+
             <div className="space-y-3 md:col-span-2">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-rose-700 text-white flex items-center justify-center">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <span className="font-bold text-base text-slate-900">{t('app.title')}</span>
-              </div>
+              <Link to="/" className="inline-flex items-center">
+                <BrandLogo variant="horizontal" size="md" alt={t('app.title')} className="h-10 sm:h-11" />
+              </Link>
               <p className="text-slate-500 leading-relaxed max-w-md text-xs">
-                {t('app.subtitle')}. منصة شاملة لتنظيم الفعاليات، إصدار التذاكر الإلكترونية برمز QR، جمع التبرعات، وإدارة كوادر فرق العمل.
+                {language === 'ar'
+                  ? `${t('app.subtitle')}. منصة شاملة لتنظيم الفعاليات، إصدار التذاكر الإلكترونية برمز QR، جمع التبرعات، وإدارة كوادر فرق العمل.`
+                  : `${t('app.subtitle')}. A comprehensive platform for organizing events, QR digital ticketing, donations, and managing volunteer teams.`}
               </p>
             </div>
 
-            {/* Column 2: Navigation */}
             <div className="space-y-2.5">
-              <h6 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">روابط سريعة</h6>
+              <h6 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">
+                {language === 'ar' ? 'روابط سريعة' : 'Quick Links'}
+              </h6>
               <ul className="space-y-2 text-slate-600">
                 <li><Link to="/" className="hover:text-rose-700 transition-colors">{t('nav.home')}</Link></li>
                 <li><Link to="/about" className="hover:text-rose-700 transition-colors">{t('nav.about')}</Link></li>
                 <li><Link to="/contact" className="hover:text-rose-700 transition-colors">{t('nav.contact')}</Link></li>
-                <li><Link to="/design-system" className="hover:text-rose-700 transition-colors">{t('nav.design_system')}</Link></li>
               </ul>
             </div>
 
-            {/* Column 3: Tech & Standards */}
             <div className="space-y-2.5">
-              <h6 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">المعايير التقنية</h6>
-              <ul className="space-y-1.5 text-slate-500">
-                <li>• Laravel 12 REST API</li>
-                <li>• React 19 + TypeScript</li>
-                <li>• Tailwind CSS & Framer Motion</li>
-                <li>• Clean Modular Architecture</li>
+              <h6 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">
+                {language === 'ar' ? 'المشاركة والفعاليات' : 'Get Involved'}
+              </h6>
+              <ul className="space-y-2 text-slate-600">
+                <li><Link to="/events" className="hover:text-rose-700 transition-colors">{t('nav.events')}</Link></li>
+                <li><Link to="/join" className="hover:text-rose-700 transition-colors">{t('nav.join')}</Link></li>
+                <li><Link to="/donate" className="hover:text-rose-700 transition-colors">{t('nav.donate')}</Link></li>
               </ul>
             </div>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-rose-700" />
+              <BrandLogo variant="center" size="xs" alt={t('app.title')} className="h-5" />
               <span>{t('footer.rights')}</span>
             </div>
             <div>{t('footer.built_with')}</div>
           </div>
         </div>
       </footer>
+
+      <FloatingDonateButton />
     </div>
   )
 }

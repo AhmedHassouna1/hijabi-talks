@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../../../context/LanguageContext'
 import { Badge } from '../../../components/common/Badge'
+import { Select } from '../../../components/common/Select'
 import { Button } from '../../../components/common/Button'
 import { tasksApi } from '../../../api/tasks'
 import { eventsService } from '../../../api/events'
@@ -27,27 +28,22 @@ export const AdminTasksListView: React.FC = () => {
   const { t, language } = useLanguage()
   const isRtl = language === 'ar'
 
-  // View mode
   const [viewMode, setViewMode] = useState<'kanban' | 'list'>('kanban')
 
-  // Data & State
   const [tasks, setTasks] = useState<Task[]>([])
   const [stats, setStats] = useState<TaskStats | null>(null)
   const [events, setEvents] = useState<Event[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  // Filters
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedEventId, setSelectedEventId] = useState<string>('all')
   const [selectedPriority, setSelectedPriority] = useState<string>('all')
   const [selectedStatus, setSelectedStatus] = useState<string>('all')
 
-  // Modal
   const [modalOpen, setModalOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
 
-  // Fetch events
   useEffect(() => {
     eventsService.getPublicEvents({ per_page: 50 }, language)
       .then((res) => {
@@ -56,7 +52,6 @@ export const AdminTasksListView: React.FC = () => {
       .catch((err) => console.error('Failed to load events:', err))
   }, [language])
 
-  // Fetch tasks & stats
   const fetchTasksData = useCallback(async () => {
     setLoading(true)
     setError(null)
@@ -84,7 +79,6 @@ export const AdminTasksListView: React.FC = () => {
     fetchTasksData()
   }, [fetchTasksData])
 
-  // Quick status update
   const handleStatusChange = async (task: Task, newStatus: TaskStatus) => {
     try {
       await tasksApi.updateStatus(task.id, newStatus)
@@ -95,7 +89,6 @@ export const AdminTasksListView: React.FC = () => {
     }
   }
 
-  // Delete task
   const handleDelete = async (task: Task) => {
     if (!window.confirm(t('tasks.delete_confirm'))) return
 
@@ -136,7 +129,7 @@ export const AdminTasksListView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Top Banner Header */}
+
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center font-bold">
@@ -153,7 +146,7 @@ export const AdminTasksListView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2.5">
-          {/* View Toggle */}
+
           <div className="flex bg-slate-100 p-1 rounded-2xl border border-slate-200">
             <button
               onClick={() => setViewMode('kanban')}
@@ -200,7 +193,6 @@ export const AdminTasksListView: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI Stats Cards */}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
@@ -230,9 +222,8 @@ export const AdminTasksListView: React.FC = () => {
         </div>
       )}
 
-      {/* Filters Bar */}
       <div className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center gap-3">
-        {/* Search Input */}
+
         <div className="relative flex-1 w-full">
           <input
             type="text"
@@ -246,57 +237,55 @@ export const AdminTasksListView: React.FC = () => {
           </div>
         </div>
 
-        {/* Event Filter */}
-        <div className="w-full sm:w-auto min-w-[180px]">
-          <select
+        <div className="w-full sm:w-52">
+          <Select
+            size="sm"
             value={selectedEventId}
             onChange={(e) => setSelectedEventId(e.target.value)}
-            className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-          >
-            <option value="all">{t('tasks.fields.all_events')}</option>
-            {events.map((ev) => (
-              <option key={ev.id} value={ev.id}>
-                {isRtl ? ev.title_ar : ev.title_en}
-              </option>
-            ))}
-          </select>
+            options={[
+              { value: 'all', label: t('tasks.fields.all_events') },
+              ...events.map((ev) => ({
+                value: String(ev.id),
+                label: isRtl ? ev.title_ar : ev.title_en,
+              })),
+            ]}
+          />
         </div>
 
-        {/* Priority Filter */}
-        <div className="w-full sm:w-auto">
-          <select
+        <div className="w-full sm:w-44">
+          <Select
+            size="sm"
             value={selectedPriority}
             onChange={(e) => setSelectedPriority(e.target.value)}
-            className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-          >
-            <option value="all">{t('tasks.priority.all')}</option>
-            <option value="low">{t('tasks.priority.low')}</option>
-            <option value="medium">{t('tasks.priority.medium')}</option>
-            <option value="high">{t('tasks.priority.high')}</option>
-            <option value="urgent">{t('tasks.priority.urgent')}</option>
-          </select>
+            options={[
+              { value: 'all', label: t('tasks.priority.all') },
+              { value: 'low', label: t('tasks.priority.low') },
+              { value: 'medium', label: t('tasks.priority.medium') },
+              { value: 'high', label: t('tasks.priority.high') },
+              { value: 'urgent', label: t('tasks.priority.urgent') },
+            ]}
+          />
         </div>
 
-        {/* Status Filter (visible in List View) */}
         {viewMode === 'list' && (
-          <div className="w-full sm:w-auto">
-            <select
+          <div className="w-full sm:w-44">
+            <Select
+              size="sm"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
-            >
-              <option value="all">{isRtl ? 'جميع الحالات' : 'All Statuses'}</option>
-              <option value="todo">{t('tasks.status.todo')}</option>
-              <option value="in_progress">{t('tasks.status.in_progress')}</option>
-              <option value="in_review">{t('tasks.status.in_review')}</option>
-              <option value="completed">{t('tasks.status.completed')}</option>
-              <option value="cancelled">{t('tasks.status.cancelled')}</option>
-            </select>
+              options={[
+                { value: 'all', label: isRtl ? 'جميع الحالات' : 'All Statuses' },
+                { value: 'todo', label: t('tasks.status.todo') },
+                { value: 'in_progress', label: t('tasks.status.in_progress') },
+                { value: 'in_review', label: t('tasks.status.in_review') },
+                { value: 'completed', label: t('tasks.status.completed') },
+                { value: 'cancelled', label: t('tasks.status.cancelled') },
+              ]}
+            />
           </div>
         )}
       </div>
 
-      {/* Main Content: Kanban vs List */}
       {error && (
         <div className="p-4 bg-rose-50 border border-rose-200 rounded-3xl text-xs text-rose-800 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
@@ -305,7 +294,7 @@ export const AdminTasksListView: React.FC = () => {
       )}
 
       {viewMode === 'kanban' ? (
-        /* Kanban Board View */
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {kanbanColumns.map((col) => {
             const colTasks = tasks.filter((t) => t.status === col.id)
@@ -315,7 +304,7 @@ export const AdminTasksListView: React.FC = () => {
                 key={col.id}
                 className="bg-slate-50/70 border border-slate-200/90 rounded-3xl p-4 flex flex-col min-h-[450px]"
               >
-                {/* Column Header */}
+
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/70">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-xs text-slate-800">{col.title}</span>
@@ -325,14 +314,13 @@ export const AdminTasksListView: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Column Tasks Stream */}
                 <div className="space-y-3 flex-1 overflow-y-auto">
                   {colTasks.map((task) => (
                     <div
                       key={task.id}
                       className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm hover:shadow-md transition-all space-y-2.5 relative group"
                     >
-                      {/* Priority Tag & Event Pill */}
+
                       <div className="flex items-center justify-between gap-2">
                         <Badge
                           variant={getPriorityBadgeVariant(task.priority)}
@@ -348,26 +336,22 @@ export const AdminTasksListView: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Event badge if attached */}
                       {task.event && (
                         <div className="text-[10px] font-semibold text-rose-900 bg-rose-50/70 px-2 py-0.5 rounded-lg truncate inline-block max-w-full">
                           {isRtl ? task.event.title_ar : task.event.title_en}
                         </div>
                       )}
 
-                      {/* Task Title */}
                       <h4 className="font-bold text-xs text-slate-900 leading-snug">
                         {task.title}
                       </h4>
 
-                      {/* Description snippet */}
                       {task.description && (
                         <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
                           {task.description}
                         </p>
                       )}
 
-                      {/* Due Date & Assignees */}
                       <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
                         {task.due_date ? (
                           <div
@@ -387,7 +371,6 @@ export const AdminTasksListView: React.FC = () => {
                           <span className="text-[10px]">-</span>
                         )}
 
-                        {/* Assignees avatars stack */}
                         <div className="flex -space-x-1.5 rtl:space-x-reverse">
                           {task.assignees.slice(0, 3).map((a) => (
                             <div
@@ -401,7 +384,6 @@ export const AdminTasksListView: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Quick Move & Action Buttons */}
                       <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[11px]">
                         <div className="flex items-center gap-1">
                           {col.id !== 'todo' && (
@@ -461,7 +443,7 @@ export const AdminTasksListView: React.FC = () => {
           })}
         </div>
       ) : (
-        /* List / Table View */
+
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-start text-xs">
@@ -506,17 +488,20 @@ export const AdminTasksListView: React.FC = () => {
                         </Badge>
                       </td>
                       <td className="py-3.5 px-4 text-center">
-                        <select
-                          value={task.status}
-                          onChange={(e) => handleStatusChange(task, e.target.value as TaskStatus)}
-                          className="text-[11px] font-bold bg-slate-50 border border-slate-200 rounded-xl px-2 py-1 text-slate-800"
-                        >
-                          <option value="todo">{t('tasks.status.todo')}</option>
-                          <option value="in_progress">{t('tasks.status.in_progress')}</option>
-                          <option value="in_review">{t('tasks.status.in_review')}</option>
-                          <option value="completed">{t('tasks.status.completed')}</option>
-                          <option value="cancelled">{t('tasks.status.cancelled')}</option>
-                        </select>
+                        <div className="w-36 mx-auto">
+                          <Select
+                            size="sm"
+                            value={task.status}
+                            onChange={(e) => handleStatusChange(task, e.target.value as TaskStatus)}
+                            options={[
+                              { value: 'todo', label: t('tasks.status.todo') },
+                              { value: 'in_progress', label: t('tasks.status.in_progress') },
+                              { value: 'in_review', label: t('tasks.status.in_review') },
+                              { value: 'completed', label: t('tasks.status.completed') },
+                              { value: 'cancelled', label: t('tasks.status.cancelled') },
+                            ]}
+                          />
+                        </div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex flex-wrap gap-1">
@@ -574,7 +559,6 @@ export const AdminTasksListView: React.FC = () => {
         </div>
       )}
 
-      {/* Task Modal */}
       <TaskModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}

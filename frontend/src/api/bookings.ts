@@ -8,9 +8,7 @@ import type {
 } from '../types/bookings'
 
 export const bookingsService = {
-  /**
-   * Fetch available ticket tiers for public event view
-   */
+
   async getEventTicketTiers(slug: string, locale?: string): Promise<TicketTier[]> {
     const res = await api.get(`/events/${slug}/ticket-tiers`, {
       headers: locale ? { 'X-Locale': locale } : undefined,
@@ -18,9 +16,6 @@ export const bookingsService = {
     return res.data.data
   },
 
-  /**
-   * Create a new booking reservation
-   */
   async createBooking(payload: BookingPayload, locale?: string): Promise<Booking> {
     const res = await api.post('/bookings', payload, {
       headers: locale ? { 'X-Locale': locale } : undefined,
@@ -28,9 +23,6 @@ export const bookingsService = {
     return res.data.data
   },
 
-  /**
-   * Fetch booking details by booking number
-   */
   async getBookingByNumber(bookingNumber: string, locale?: string): Promise<Booking> {
     const res = await api.get(`/bookings/${bookingNumber}`, {
       headers: locale ? { 'X-Locale': locale } : undefined,
@@ -38,9 +30,13 @@ export const bookingsService = {
     return res.data.data
   },
 
-  /**
-   * Admin: get all tiers for an event
-   */
+  async getMyBookings(locale?: string): Promise<Booking[]> {
+    const res = await api.get('/my-bookings', {
+      headers: locale ? { 'X-Locale': locale } : undefined,
+    })
+    return res.data.data
+  },
+
   async getAdminTicketTiers(eventId: number, locale?: string): Promise<TicketTier[]> {
     const res = await api.get(`/admin/events/${eventId}/ticket-tiers`, {
       headers: locale ? { 'X-Locale': locale } : undefined,
@@ -48,32 +44,20 @@ export const bookingsService = {
     return res.data.data
   },
 
-  /**
-   * Admin: create ticket tier
-   */
   async createAdminTicketTier(eventId: number, payload: TicketTierPayload): Promise<TicketTier> {
     const res = await api.post(`/admin/events/${eventId}/ticket-tiers`, payload)
     return res.data.data
   },
 
-  /**
-   * Admin: update ticket tier
-   */
   async updateAdminTicketTier(tierId: number, payload: Partial<TicketTierPayload>): Promise<TicketTier> {
     const res = await api.put(`/admin/ticket-tiers/${tierId}`, payload)
     return res.data.data
   },
 
-  /**
-   * Admin: delete ticket tier
-   */
   async deleteAdminTicketTier(tierId: number): Promise<void> {
     await api.delete(`/admin/ticket-tiers/${tierId}`)
   },
 
-  /**
-   * Admin: list all bookings with filters & pagination
-   */
   async getAdminBookings(params?: {
     event_id?: number
     status?: string
@@ -98,17 +82,11 @@ export const bookingsService = {
     }
   },
 
-  /**
-   * Admin: get single booking
-   */
   async getAdminBooking(id: number): Promise<Booking> {
     const res = await api.get(`/admin/bookings/${id}`)
     return res.data.data
   },
 
-  /**
-   * Admin: update booking status
-   */
   async updateAdminBookingStatus(
     id: number,
     status: string,

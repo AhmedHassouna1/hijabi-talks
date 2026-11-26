@@ -6,11 +6,7 @@ use App\Http\Requests\BaseFormRequest;
 
 class StorePartnerRequest extends BaseFormRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+
     public function rules(): array
     {
         return [
@@ -23,11 +19,6 @@ class StorePartnerRequest extends BaseFormRequest
         ];
     }
 
-    /**
-     * Custom messages.
-     *
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [

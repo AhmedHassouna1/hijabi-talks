@@ -6,12 +6,12 @@ import {
   ShieldCheck,
   Copy,
   Check,
-  Sparkles,
   CheckCircle2,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { Badge } from '../common/Badge'
+import { BrandLogo } from '../common/BrandLogo'
 import { QRCodeRenderer } from './QRCodeRenderer'
 import type { DigitalTicket } from '../../types/tickets'
 
@@ -44,15 +44,13 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
       animate={{ opacity: 1, y: 0 }}
       className="relative bg-white rounded-3xl border border-slate-200/90 shadow-md hover:shadow-lg transition-all overflow-hidden flex flex-col"
     >
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-5 text-white flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-amber-300" />
-          </div>
-          <div>
+
+      <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-5 text-white flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <BrandLogo variant="horizontal-stroke" size="sm" className="h-8 sm:h-9 shrink-0" />
+          <div className="min-w-0 border-s border-white/15 ps-3">
             <div className="text-[11px] text-rose-200 font-semibold">{t('checkout.digital_tickets')}</div>
-            <div className="font-bold text-sm truncate max-w-[200px] sm:max-w-xs">
+            <div className="font-bold text-sm truncate max-w-[160px] sm:max-w-[200px]">
               {ticket.event_title || 'Hijabi Talks Event'}
             </div>
           </div>
@@ -66,10 +64,9 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
         </Badge>
       </div>
 
-      {/* Ticket Details Body */}
       <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
         <div className="space-y-4">
-          {/* Tier & Attendee Row */}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-slate-100">
             <div>
               <div className="text-slate-400 text-[11px] font-semibold">{t('booking.select_tier')}</div>
@@ -84,7 +81,6 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
             </div>
           </div>
 
-          {/* Date & Location Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
             {ticket.event_start_date && (
               <div className="flex items-center gap-2">
@@ -106,14 +102,12 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
             )}
           </div>
 
-          {/* Perforation Divider Line */}
           <div className="relative py-1">
             <div className="border-t border-dashed border-slate-300" />
             <div className="absolute -start-7 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-50 border border-slate-200" />
             <div className="absolute -end-7 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-50 border border-slate-200" />
           </div>
 
-          {/* QR Code Presentation Box */}
           <div className="flex flex-col items-center justify-center p-3 bg-slate-50/80 rounded-2xl border border-slate-200/60 relative">
             <div className="relative">
               <QRCodeRenderer value={qrData} size={150} />
@@ -140,7 +134,6 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
           </div>
         </div>
 
-        {/* Ticket Code & Security Seal */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
           <div>
             <div className="text-[10px] text-slate-400 font-semibold">{t('checkout.ticket_code')}</div>

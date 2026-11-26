@@ -7,9 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class BookingResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     */
+
     public function toArray(Request $request): array
     {
         $locale = $request->header('X-Locale', app()->getLocale());
@@ -33,6 +31,7 @@ class BookingResource extends JsonResource
             'is_expired' => (bool) $this->is_expired,
             'notes' => $this->notes,
             'items' => BookingItemResource::collection($this->whenLoaded('items')),
+            'tickets' => TicketResource::collection($this->whenLoaded('tickets')),
             'created_at' => $this->created_at?->toISOString(),
         ];
     }

@@ -47,9 +47,6 @@ class Event extends Model
         'is_featured' => 'boolean',
     ];
 
-    /**
-     * Boot model logic: generate unique slug if not provided.
-     */
     protected static function boot(): void
     {
         parent::boot();
@@ -73,81 +70,51 @@ class Event extends Model
         });
     }
 
-    /**
-     * Event schedules relationship.
-     */
     public function schedules(): HasMany
     {
         return $this->hasMany(EventSchedule::class)->orderBy('day_number')->orderBy('order');
     }
 
-    /**
-     * Event media gallery relationship.
-     */
     public function media(): HasMany
     {
         return $this->hasMany(EventMedia::class)->orderBy('display_order');
     }
 
-    /**
-     * Event ticket tiers relationship.
-     */
     public function ticketTiers(): HasMany
     {
         return $this->hasMany(TicketTier::class)->orderBy('sort_order');
     }
 
-    /**
-     * Event bookings relationship.
-     */
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
     }
 
-    /**
-     * Event gate check-in logs.
-     */
     public function checkins(): HasMany
     {
         return $this->hasMany(TicketCheckin::class);
     }
 
-    /**
-     * Event creator.
-     */
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    /**
-     * Scope for published events.
-     */
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', EventStatus::Published->value);
     }
 
-    /**
-     * Scope for featured events.
-     */
     public function scopeFeatured(Builder $query): Builder
     {
         return $query->where('is_featured', true);
     }
 
-    /**
-     * Scope for upcoming events.
-     */
     public function scopeUpcoming(Builder $query): Builder
     {
         return $query->where('end_date', '>=', now()->startOfDay());
     }
 
-    /**
-     * Scope for past/completed archive events.
-     */
     public function scopeArchived(Builder $query): Builder
     {
         return $query->where(function ($q) {
@@ -159,54 +126,36 @@ class Event extends Model
         });
     }
 
-    /**
-     * Localized title.
-     */
     public function getLocalizedTitle(?string $locale = null): string
     {
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->title_en) ? $this->title_en : $this->title_ar;
     }
 
-    /**
-     * Localized summary.
-     */
     public function getLocalizedSummary(?string $locale = null): ?string
     {
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->summary_en) ? $this->summary_en : $this->summary_ar;
     }
 
-    /**
-     * Localized description.
-     */
     public function getLocalizedDescription(?string $locale = null): string
     {
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->description_en) ? $this->description_en : $this->description_ar;
     }
 
-    /**
-     * Localized location name.
-     */
     public function getLocalizedLocationName(?string $locale = null): string
     {
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->location_name_en) ? $this->location_name_en : $this->location_name_ar;
     }
 
-    /**
-     * Localized address.
-     */
     public function getLocalizedAddress(?string $locale = null): ?string
     {
         $locale = $locale ?: app()->getLocale();
         return $locale === 'en' && !empty($this->address_en) ? $this->address_en : $this->address_ar;
     }
 
-    /**
-     * Team members assigned to this event.
-     */
     public function teamMembers(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(User::class, 'event_team_members')
@@ -214,17 +163,11 @@ class Event extends Model
             ->withTimestamps();
     }
 
-    /**
-     * Event team member pivot records.
-     */
     public function eventTeamMembers(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(EventTeamMember::class);
     }
 
-    /**
-     * Tasks associated with this event.
-     */
     public function tasks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Task::class);

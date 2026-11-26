@@ -1,6 +1,4 @@
-/**
- * Standardized API Response structure matching Laravel ApiResponse Trait
- */
+
 export interface ApiResponse<T = unknown> {
   success: boolean
   status: number
@@ -10,18 +8,12 @@ export interface ApiResponse<T = unknown> {
   timestamp: string
 }
 
-/**
- * Standardized API Error format
- */
 export interface ApiError {
   message: string
   status?: number
   errors?: Record<string, string[]> | null
 }
 
-/**
- * System Health Response Data
- */
 export interface SystemHealthData {
   app: {
     name: string
