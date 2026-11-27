@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Api\V1\Auth;
 use App\Http\Controllers\Api\V1\BaseApiController;
 use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
+use App\Mail\PasswordResetMail;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class PasswordResetController extends BaseApiController
@@ -27,7 +30,17 @@ class PasswordResetController extends BaseApiController
             ]
         );
 
-        $isDebug = config('app.debug') || config('app.env') === 'local';
+        if (User::where('email', $email)->exists()) {
+            try {
+                Mail::to($email)->send(new PasswordResetMail($email, $token, 60));
+            } catch (\Throwable $e) {
+                Log::warning('Could not send password reset email: ' . $e->getMessage(), [
+                    'email' => $email,
+                ]);
+            }
+        }
+
+        $isDebug = config('app.debug') && in_array(config('app.env'), ['local', 'testing'], true);
 
         return $this->successResponse([
             'email' => $email,

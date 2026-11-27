@@ -21,12 +21,20 @@
 <body>
     <div class="card">
         <div class="header">
-            <h1>تم تأكيد حجزك وإصدار التذاكر الإلكترونية!</h1>
+            @if($booking->is_complimentary)
+                <h1>دعوة خاصة: تم منحك تذاكر مجانية!</h1>
+            @else
+                <h1>تم تأكيد حجزك وإصدار التذاكر الإلكترونية!</h1>
+            @endif
             <p>منصة Hijabi Talks الرسمية لإدارة الفعاليات</p>
         </div>
         <div class="body">
             <p>مرحباً <strong>{{ $booking->customer_name }}</strong>،</p>
-            <p>يسعدنا إبلاغك بأنه تم تأكيد حجزك واستلام الدفع بنجاح. فيما يلي تفاصيل الحجز والتذاكر الصادرة:</p>
+            @if($booking->is_complimentary)
+                <p>يسعدنا إبلاغك بأنه تم منحك تذاكر مجانية (دعوة خاصة) لحضور الفعالية. فيما يلي تفاصيل الدعوة والتذاكر الصادرة:</p>
+            @else
+                <p>يسعدنا إبلاغك بأنه تم تأكيد حجزك واستلام الدفع بنجاح. فيما يلي تفاصيل الحجز والتذاكر الصادرة:</p>
+            @endif
 
             <div class="booking-badge">
                 رقم الحجز: <strong>{{ $booking->booking_number }}</strong>
@@ -36,7 +44,11 @@
                 <h3>{{ $booking->event?->title_ar }}</h3>
                 <p><strong>المكان:</strong> {{ $booking->event?->location_name_ar }}</p>
                 <p><strong>الموعد:</strong> {{ $booking->event?->start_date?->format('Y-m-d H:i') }}</p>
-                <p><strong>إجمالي المبلغ المدفوع:</strong> ${{ number_format($booking->total_amount, 2) }}</p>
+                @if($booking->is_complimentary)
+                    <p><strong>نوع التذكرة:</strong> دعوة مجانية (Complimentary)</p>
+                @else
+                    <p><strong>إجمالي المبلغ المدفوع:</strong> ${{ number_format($booking->total_amount, 2) }}</p>
+                @endif
             </div>
 
             <h3>التذاكر الإلكترونية الصادرة ({{ $booking->tickets->count() }} تذاكر):</h3>

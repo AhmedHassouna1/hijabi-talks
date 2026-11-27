@@ -21,9 +21,12 @@ class TicketIssuedMail extends Mailable
     public function envelope(): Envelope
     {
         $eventTitle = $this->booking->event?->title_ar ?: 'Hijabi Talks Event';
+        $subject = $this->booking->is_complimentary
+            ? "دعوة خاصة وتذاكر مجانية: {$eventTitle} ({$this->booking->booking_number})"
+            : "تأكيد الحجز والتذاكر الإلكترونية: {$eventTitle} ({$this->booking->booking_number})";
 
         return new Envelope(
-            subject: "تأكيد الحجز والتذاكر الإلكترونية: {$eventTitle} ({$this->booking->booking_number})",
+            subject: $subject,
         );
     }
 

@@ -4,8 +4,10 @@ namespace App\Services;
 
 use App\Models\Booking;
 use App\Models\Donation;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use RuntimeException;
 
 class StripeService
 {
@@ -20,14 +22,19 @@ class StripeService
         $this->webhookSecret = (string) config('services.stripe.webhook_secret');
     }
 
+    public function usesRealStripe(): bool
+    {
+        return ! app()->runningUnitTests()
+            && ! empty($this->secretKey)
+            && ! str_contains($this->secretKey, 'sample_')
+            && (str_starts_with($this->secretKey, 'sk_live_') || str_starts_with($this->secretKey, 'sk_test_'));
+    }
+
     public function createCheckoutSession(Booking $booking, string $successUrl, string $cancelUrl): array
     {
         if ($booking->total_amount <= 0) {
             throw new InvalidArgumentException('Cannot initiate payment for zero-amount booking.');
         }
-
-        $sessionId = 'cs_test_' . Str::random(24);
-        $paymentIntentId = 'pi_test_' . Str::random(24);
 
         $lineItems = [];
         foreach ($booking->items as $item) {
@@ -39,8 +46,48 @@ class StripeService
             ];
         }
 
-        $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:5173'), '/');
+        $metadata = [
+            'booking_id' => (string) $booking->id,
+            'booking_number' => $booking->booking_number,
+            'customer_email' => $booking->customer_email,
+        ];
 
+        if ($this->usesRealStripe()) {
+            $stripeLineItems = array_map(fn (array $item) => [
+                'price_data' => [
+                    'currency' => $item['currency'],
+                    'unit_amount' => $item['amount'],
+                    'product_data' => [
+                        'name' => $item['name'],
+                    ],
+                ],
+                'quantity' => $item['quantity'],
+            ], $lineItems);
+
+            $session = $this->createStripeSessionRequest([
+                'mode' => 'payment',
+                'success_url' => $successUrl,
+                'cancel_url' => $cancelUrl,
+                'customer_email' => $booking->customer_email,
+                'client_reference_id' => $booking->booking_number,
+                'line_items' => $stripeLineItems,
+                'metadata' => $metadata,
+            ]);
+
+            return [
+                'session_id' => $session['id'],
+                'payment_intent_id' => $session['payment_intent'] ?? null,
+                'checkout_url' => $session['url'],
+                'line_items' => $lineItems,
+                'amount_total' => (int) round($booking->total_amount * 100),
+                'currency' => strtolower($booking->currency),
+                'metadata' => $metadata,
+            ];
+        }
+
+        $sessionId = 'cs_test_' . Str::random(24);
+        $paymentIntentId = 'pi_test_' . Str::random(24);
+        $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:5173'), '/');
         $checkoutUrl = "{$frontendUrl}/checkout/mock-stripe?session_id={$sessionId}&booking_number={$booking->booking_number}";
 
         return [
@@ -50,11 +97,7 @@ class StripeService
             'line_items' => $lineItems,
             'amount_total' => (int) round($booking->total_amount * 100),
             'currency' => strtolower($booking->currency),
-            'metadata' => [
-                'booking_id' => (string) $booking->id,
-                'booking_number' => $booking->booking_number,
-                'customer_email' => $booking->customer_email,
-            ],
+            'metadata' => $metadata,
         ];
     }
 
@@ -64,9 +107,49 @@ class StripeService
             throw new InvalidArgumentException('Cannot initiate payment for non-positive donation amount.');
         }
 
+        $metadata = [
+            'payment_type' => 'donation',
+            'donation_id' => (string) $donation->id,
+            'donation_number' => $donation->donation_number,
+            'donor_email' => $donation->donor_email,
+        ];
+
+        if ($this->usesRealStripe()) {
+            $session = $this->createStripeSessionRequest([
+                'mode' => 'payment',
+                'success_url' => $successUrl,
+                'cancel_url' => $cancelUrl,
+                'customer_email' => $donation->donor_email,
+                'client_reference_id' => $donation->donation_number,
+                'line_items' => [
+                    [
+                        'price_data' => [
+                            'currency' => strtolower($donation->currency),
+                            'unit_amount' => (int) round($donation->amount * 100),
+                            'product_data' => [
+                                'name' => 'Hijabi Talks Donation',
+                            ],
+                        ],
+                        'quantity' => 1,
+                    ],
+                ],
+                'metadata' => $metadata,
+            ]);
+
+            return [
+                'session_id' => $session['id'],
+                'payment_intent_id' => $session['payment_intent'] ?? null,
+                'checkout_url' => $session['url'],
+                'success_url' => $successUrl,
+                'cancel_url' => $cancelUrl,
+                'amount_total' => (int) round($donation->amount * 100),
+                'currency' => strtolower($donation->currency),
+                'metadata' => $metadata,
+            ];
+        }
+
         $sessionId = 'cs_don_' . Str::random(24);
         $paymentIntentId = 'pi_don_' . Str::random(24);
-
         $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:5173'), '/');
         $checkoutUrl = "{$frontendUrl}/checkout/mock-stripe?session_id={$sessionId}&type=donation&donation_number={$donation->donation_number}";
 
@@ -78,13 +161,23 @@ class StripeService
             'cancel_url' => $cancelUrl,
             'amount_total' => (int) round($donation->amount * 100),
             'currency' => strtolower($donation->currency),
-            'metadata' => [
-                'payment_type' => 'donation',
-                'donation_id' => (string) $donation->id,
-                'donation_number' => $donation->donation_number,
-                'donor_email' => $donation->donor_email,
-            ],
+            'metadata' => $metadata,
         ];
+    }
+
+    protected function createStripeSessionRequest(array $payload): array
+    {
+        $response = Http::withBasicAuth($this->secretKey, '')
+            ->asForm()
+            ->timeout(15)
+            ->post('https://api.stripe.com/v1/checkout/sessions', $payload);
+
+        if ($response->failed()) {
+            $message = $response->json('error.message') ?: 'Stripe Checkout session creation failed.';
+            throw new RuntimeException($message);
+        }
+
+        return $response->json();
     }
 
     public function verifyWebhookSignature(string $payload, ?string $signatureHeader, ?string $secret = null): bool

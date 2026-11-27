@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Copy,
   Check,
+  Gift,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../../context/LanguageContext'
@@ -20,6 +21,7 @@ import { Badge } from '../../../components/common/Badge'
 import { Input } from '../../../components/common/Input'
 import { DataTable } from '../../../components/common/DataTable'
 import { bookingsService } from '../../../api/bookings'
+import { GrantTicketModal } from './GrantTicketModal'
 import type { Booking, BookingStats } from '../../../types/bookings'
 
 export const AdminBookingsListView: React.FC = () => {
@@ -31,6 +33,7 @@ export const AdminBookingsListView: React.FC = () => {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('')
+  const [complimentaryFilter, setComplimentaryFilter] = useState<string>('')
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
 
@@ -39,10 +42,12 @@ export const AdminBookingsListView: React.FC = () => {
     confirmed: 0,
     pending: 0,
     cancelled: 0,
+    complimentary: 0,
     total_sales: 0,
   })
 
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null)
+  const [isGrantModalOpen, setIsGrantModalOpen] = useState(false)
   const [updatingStatus, setUpdatingStatus] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -51,6 +56,7 @@ export const AdminBookingsListView: React.FC = () => {
     try {
       const data = await bookingsService.getAdminBookings({
         status: statusFilter || undefined,
+        is_complimentary: complimentaryFilter || undefined,
         search: search.trim() || undefined,
         page: currentPage,
         per_page: 15,
@@ -65,7 +71,7 @@ export const AdminBookingsListView: React.FC = () => {
     } finally {
       setLoading(false)
     }
-  }, [statusFilter, search, currentPage, toast])
+  }, [statusFilter, complimentaryFilter, search, currentPage, toast])
 
   useEffect(() => {
     loadBookings()
@@ -148,8 +154,15 @@ export const AdminBookingsListView: React.FC = () => {
       key: 'total_amount',
       header: t('events.bookings.amount'),
       render: (item: Booking) => (
-        <div className="text-xs font-black text-rose-700">
-          ${item.total_amount.toFixed(2)}
+        <div className="flex flex-col items-start gap-1">
+          <div className="text-xs font-black text-rose-700">
+            ${item.total_amount.toFixed(2)}
+          </div>
+          {item.is_complimentary && (
+            <Badge variant="info" className="text-[10px] px-1.5 py-0.5">
+              {t('events.bookings.complimentary_badge')}
+            </Badge>
+          )}
         </div>
       ),
     },
@@ -228,19 +241,31 @@ export const AdminBookingsListView: React.FC = () => {
           <p className="text-slate-500 text-xs sm:text-sm mt-1">{t('events.bookings.subtitle')}</p>
         </div>
 
-        <Button
-          onClick={loadBookings}
-          variant="outline"
-          size="sm"
-          className="rounded-xl"
-          disabled={loading}
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          <span>{isRtl ? 'تحديث السجلات' : 'Refresh'}</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            onClick={() => setIsGrantModalOpen(true)}
+            variant="primary"
+            size="sm"
+            className="rounded-xl"
+          >
+            <Gift className="w-3.5 h-3.5" />
+            <span>{t('events.bookings.grant_button')}</span>
+          </Button>
+
+          <Button
+            onClick={loadBookings}
+            variant="outline"
+            size="sm"
+            className="rounded-xl"
+            disabled={loading}
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <span>{isRtl ? 'تحديث السجلات' : 'Refresh'}</span>
+          </Button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
           <div className="text-xs font-semibold text-slate-400">{t('events.bookings.stat_total')}</div>
           <div className="text-2xl font-black text-slate-900">{stats.total}</div>
@@ -259,6 +284,11 @@ export const AdminBookingsListView: React.FC = () => {
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
           <div className="text-xs font-semibold text-rose-500">{t('events.bookings.stat_cancelled')}</div>
           <div className="text-2xl font-black text-rose-600">{stats.cancelled}</div>
+        </div>
+
+        <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
+          <div className="text-xs font-semibold text-indigo-600">{t('events.bookings.stat_complimentary')}</div>
+          <div className="text-2xl font-black text-indigo-700">{stats.complimentary ?? 0}</div>
         </div>
 
         <div className="col-span-2 lg:col-span-1 bg-gradient-to-br from-rose-900 to-rose-950 text-white p-4 rounded-2xl shadow-sm space-y-1">
@@ -281,7 +311,31 @@ export const AdminBookingsListView: React.FC = () => {
           />
         </div>
 
-        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto overflow-x-auto text-xs">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto text-xs">
+            {[
+              { id: '', label: t('events.bookings.filter_all') },
+              { id: 'false', label: t('events.bookings.filter_paid') },
+              { id: 'true', label: t('events.bookings.filter_complimentary') },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  setComplimentaryFilter(tab.id)
+                  setCurrentPage(1)
+                }}
+                className={`px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap ${
+                  complimentaryFilter === tab.id
+                    ? 'bg-white text-indigo-700 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto text-xs">
           {[
             { id: '', label: t('states.filter_all') },
             { id: 'confirmed', label: isRtl ? 'المؤكدة' : 'Confirmed' },
@@ -303,6 +357,7 @@ export const AdminBookingsListView: React.FC = () => {
               {tab.label}
             </button>
           ))}
+        </div>
         </div>
       </div>
 
@@ -360,9 +415,17 @@ export const AdminBookingsListView: React.FC = () => {
 
                 <div className="text-end">
                   <div className="text-slate-400 text-xs">{t('events.bookings.status')}</div>
-                  <div className="mt-1">
+                  <div className="mt-1 flex items-center justify-end gap-1.5">
+                    {selectedBooking.is_complimentary && (
+                      <Badge variant="info">{t('events.bookings.complimentary_badge')}</Badge>
+                    )}
                     {getStatusBadge(selectedBooking.status, selectedBooking.status_label)}
                   </div>
+                  {selectedBooking.is_complimentary && selectedBooking.granted_by_name && (
+                    <div className="text-[11px] text-slate-500 mt-1">
+                      {t('events.bookings.granted_by')}: {selectedBooking.granted_by_name}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -459,6 +522,15 @@ export const AdminBookingsListView: React.FC = () => {
           </motion.div>
         </div>
       )}
+
+      <GrantTicketModal
+        isOpen={isGrantModalOpen}
+        onClose={() => setIsGrantModalOpen(false)}
+        onGranted={(booking) => {
+          setSelectedBooking(booking)
+          loadBookings()
+        }}
+      />
     </div>
   )
 }

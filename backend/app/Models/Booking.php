@@ -24,12 +24,15 @@ class Booking extends Model
         'total_amount',
         'currency',
         'status',
+        'is_complimentary',
+        'granted_by',
         'expires_at',
         'notes',
     ];
 
     protected $casts = [
         'status' => BookingStatus::class,
+        'is_complimentary' => 'boolean',
         'expires_at' => 'datetime',
         'total_quantity' => 'integer',
         'total_amount' => 'decimal:2',
@@ -63,6 +66,11 @@ class Booking extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function grantedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'granted_by');
     }
 
     public function items(): HasMany

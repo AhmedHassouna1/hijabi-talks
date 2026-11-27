@@ -10,6 +10,7 @@ use App\Models\Event;
 use App\Models\TicketTier;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 class BookingService
@@ -93,17 +94,7 @@ class BookingService
                     ]);
                 }
 
-                $reservedSeats = (int) BookingItem::where('ticket_tier_id', $tier->id)
-                    ->whereHas('booking', function ($q) {
-                        $q->where('status', BookingStatus::CONFIRMED->value)
-                            ->orWhere(function ($sub) {
-                                $sub->where('status', BookingStatus::PENDING->value)
-                                    ->where('expires_at', '>', now());
-                            });
-                    })
-                    ->sum('quantity');
-
-                $remaining = $tier->capacity - $reservedSeats;
+                $remaining = $this->calculateRemainingSeats($tier);
 
                 if ($requestedQty > $remaining) {
                     throw ValidationException::withMessages([
@@ -147,6 +138,123 @@ class BookingService
 
             return $booking->load(['items.ticketTier', 'event']);
         });
+    }
+
+    /**
+     * Create a complimentary (free) booking granted directly by an admin.
+     */
+    public function createComplimentaryBooking(array $data, User $admin): Booking
+    {
+        return DB::transaction(function () use ($data, $admin) {
+            $event = Event::where('id', $data['event_id'])->lockForUpdate()->firstOrFail();
+
+            if ($event->end_date && $event->end_date->isPast()) {
+                throw ValidationException::withMessages([
+                    'event_id' => [__('This event has already ended.')],
+                ]);
+            }
+
+            $requestedQuantities = [];
+            $attendeeDetailsByTier = [];
+            foreach ($data['items'] as $item) {
+                $tierId = (int) $item['ticket_tier_id'];
+                $qty = (int) $item['quantity'];
+                $requestedQuantities[$tierId] = ($requestedQuantities[$tierId] ?? 0) + $qty;
+                if (! empty($item['attendee_details'])) {
+                    $attendeeDetailsByTier[$tierId] = array_merge(
+                        $attendeeDetailsByTier[$tierId] ?? [],
+                        $item['attendee_details']
+                    );
+                }
+            }
+
+            $tierIds = array_keys($requestedQuantities);
+            $tiers = TicketTier::where('event_id', $event->id)
+                ->whereIn('id', $tierIds)
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            if ($tiers->count() !== count($tierIds)) {
+                throw ValidationException::withMessages([
+                    'items' => [__('One or more selected ticket tiers are invalid for this event.')],
+                ]);
+            }
+
+            $totalQuantity = 0;
+            $itemsToCreate = [];
+
+            foreach ($requestedQuantities as $tierId => $requestedQty) {
+                $tier = $tiers->get($tierId);
+                $remaining = $this->calculateRemainingSeats($tier);
+
+                if ($requestedQty > $remaining) {
+                    throw ValidationException::withMessages([
+                        'items' => [__("Insufficient seats for ':name'. Only :count seats remaining.", [
+                            'name' => $tier->name_en,
+                            'count' => max(0, $remaining),
+                        ])],
+                    ]);
+                }
+
+                $totalQuantity += $requestedQty;
+                $itemsToCreate[] = [
+                    'ticket_tier_id' => $tier->id,
+                    'quantity' => $requestedQty,
+                    'unit_price' => 0.00,
+                    'subtotal' => 0.00,
+                    'attendee_details' => $attendeeDetailsByTier[$tierId] ?? null,
+                ];
+            }
+
+            $recipientUserId = User::where('email', $data['customer_email'])->value('id');
+
+            $booking = Booking::create([
+                'event_id' => $event->id,
+                'user_id' => $recipientUserId,
+                'customer_name' => $data['customer_name'],
+                'customer_email' => $data['customer_email'],
+                'customer_phone' => $data['customer_phone'] ?? null,
+                'total_quantity' => $totalQuantity,
+                'total_amount' => 0.00,
+                'currency' => 'USD',
+                'status' => BookingStatus::CONFIRMED,
+                'is_complimentary' => true,
+                'granted_by' => $admin->id,
+                'expires_at' => null,
+                'notes' => $data['notes'] ?? null,
+            ]);
+
+            foreach ($itemsToCreate as $itemData) {
+                $booking->items()->create($itemData);
+            }
+
+            Log::info('Complimentary tickets granted by admin', [
+                'admin_id' => $admin->id,
+                'booking_id' => $booking->id,
+                'booking_number' => $booking->booking_number,
+                'event_id' => $event->id,
+                'recipient_email' => $booking->customer_email,
+                'total_quantity' => $totalQuantity,
+            ]);
+
+            return $booking->load(['items.ticketTier', 'event', 'grantedBy']);
+        });
+    }
+
+    protected function calculateRemainingSeats(TicketTier $tier): int
+    {
+        $reservedSeats = (int) BookingItem::where('ticket_tier_id', $tier->id)
+            ->whereHas('booking', function ($q) {
+                $q->where('status', BookingStatus::CONFIRMED->value)
+                    ->orWhere(function ($sub) {
+                        $sub->where('status', BookingStatus::PENDING->value)
+                            ->where('expires_at', '>', now());
+                    });
+            })
+            ->sum('quantity');
+
+        return $tier->capacity - $reservedSeats;
     }
 
     public function confirmBooking(Booking $booking): Booking

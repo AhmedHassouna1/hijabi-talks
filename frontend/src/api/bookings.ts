@@ -5,6 +5,7 @@ import type {
   BookingPayload,
   TicketTierPayload,
   BookingStats,
+  GrantComplimentaryPayload,
 } from '../types/bookings'
 
 export const bookingsService = {
@@ -61,6 +62,7 @@ export const bookingsService = {
   async getAdminBookings(params?: {
     event_id?: number
     status?: string
+    is_complimentary?: string | boolean
     search?: string
     page?: number
     per_page?: number
@@ -93,6 +95,11 @@ export const bookingsService = {
     notes?: string
   ): Promise<Booking> {
     const res = await api.patch(`/admin/bookings/${id}/status`, { status, notes })
+    return res.data.data
+  },
+
+  async grantComplimentaryTicket(payload: GrantComplimentaryPayload): Promise<Booking> {
+    const res = await api.post('/admin/bookings/grant', payload)
     return res.data.data
   },
 }

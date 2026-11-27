@@ -140,6 +140,7 @@ Route::prefix('v1')->group(function () {
 
         Route::middleware('role:admin')->prefix('admin/bookings')->group(function () {
             Route::get('/', [AdminBookingController::class, 'index']);
+            Route::post('/grant', [AdminBookingController::class, 'grantComplimentary']);
             Route::get('/{booking}', [AdminBookingController::class, 'show']);
             Route::patch('/{booking}/status', [AdminBookingController::class, 'updateStatus']);
         });

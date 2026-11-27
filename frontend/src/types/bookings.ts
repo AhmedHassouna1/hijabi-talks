@@ -56,6 +56,8 @@ export interface Booking {
   status: BookingStatusType
   status_label: string
   status_color: string
+  is_complimentary?: boolean
+  granted_by_name?: string | null
   expires_at?: string | null
   is_expired: boolean
   notes?: string | null
@@ -99,5 +101,16 @@ export interface BookingStats {
   confirmed: number
   pending: number
   cancelled: number
+  complimentary?: number
   total_sales: number
+}
+
+export interface GrantComplimentaryPayload {
+  event_id: number
+  customer_name: string
+  customer_email: string
+  customer_phone?: string
+  notes?: string
+  send_email?: boolean
+  items: BookingPayloadItem[]
 }

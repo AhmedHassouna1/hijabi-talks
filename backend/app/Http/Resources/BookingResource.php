@@ -27,6 +27,8 @@ class BookingResource extends JsonResource
             'status' => $this->status->value,
             'status_label' => $this->status->label($isAr ? 'ar' : 'en'),
             'status_color' => $this->status->color(),
+            'is_complimentary' => (bool) $this->is_complimentary,
+            'granted_by_name' => $this->whenLoaded('grantedBy', fn () => $this->grantedBy?->name),
             'expires_at' => $this->expires_at?->toISOString(),
             'is_expired' => (bool) $this->is_expired,
             'notes' => $this->notes,

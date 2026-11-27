@@ -187,47 +187,41 @@ export const ContactView: React.FC = () => {
                 <Share2 className="w-3.5 h-3.5 text-primary-600" />
                 <span>{isRtl ? 'تابعينا على المنصات' : 'Follow Our Channels'}</span>
               </div>
-              <div className="flex items-center gap-3">
-                {socials.instagram && (
-                  <a
-                    href={socials.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-100"
-                  >
-                    <span>Instagram</span>
-                  </a>
-                )}
-                {socials.twitter && (
-                  <a
-                    href={socials.twitter}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 hover:text-slate-900 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-100"
-                  >
-                    <span>X (Twitter)</span>
-                  </a>
-                )}
-                {socials.linkedin && (
-                  <a
-                    href={socials.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-sky-50 hover:text-sky-600 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-100"
-                  >
-                    <span>LinkedIn</span>
-                  </a>
-                )}
-                {socials.youtube && (
-                  <a
-                    href={socials.youtube}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-red-50 hover:text-red-600 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors border border-slate-100"
-                  >
-                    <span>YouTube</span>
-                  </a>
-                )}
+              <div className="grid grid-cols-2 gap-2.5">
+                {[
+                  {
+                    href: socials.instagram,
+                    label: 'Instagram',
+                    hoverClass: 'hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200',
+                  },
+                  {
+                    href: socials.twitter,
+                    label: 'X (Twitter)',
+                    hoverClass: 'hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300',
+                  },
+                  {
+                    href: socials.linkedin,
+                    label: 'LinkedIn',
+                    hoverClass: 'hover:bg-sky-50 hover:text-sky-600 hover:border-sky-200',
+                  },
+                  {
+                    href: socials.youtube,
+                    label: 'YouTube',
+                    hoverClass: 'hover:bg-red-50 hover:text-red-600 hover:border-red-200',
+                  },
+                ]
+                  .filter((item) => Boolean(item.href))
+                  .map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`px-3 py-2 rounded-xl bg-slate-50 ${item.hoverClass} text-slate-700 text-xs font-semibold flex items-center justify-center whitespace-nowrap transition-colors border border-slate-100`}
+                    >
+                      <span>{item.label}</span>
+                    </a>
+                  ))}
               </div>
             </div>
           </div>

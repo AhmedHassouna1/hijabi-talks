@@ -8,11 +8,14 @@ use App\Http\Controllers\Api\V1\BaseApiController;
 use App\Http\Requests\Cms\StoreContactMessageRequest;
 use App\Http\Resources\ContactMessageResource;
 use App\Http\Resources\PartnerResource;
+use App\Mail\ContactMessageNotificationMail;
 use App\Models\ContactMessage;
 use App\Models\Partner;
 use App\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class CmsController extends BaseApiController
 {
@@ -82,6 +85,19 @@ class CmsController extends BaseApiController
         $validated['ip_address'] = $request->ip();
 
         $message = ContactMessage::create($validated);
+
+        $contactSettings = SiteSetting::getGroupValues(SettingGroup::Contact);
+        $recipientEmail = $contactSettings['email'] ?? config('mail.from.address');
+
+        if (! empty($recipientEmail) && filter_var($recipientEmail, FILTER_VALIDATE_EMAIL)) {
+            try {
+                Mail::to($recipientEmail)->send(new ContactMessageNotificationMail($message));
+            } catch (\Throwable $e) {
+                Log::warning('Could not send contact notification email: ' . $e->getMessage(), [
+                    'contact_message_id' => $message->id,
+                ]);
+            }
+        }
 
         return $this->successResponse(
             new ContactMessageResource($message),

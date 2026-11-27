@@ -93,6 +93,10 @@ class CheckoutController extends BaseApiController
 
     public function mockComplete(Request $request, TicketService $ticketService): JsonResponse
     {
+        if (app()->isProduction()) {
+            return $this->errorResponse('Mock payment endpoints are disabled in production.', 403);
+        }
+
         $validated = $request->validate([
             'session_id' => ['required', 'string', 'exists:payments,stripe_session_id'],
         ]);

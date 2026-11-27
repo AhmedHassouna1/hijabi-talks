@@ -17,9 +17,9 @@ use Illuminate\Support\Facades\Mail;
 class TicketService
 {
 
-    public function issueTicketsForBooking(Booking $booking, ?Payment $payment = null): Collection
+    public function issueTicketsForBooking(Booking $booking, ?Payment $payment = null, bool $sendEmail = true): Collection
     {
-        return DB::transaction(function () use ($booking, $payment) {
+        return DB::transaction(function () use ($booking, $payment, $sendEmail) {
             // 1. Check if tickets were already issued (Idempotency Protection)
             $existingTickets = Ticket::with(['ticketTier', 'booking.event'])
                 ->where('booking_id', $booking->id)
@@ -78,12 +78,14 @@ class TicketService
                 }
             }
 
-            try {
-                Mail::to($booking->customer_email)->send(new TicketIssuedMail($booking));
-            } catch (\Throwable $e) {
-                Log::warning('Could not send ticket confirmation email: ' . $e->getMessage(), [
-                    'booking_id' => $booking->id,
-                ]);
+            if ($sendEmail) {
+                try {
+                    Mail::to($booking->customer_email)->send(new TicketIssuedMail($booking));
+                } catch (\Throwable $e) {
+                    Log::warning('Could not send ticket confirmation email: ' . $e->getMessage(), [
+                        'booking_id' => $booking->id,
+                    ]);
+                }
             }
 
             return $issuedTickets->load(['ticketTier', 'booking.event']);

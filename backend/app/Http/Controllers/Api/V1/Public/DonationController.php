@@ -51,6 +51,10 @@ class DonationController extends BaseApiController
 
     public function mockComplete(Request $request): JsonResponse
     {
+        if (app()->isProduction()) {
+            return $this->errorResponse('Mock donation endpoints are disabled in production.', 403);
+        }
+
         $validated = $request->validate([
             'session_id' => ['required', 'string', 'exists:donations,stripe_session_id'],
         ]);
