@@ -124,7 +124,7 @@ export const HomeView: React.FC = () => {
               </FadeIn>
 
               <FadeIn delay={0.2}>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.2]">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.2] break-words">
                   {hero.hero_title || (isRtl ? 'إلهام، تمكين، ومجتمع يصنع الفرق' : 'Inspiration, Empowerment & Impactful Community')}
                 </h1>
               </FadeIn>
@@ -221,34 +221,34 @@ export const HomeView: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="min-w-0 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <Calendar className="w-6 h-6 text-brand-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">
+              <div className="text-xl sm:text-2xl xl:text-3xl font-black text-white break-words leading-tight">
                 <AnimatedCounter value={stats.events_count || '+35'} />
               </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'فعالية منجزة' : 'Events Held'}</div>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+            <div className="min-w-0 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <Users className="w-6 h-6 text-lavender-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">
+              <div className="text-xl sm:text-2xl xl:text-3xl font-black text-white break-words leading-tight">
                 <AnimatedCounter value={stats.attendees_count || '+12,000'} duration={2} />
               </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'حاضرة ومستفيدة' : 'Attendees'}</div>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+            <div className="min-w-0 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <Award className="w-6 h-6 text-brand-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">
+              <div className="text-xl sm:text-2xl xl:text-3xl font-black text-white break-words leading-tight">
                 <AnimatedCounter value={stats.satisfaction_rate || '98%'} />
               </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'نسبة الرضا' : 'Satisfaction'}</div>
             </div>
 
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
+            <div className="min-w-0 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
               <HeartHandshake className="w-6 h-6 text-lavender-400 mx-auto" />
-              <div className="text-2xl sm:text-3xl font-black text-white">
+              <div className="text-xl sm:text-2xl xl:text-3xl font-black text-white break-words leading-tight">
                 <AnimatedCounter value={stats.volunteers_count || '+250'} />
               </div>
               <div className="text-xs sm:text-sm text-slate-300 font-medium">{isRtl ? 'متطوعة وقائدة' : 'Volunteers'}</div>

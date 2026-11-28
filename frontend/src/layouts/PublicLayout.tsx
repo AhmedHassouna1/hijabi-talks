@@ -37,10 +37,10 @@ export const PublicLayout: React.FC = () => {
   const isActive = (path: string) => location.pathname === path
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 overflow-x-clip">
 
       <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
 
           <Link to="/" className="flex items-center gap-3 group shrink-0">
             <BrandLogo
@@ -51,13 +51,13 @@ export const PublicLayout: React.FC = () => {
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.key}
                 to={link.path}
                 className={`
-                  px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 flex items-center gap-1.5
+                  px-3 xl:px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-150 flex items-center gap-1.5
                   ${isActive(link.path)
                     ? 'bg-brand-50 text-brand-700 font-bold shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
@@ -70,31 +70,31 @@ export const PublicLayout: React.FC = () => {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
 
             <button
               onClick={toggleLanguage}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold whitespace-nowrap shrink-0 shadow-xs transition-colors cursor-pointer"
               title="Toggle Language / تغيير اللغة"
             >
-              <Globe className="w-3.5 h-3.5 text-brand-700" />
+              <Globe className="w-3.5 h-3.5 text-brand-700 shrink-0" />
               <span>{language === 'ar' ? 'English' : 'العربية'}</span>
             </button>
 
             {isAuthenticated && user ? (
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-800 hover:to-brand-700 text-white text-xs font-semibold shadow-sm shadow-brand-700/20 transition-all"
+                className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-800 hover:to-brand-700 text-white text-xs font-semibold whitespace-nowrap shrink-0 shadow-sm shadow-brand-700/20 transition-all"
               >
-                <LayoutDashboard className="w-3.5 h-3.5" />
+                <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline">{t('nav.dashboard')}</span>
               </Link>
             ) : (
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-700 via-brand-600 to-cerulean-600 hover:from-brand-800 hover:via-brand-700 hover:to-brand-600 text-white text-xs font-semibold shadow-sm shadow-brand-700/20 transition-all"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-700 via-brand-600 to-cerulean-600 hover:from-brand-800 hover:via-brand-700 hover:to-brand-600 text-white text-xs font-semibold whitespace-nowrap shrink-0 shadow-sm shadow-brand-700/20 transition-all"
               >
-                <LogIn className="w-3.5 h-3.5 text-lavender-200" />
+                <LogIn className="w-3.5 h-3.5 text-lavender-200 shrink-0" />
                 <span>{t('nav.login')}</span>
               </Link>
             )}
@@ -102,7 +102,7 @@ export const PublicLayout: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0"
               aria-label="Open mobile menu"
             >
               <Menu className="w-5 h-5" />
@@ -113,7 +113,7 @@ export const PublicLayout: React.FC = () => {
 
       <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden">
+          <div className="fixed inset-0 z-50 lg:hidden">
 
             <motion.div
               initial={{ opacity: 0 }}
