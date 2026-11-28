@@ -34,7 +34,7 @@ export const Avatar: React.FC<AvatarProps> = ({
 
   const statusStyles = {
     online: 'bg-emerald-500',
-    busy: 'bg-rose-500',
+    busy: 'bg-brand-500',
     offline: 'bg-slate-400',
   }
 
@@ -49,8 +49,8 @@ export const Avatar: React.FC<AvatarProps> = ({
       ) : (
         <div
           className={`
-            ${sizeStyles[size]} rounded-2xl bg-gradient-to-br from-rose-700 to-rose-900
-            text-white font-bold flex items-center justify-center shadow-xs border border-rose-300/30
+            ${sizeStyles[size]} rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900
+            text-white font-bold flex items-center justify-center shadow-xs border border-brand-300/30
           `}
         >
           {getInitials(name)}

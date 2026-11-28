@@ -132,7 +132,7 @@ export const AdminTasksListView: React.FC = () => {
 
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center font-bold">
             <CheckSquare className="w-6 h-6" />
           </div>
           <div>
@@ -152,7 +152,7 @@ export const AdminTasksListView: React.FC = () => {
               onClick={() => setViewMode('kanban')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'kanban'
-                  ? 'bg-white text-rose-900 shadow-sm'
+                  ? 'bg-white text-brand-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -163,7 +163,7 @@ export const AdminTasksListView: React.FC = () => {
               onClick={() => setViewMode('list')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 viewMode === 'list'
-                  ? 'bg-white text-rose-900 shadow-sm'
+                  ? 'bg-white text-brand-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -211,13 +211,13 @@ export const AdminTasksListView: React.FC = () => {
           </div>
 
           <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
-            <div className="text-[11px] font-semibold text-rose-600">{t('tasks.kpis.overdue')}</div>
-            <div className="text-xl font-bold text-rose-700 mt-1">{stats.overdue}</div>
+            <div className="text-[11px] font-semibold text-brand-600">{t('tasks.kpis.overdue')}</div>
+            <div className="text-xl font-bold text-brand-700 mt-1">{stats.overdue}</div>
           </div>
 
           <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm col-span-2 sm:col-span-1">
             <div className="text-[11px] font-semibold text-slate-400">{t('tasks.kpis.completion_rate')}</div>
-            <div className="text-xl font-bold text-rose-900 mt-1">{stats.completion_rate}%</div>
+            <div className="text-xl font-bold text-brand-900 mt-1">{stats.completion_rate}%</div>
           </div>
         </div>
       )}
@@ -230,7 +230,7 @@ export const AdminTasksListView: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={isRtl ? 'ابحث في المهام والتوجيهات...' : 'Search tasks...'}
-            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 ps-9 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 ps-9 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
           />
           <div className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-400">
             <Search className="w-4 h-4" />
@@ -287,7 +287,7 @@ export const AdminTasksListView: React.FC = () => {
       </div>
 
       {error && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-3xl text-xs text-rose-800 flex items-center gap-2">
+        <div className="p-4 bg-brand-50 border border-brand-200 rounded-3xl text-xs text-brand-800 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -330,14 +330,14 @@ export const AdminTasksListView: React.FC = () => {
                         </Badge>
 
                         {task.is_overdue && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 font-bold text-[9px] border border-rose-200 animate-pulse">
+                          <span className="px-1.5 py-0.5 rounded-md bg-brand-50 text-brand-700 font-bold text-[9px] border border-brand-200 animate-pulse">
                             {t('tasks.messages.overdue_notice')}
                           </span>
                         )}
                       </div>
 
                       {task.event && (
-                        <div className="text-[10px] font-semibold text-rose-900 bg-rose-50/70 px-2 py-0.5 rounded-lg truncate inline-block max-w-full">
+                        <div className="text-[10px] font-semibold text-brand-900 bg-brand-50/70 px-2 py-0.5 rounded-lg truncate inline-block max-w-full">
                           {isRtl ? task.event.title_ar : task.event.title_en}
                         </div>
                       )}
@@ -356,7 +356,7 @@ export const AdminTasksListView: React.FC = () => {
                         {task.due_date ? (
                           <div
                             className={`flex items-center gap-1 font-mono text-[10px] ${
-                              task.is_overdue ? 'text-rose-600 font-bold' : ''
+                              task.is_overdue ? 'text-brand-600 font-bold' : ''
                             }`}
                           >
                             <Clock className="w-3 h-3" />
@@ -376,7 +376,7 @@ export const AdminTasksListView: React.FC = () => {
                             <div
                               key={a.id}
                               title={a.name}
-                              className="w-5 h-5 rounded-full bg-rose-800 text-white flex items-center justify-center text-[9px] font-bold border border-white"
+                              className="w-5 h-5 rounded-full bg-brand-800 text-white flex items-center justify-center text-[9px] font-bold border border-white"
                             >
                               {a.name.charAt(0)}
                             </div>
@@ -422,7 +422,7 @@ export const AdminTasksListView: React.FC = () => {
                           </button>
                           <button
                             onClick={() => handleDelete(task)}
-                            className="p-1 text-slate-400 hover:text-rose-700 rounded-lg hover:bg-rose-50"
+                            className="p-1 text-slate-400 hover:text-brand-700 rounded-lg hover:bg-brand-50"
                             title={t('states.delete')}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -472,7 +472,7 @@ export const AdminTasksListView: React.FC = () => {
                       </td>
                       <td className="py-3.5 px-4">
                         {task.event ? (
-                          <span className="font-medium text-rose-900">
+                          <span className="font-medium text-brand-900">
                             {isRtl ? task.event.title_ar : task.event.title_en}
                           </span>
                         ) : (
@@ -520,7 +520,7 @@ export const AdminTasksListView: React.FC = () => {
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[11px]">
                         {task.due_date ? (
-                          <span className={task.is_overdue ? 'text-rose-600 font-bold' : 'text-slate-600'}>
+                          <span className={task.is_overdue ? 'text-brand-600 font-bold' : 'text-slate-600'}>
                             {new Date(task.due_date).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US')}
                           </span>
                         ) : (
@@ -537,7 +537,7 @@ export const AdminTasksListView: React.FC = () => {
                           </button>
                           <button
                             onClick={() => handleDelete(task)}
-                            className="p-1.5 text-slate-400 hover:text-rose-700 rounded-lg hover:bg-rose-50"
+                            className="p-1.5 text-slate-400 hover:text-brand-700 rounded-lg hover:bg-brand-50"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

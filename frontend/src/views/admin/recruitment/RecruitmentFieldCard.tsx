@@ -130,12 +130,12 @@ export const RecruitmentFieldCard: React.FC<RecruitmentFieldCardProps> = ({
           onClick={onToggleCollapse}
           className="flex items-center gap-3 min-w-0 flex-1 text-start cursor-pointer group"
         >
-          <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold shrink-0">
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-100 text-brand-800 text-xs font-bold shrink-0">
             {index + 1}
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-bold text-slate-900 truncate group-hover:text-rose-800 transition-colors">
+              <span className="text-sm font-bold text-slate-900 truncate group-hover:text-brand-800 transition-colors">
                 {displayTitle}
               </span>
               <Badge variant="neutral">
@@ -211,7 +211,7 @@ export const RecruitmentFieldCard: React.FC<RecruitmentFieldCardProps> = ({
             onClick={onRemove}
             title={t('recruitment.admin.delete_field')}
             aria-label={t('recruitment.admin.delete_field')}
-            className="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-brand-500 hover:text-brand-700 hover:bg-brand-50 transition-colors cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -282,7 +282,7 @@ export const RecruitmentFieldCard: React.FC<RecruitmentFieldCardProps> = ({
                   onChange={(e) => onChange({ required: e.target.checked })}
                   className="sr-only peer"
                 />
-                <div className="w-10 h-6 bg-slate-300 rounded-full peer peer-checked:bg-rose-800 transition-colors after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4" />
+                <div className="w-10 h-6 bg-slate-300 rounded-full peer peer-checked:bg-brand-800 transition-colors after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4" />
               </div>
             </label>
           </div>
@@ -292,7 +292,7 @@ export const RecruitmentFieldCard: React.FC<RecruitmentFieldCardProps> = ({
             <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
-                  <ListChecks className="w-4 h-4 text-rose-700 mt-0.5 shrink-0" />
+                  <ListChecks className="w-4 h-4 text-brand-700 mt-0.5 shrink-0" />
                   <div>
                     <h4 className="text-sm font-semibold text-slate-900">
                       {t('recruitment.admin.field_options')}
@@ -355,7 +355,7 @@ export const RecruitmentFieldCard: React.FC<RecruitmentFieldCardProps> = ({
                         type="button"
                         onClick={() => handleRemoveOption(optIdx)}
                         title={t('recruitment.admin.delete_field')}
-                        className="p-2 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 self-end sm:self-center transition-colors cursor-pointer shrink-0"
+                        className="p-2 rounded-lg text-brand-500 hover:text-brand-700 hover:bg-brand-50 self-end sm:self-center transition-colors cursor-pointer shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -372,7 +372,7 @@ export const RecruitmentFieldCard: React.FC<RecruitmentFieldCardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPlaceholders((v) => !v)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-rose-800 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-brand-800 transition-colors cursor-pointer"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>{t('recruitment.admin.placeholder_section_toggle')}</span>

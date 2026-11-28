@@ -34,7 +34,7 @@ export const Tabs: React.FC<TabsProps> = ({
             className={`
               relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors duration-150 cursor-pointer select-none
               flex items-center gap-2 shrink-0
-              ${isActive ? 'text-rose-900' : 'text-slate-600 hover:text-slate-900'}
+              ${isActive ? 'text-brand-900' : 'text-slate-600 hover:text-slate-900'}
             `}
           >
             {isActive && (
@@ -52,7 +52,7 @@ export const Tabs: React.FC<TabsProps> = ({
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                     isActive
-                      ? 'bg-rose-100 text-rose-800'
+                      ? 'bg-brand-100 text-brand-800'
                       : 'bg-slate-200 text-slate-700'
                   }`}
                 >

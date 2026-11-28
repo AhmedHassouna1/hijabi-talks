@@ -225,7 +225,7 @@ export const MockStripeCheckoutView: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="max-w-md w-full bg-white rounded-3xl border border-slate-200/80 shadow-xl p-8 text-center space-y-5"
         >
-          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mx-auto">
             <AlertCircle className="w-7 h-7" />
           </div>
           <div className="space-y-2">
@@ -252,7 +252,7 @@ export const MockStripeCheckoutView: React.FC = () => {
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-br from-slate-50 via-rose-50/20 to-slate-100 py-8 sm:py-12 px-4">
+    <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-br from-slate-50 via-brand-50/20 to-slate-100 py-8 sm:py-12 px-4">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -261,9 +261,9 @@ export const MockStripeCheckoutView: React.FC = () => {
           className="grid grid-cols-1 lg:grid-cols-12 bg-white rounded-[2rem] shadow-[0_24px_70px_-15px_rgba(15,23,42,0.14)] border border-slate-200/80 overflow-hidden"
         >
           {/* Left / Start Panel: Luxury Order Summary */}
-          <aside className="lg:col-span-5 bg-gradient-to-br from-rose-950 via-[#4a0d22] to-slate-950 text-white p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+          <aside className="lg:col-span-5 bg-gradient-to-br from-brand-950 via-[#4a0d22] to-slate-950 text-white p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
             {/* Decorative ambient glow */}
-            <div className="absolute -top-24 -end-24 w-64 h-64 rounded-full bg-rose-500/20 blur-3xl pointer-events-none" />
+            <div className="absolute -top-24 -end-24 w-64 h-64 rounded-full bg-brand-500/20 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -start-24 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl pointer-events-none" />
 
             <div className="relative space-y-7">
@@ -280,9 +280,9 @@ export const MockStripeCheckoutView: React.FC = () => {
                 <div className="flex items-center gap-2.5 pt-1">
                   <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md flex items-center justify-center">
                     {isDonation ? (
-                      <Heart className="w-4 h-4 text-rose-300" />
+                      <Heart className="w-4 h-4 text-brand-300" />
                     ) : (
-                      <Ticket className="w-4 h-4 text-rose-300" />
+                      <Ticket className="w-4 h-4 text-brand-300" />
                     )}
                   </div>
                   <div>
@@ -291,7 +291,7 @@ export const MockStripeCheckoutView: React.FC = () => {
                         ? t('mock_checkout.donations_brand')
                         : t('mock_checkout.events_brand')}
                     </p>
-                    <p className="text-[11px] text-rose-200/75">
+                    <p className="text-[11px] text-brand-200/75">
                       {isDonation
                         ? t('mock_checkout.donation_summary')
                         : t('mock_checkout.order_summary')}
@@ -302,7 +302,7 @@ export const MockStripeCheckoutView: React.FC = () => {
 
               {/* Total Amount Hero */}
               <div className="pt-2 pb-5 border-b border-white/10">
-                <p className="text-xs font-medium text-rose-200/80 mb-1.5">
+                <p className="text-xs font-medium text-brand-200/80 mb-1.5">
                   {t('mock_checkout.total_due')}
                 </p>
                 {sessionLoading ? (
@@ -316,8 +316,8 @@ export const MockStripeCheckoutView: React.FC = () => {
                 )}
 
                 {displayReference && (
-                  <div className="mt-3 inline-flex items-center gap-2 text-xs text-rose-100/80 bg-white/10 px-3 py-1 rounded-lg font-mono">
-                    <span className="text-rose-200/70 font-sans">
+                  <div className="mt-3 inline-flex items-center gap-2 text-xs text-brand-100/80 bg-white/10 px-3 py-1 rounded-lg font-mono">
+                    <span className="text-brand-200/70 font-sans">
                       {t('mock_checkout.reference')}:
                     </span>
                     <span dir="ltr">{displayReference}</span>
@@ -338,11 +338,11 @@ export const MockStripeCheckoutView: React.FC = () => {
                       <span className="text-sm font-semibold text-white">
                         {t('mock_checkout.general_donation')}
                       </span>
-                      <span className="text-sm font-bold text-rose-200 tabular-nums" dir="ltr">
+                      <span className="text-sm font-bold text-brand-200 tabular-nums" dir="ltr">
                         {formattedTotal}
                       </span>
                     </div>
-                    <p className="text-xs text-rose-200/70">
+                    <p className="text-xs text-brand-200/70">
                       {donation.is_anonymous
                         ? t('mock_checkout.anonymous_donor')
                         : donation.donor_name}
@@ -352,7 +352,7 @@ export const MockStripeCheckoutView: React.FC = () => {
               ) : booking ? (
                 <div className="space-y-3">
                   {booking.event && (
-                    <p className="text-sm font-semibold text-rose-100">
+                    <p className="text-sm font-semibold text-brand-100">
                       {language === 'ar'
                         ? booking.event.title_ar || booking.event.title
                         : booking.event.title_en || booking.event.title}
@@ -374,7 +374,7 @@ export const MockStripeCheckoutView: React.FC = () => {
                             <p className="text-sm font-medium text-white truncate">
                               {tierTitle}
                             </p>
-                            <p className="text-xs text-rose-200/70">
+                            <p className="text-xs text-brand-200/70">
                               {item.quantity} × {formatCurrency(item.unit_price, displayCurrency, language)}
                             </p>
                           </div>
@@ -402,16 +402,16 @@ export const MockStripeCheckoutView: React.FC = () => {
             </div>
 
             {/* Footer note in summary */}
-            <div className="relative mt-8 pt-5 border-t border-white/10 space-y-2 text-xs text-rose-200/75">
+            <div className="relative mt-8 pt-5 border-t border-white/10 space-y-2 text-xs text-brand-200/75">
               {displayEmail && (
                 <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-rose-300 shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-brand-300 shrink-0" />
                   <span className="truncate">
                     {t('mock_checkout.receipt_email')}: <strong className="text-white font-medium">{displayEmail}</strong>
                   </span>
                 </div>
               )}
-              <div className="flex items-center gap-1.5 text-[11px] text-rose-200/60">
+              <div className="flex items-center gap-1.5 text-[11px] text-brand-200/60">
                 <Lock className="w-3 h-3 shrink-0" />
                 <span>{t('mock_checkout.encrypted_note')}</span>
               </div>
@@ -462,11 +462,11 @@ export const MockStripeCheckoutView: React.FC = () => {
                         onClick={() => handleSelectPreset(preset)}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                           active
-                            ? 'bg-rose-50 border-rose-300 text-rose-800 shadow-xs'
+                            ? 'bg-brand-50 border-brand-300 text-brand-800 shadow-xs'
                             : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
                         }`}
                       >
-                        {active && <Check className="w-3.5 h-3.5 text-rose-700" />}
+                        {active && <Check className="w-3.5 h-3.5 text-brand-700" />}
                         <span>{t(preset.labelKey)}</span>
                       </button>
                     )
@@ -475,7 +475,7 @@ export const MockStripeCheckoutView: React.FC = () => {
               </div>
 
               {submitError && (
-                <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+                <div className="p-3.5 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{submitError}</span>
                 </div>
@@ -487,7 +487,7 @@ export const MockStripeCheckoutView: React.FC = () => {
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     {t('mock_checkout.card_info')}
                   </label>
-                  <div className="rounded-2xl border border-slate-300 overflow-hidden bg-white shadow-xs focus-within:border-rose-600 focus-within:ring-2 focus-within:ring-rose-500/15 transition-all">
+                  <div className="rounded-2xl border border-slate-300 overflow-hidden bg-white shadow-xs focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-500/15 transition-all">
                     <div className="relative border-b border-slate-200">
                       <input
                         type="text"
@@ -534,7 +534,7 @@ export const MockStripeCheckoutView: React.FC = () => {
                     value={cardholderName}
                     onChange={(e) => setCardholderName(e.target.value)}
                     placeholder={t('mock_checkout.cardholder_placeholder')}
-                    className="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-medium text-slate-800 placeholder:text-slate-400 shadow-xs focus:outline-none focus:border-rose-600 focus:ring-2 focus:ring-rose-500/15 transition-all"
+                    className="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-medium text-slate-800 placeholder:text-slate-400 shadow-xs focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/15 transition-all"
                     required
                   />
                 </div>
@@ -549,7 +549,7 @@ export const MockStripeCheckoutView: React.FC = () => {
                   isLoading={submitting}
                   disabled={submitting || sessionLoading}
                   leftIcon={<ShieldCheck className="w-5 h-5" />}
-                  className="w-full rounded-2xl font-bold shadow-lg shadow-rose-900/20"
+                  className="w-full rounded-2xl font-bold shadow-lg shadow-brand-900/20"
                 >
                   {submitting
                     ? t('mock_checkout.processing')

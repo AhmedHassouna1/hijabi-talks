@@ -299,8 +299,8 @@ export const AdminEventFormView: React.FC = () => {
 
   if (loadError) {
     return (
-      <div className="max-w-md mx-auto my-16 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-xs space-y-4">
-        <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
+      <div className="max-w-md mx-auto my-16 p-8 text-center bg-white rounded-3xl border border-brand-100 shadow-xs space-y-4">
+        <AlertCircle className="w-12 h-12 text-brand-500 mx-auto" />
         <h3 className="text-lg font-bold text-slate-900">{loadError}</h3>
         <Link to="/admin/events" className="inline-block">
           <Button variant="primary" size="sm">
@@ -318,7 +318,7 @@ export const AdminEventFormView: React.FC = () => {
         <div className="space-y-1">
           <Link
             to="/admin/events"
-            className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-rose-700 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors"
           >
             <BackIcon className="w-4 h-4" />
             <span>{t('events.admin.back_to_list')}</span>
@@ -352,7 +352,7 @@ export const AdminEventFormView: React.FC = () => {
       {/* Section 1: Basic Information */}
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xs space-y-5">
         <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-          <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center">
             <FileText className="w-5 h-5" />
           </div>
           <h2 className="text-lg font-bold text-slate-900">{t('events.admin.section_basic')}</h2>
@@ -575,7 +575,7 @@ export const AdminEventFormView: React.FC = () => {
                         <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px]">
                           {t('events.day')} {sch.day_number}
                         </span>
-                        <span className="font-bold text-rose-700" dir="ltr">
+                        <span className="font-bold text-brand-700" dir="ltr">
                           {sch.start_time} - {sch.end_time}
                         </span>
                       </div>
@@ -592,7 +592,7 @@ export const AdminEventFormView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleRemoveSchedule(idx, sch.id)}
-                      className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                      className="p-2 text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -601,8 +601,8 @@ export const AdminEventFormView: React.FC = () => {
               </div>
             )}
 
-            <div className="bg-rose-50/40 p-5 rounded-2xl border border-rose-100/70 space-y-4">
-              <h4 className="font-bold text-sm text-rose-900 flex items-center gap-2">
+            <div className="bg-brand-50/40 p-5 rounded-2xl border border-brand-100/70 space-y-4">
+              <h4 className="font-bold text-sm text-brand-900 flex items-center gap-2">
                 <Plus className="w-4 h-4" />
                 <span>{t('events.admin.add_schedule')}</span>
               </h4>
@@ -695,7 +695,7 @@ export const AdminEventFormView: React.FC = () => {
           className="w-full p-6 sm:p-8 flex items-center justify-between gap-4 text-start hover:bg-slate-50/60 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
               <ImageIcon className="w-5 h-5" />
             </div>
             <div>
@@ -729,7 +729,7 @@ export const AdminEventFormView: React.FC = () => {
                   >
                     {med.media_type === 'video' ? (
                       <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-slate-900 text-white p-4 text-center">
-                        <Video className="w-8 h-8 text-rose-400" />
+                        <Video className="w-8 h-8 text-brand-400" />
                         <span dir="ltr" className="text-[11px] text-slate-300 truncate max-w-full">
                           {med.file_url}
                         </span>
@@ -751,7 +751,7 @@ export const AdminEventFormView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleRemoveMedia(idx, med.id)}
-                      className="absolute top-2 end-2 p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-rose-600 transition-colors cursor-pointer"
+                      className="absolute top-2 end-2 p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-brand-600 transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -763,7 +763,7 @@ export const AdminEventFormView: React.FC = () => {
             <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200/70 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                  <Plus className="w-4 h-4 text-rose-700" />
+                  <Plus className="w-4 h-4 text-brand-700" />
                   <span>{t('events.admin.add_media')}</span>
                 </h4>
 

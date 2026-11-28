@@ -115,8 +115,8 @@ export const BookingSummaryView: React.FC = () => {
 
   if (error || !booking) {
     return (
-      <div className="max-w-md mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-sm space-y-4">
-        <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
+      <div className="max-w-md mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-brand-100 shadow-sm space-y-4">
+        <AlertCircle className="w-12 h-12 text-brand-500 mx-auto" />
         <h3 className="text-xl font-bold text-slate-800">{isRtl ? 'الحجز غير موجود' : 'Booking Not Found'}</h3>
         <p className="text-slate-500 text-sm">{error}</p>
         <Link to="/events" className="inline-block">
@@ -138,7 +138,7 @@ export const BookingSummaryView: React.FC = () => {
       <div className="flex items-center justify-between">
         <Link
           to={booking.event ? `/events/${booking.event.slug}` : '/events'}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:text-brand-800 transition-colors"
         >
           <BackIcon className="w-4 h-4" />
           <span>{t('booking.back_to_event')}</span>
@@ -165,7 +165,7 @@ export const BookingSummaryView: React.FC = () => {
               ? 'bg-gradient-to-r from-emerald-800 to-teal-900'
               : isCancelled
               ? 'bg-gradient-to-r from-slate-800 to-slate-950'
-              : 'bg-gradient-to-r from-rose-900 via-rose-800 to-amber-900'
+              : 'bg-gradient-to-r from-brand-900 via-brand-800 to-amber-900'
           }`}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -175,7 +175,7 @@ export const BookingSummaryView: React.FC = () => {
               </div>
               <div>
                 <h1 className="text-xl sm:text-2xl font-black">{t('booking.success_title')}</h1>
-                <p className="text-xs sm:text-sm text-rose-100 mt-1">{t('booking.success_desc')}</p>
+                <p className="text-xs sm:text-sm text-brand-100 mt-1">{t('booking.success_desc')}</p>
               </div>
             </div>
 
@@ -189,7 +189,7 @@ export const BookingSummaryView: React.FC = () => {
 
           <div className="mt-6 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-xs text-rose-200 font-medium">{t('booking.booking_number')}:</span>
+              <span className="text-xs text-brand-200 font-medium">{t('booking.booking_number')}:</span>
               <div className="text-lg sm:text-xl font-mono font-black tracking-wider text-white">
                 {booking.booking_number}
               </div>
@@ -224,7 +224,7 @@ export const BookingSummaryView: React.FC = () => {
               <div className="font-bold text-slate-900 text-base">{booking.event.title}</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-rose-700 shrink-0" />
+                  <Calendar className="w-4 h-4 text-brand-700 shrink-0" />
                   <span>
                     {new Date(booking.event.start_date).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US', {
                       month: 'long',
@@ -243,7 +243,7 @@ export const BookingSummaryView: React.FC = () => {
 
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-              <Ticket className="w-4 h-4 text-rose-700" />
+              <Ticket className="w-4 h-4 text-brand-700" />
               <span>{t('booking.order_summary')}</span>
             </h3>
 
@@ -264,7 +264,7 @@ export const BookingSummaryView: React.FC = () => {
 
               <div className="p-4 bg-slate-50/80 flex items-center justify-between">
                 <span className="font-bold text-slate-700">{t('booking.total_amount')}</span>
-                <span className="text-lg font-black text-rose-700">
+                <span className="text-lg font-black text-brand-700">
                   ${booking.total_amount.toFixed(2)} {booking.currency}
                 </span>
               </div>
@@ -296,7 +296,7 @@ export const BookingSummaryView: React.FC = () => {
           </div>
 
           {isPending && (
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-rose-900 to-rose-950 text-white space-y-4 shadow-xl">
+            <div className="p-6 rounded-3xl bg-gradient-to-r from-brand-900 to-brand-950 text-white space-y-4 shadow-xl">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">
@@ -304,12 +304,12 @@ export const BookingSummaryView: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold text-sm sm:text-base">{t('checkout.title')}</h4>
-                    <p className="text-xs text-rose-200">{t('booking.hold_notice')}</p>
+                    <p className="text-xs text-brand-200">{t('booking.hold_notice')}</p>
                   </div>
                 </div>
 
                 <div className="text-end">
-                  <div className="text-[11px] text-rose-200">{t('booking.total_amount')}</div>
+                  <div className="text-[11px] text-brand-200">{t('booking.total_amount')}</div>
                   <div className="text-xl font-black text-amber-300">${booking.total_amount.toFixed(2)}</div>
                 </div>
               </div>

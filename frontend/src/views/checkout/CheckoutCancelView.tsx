@@ -19,7 +19,7 @@ export const CheckoutCancelView: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="bg-white rounded-3xl p-8 border border-slate-100 shadow-xl space-y-6"
       >
-        <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
           <XCircle className="w-10 h-10" />
         </div>
 

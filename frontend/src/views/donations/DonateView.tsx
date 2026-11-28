@@ -139,7 +139,7 @@ export const DonateView: React.FC = () => {
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rose-50/70 via-white to-slate-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-b from-brand-50/70 via-white to-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
 
         <motion.div
@@ -148,7 +148,7 @@ export const DonateView: React.FC = () => {
           transition={{ duration: 0.4 }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs font-semibold mb-4">
             <HeartHandshake className="w-4 h-4" />
             <span>{t('donations.badge')}</span>
           </span>
@@ -197,8 +197,8 @@ export const DonateView: React.FC = () => {
                           onClick={() => handlePresetSelect(amt)}
                           className={`py-3 px-4 rounded-xl font-bold text-sm transition-all border ${
                             active
-                              ? 'bg-rose-800 text-white border-rose-800 shadow-md shadow-rose-900/15 scale-[1.02]'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-300 hover:bg-rose-50/50'
+                              ? 'bg-brand-800 text-white border-brand-800 shadow-md shadow-brand-900/15 scale-[1.02]'
+                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50/50'
                           }`}
                         >
                           ${amt}
@@ -266,7 +266,7 @@ export const DonateView: React.FC = () => {
                     type="checkbox"
                     checked={isAnonymous}
                     onChange={(e) => setIsAnonymous(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-300 text-rose-800 focus:ring-rose-700"
+                    className="w-4 h-4 rounded border-slate-300 text-brand-800 focus:ring-brand-700"
                   />
                   <span className="text-sm text-slate-600">{t('donations.is_anonymous')}</span>
                 </label>
@@ -278,7 +278,7 @@ export const DonateView: React.FC = () => {
                   variant="primary"
                   size="lg"
                   disabled={submitting}
-                  className="w-full rounded-2xl py-3.5 text-base font-bold bg-rose-800 hover:bg-rose-900 shadow-lg shadow-rose-900/15"
+                  className="w-full rounded-2xl py-3.5 text-base font-bold shadow-lg shadow-brand-700/20"
                 >
                   <span>
                     {submitting
@@ -310,7 +310,7 @@ export const DonateView: React.FC = () => {
 
               <div className="space-y-5">
                 <div className="flex items-start gap-3.5">
-                  <div className="p-2.5 rounded-xl bg-white/10 text-rose-300 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-white/10 text-brand-300 shrink-0">
                     <Mic className="w-5 h-5" />
                   </div>
                   <div>
@@ -324,7 +324,7 @@ export const DonateView: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="p-2.5 rounded-xl bg-white/10 text-rose-300 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-white/10 text-brand-300 shrink-0">
                     <Users className="w-5 h-5" />
                   </div>
                   <div>
@@ -338,7 +338,7 @@ export const DonateView: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="p-2.5 rounded-xl bg-white/10 text-rose-300 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-white/10 text-brand-300 shrink-0">
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>

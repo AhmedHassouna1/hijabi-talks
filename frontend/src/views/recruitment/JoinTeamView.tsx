@@ -121,7 +121,7 @@ export const JoinTeamView: React.FC = () => {
           <div key={field.id} className="space-y-1.5">
             <label className="block text-sm font-medium text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </label>
             <Select
               required={field.required}
@@ -144,7 +144,7 @@ export const JoinTeamView: React.FC = () => {
           <div key={field.id} className="space-y-2">
             <label className="block text-sm font-medium text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {(field.options || []).map((opt) => {
@@ -154,7 +154,7 @@ export const JoinTeamView: React.FC = () => {
                     key={opt.value}
                     className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${
                       selected
-                        ? 'border-rose-700 bg-rose-50/70 text-rose-900'
+                        ? 'border-brand-700 bg-brand-50/70 text-brand-900'
                         : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
                     }`}
                   >
@@ -165,7 +165,7 @@ export const JoinTeamView: React.FC = () => {
                       required={field.required}
                       checked={selected}
                       onChange={() => handleAnswerChange(field.key, opt.value)}
-                      className="text-rose-800 focus:ring-rose-700"
+                      className="text-brand-800 focus:ring-brand-700"
                     />
                     <span className="text-sm">{isAr ? opt.label_ar : opt.label_en}</span>
                   </label>
@@ -183,11 +183,11 @@ export const JoinTeamView: React.FC = () => {
               required={field.required}
               checked={Boolean(answers[field.key])}
               onChange={(e) => handleAnswerChange(field.key, e.target.checked)}
-              className="w-4 h-4 rounded border-slate-300 text-rose-800 focus:ring-rose-700"
+              className="w-4 h-4 rounded border-slate-300 text-brand-800 focus:ring-brand-700"
             />
             <span className="text-sm text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </span>
           </label>
         )
@@ -197,11 +197,11 @@ export const JoinTeamView: React.FC = () => {
           <div key={field.id} className="space-y-1.5">
             <label className="block text-sm font-medium text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </label>
             <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100/70 cursor-pointer transition-colors">
               <div className="flex items-center gap-2.5 text-sm text-slate-600 truncate">
-                <Upload className="w-4 h-4 text-rose-700 shrink-0" />
+                <Upload className="w-4 h-4 text-brand-700 shrink-0" />
                 <span className="truncate">
                   {files[field.key]?.name || t('recruitment.file_hint')}
                 </span>
@@ -233,7 +233,7 @@ export const JoinTeamView: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-rose-50/60 via-white to-slate-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-b from-brand-50/60 via-white to-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         {loading ? (
           <div className="bg-white rounded-3xl p-8 border border-slate-200 space-y-5">
@@ -259,9 +259,9 @@ export const JoinTeamView: React.FC = () => {
             </h1>
             <p className="text-sm text-slate-600 mb-6">{t('recruitment.success_subtitle')}</p>
 
-            <div className="inline-block bg-rose-50 border border-rose-200/80 rounded-2xl px-6 py-3 mb-7">
-              <div className="text-xs text-rose-700 mb-1">{t('recruitment.reference')}</div>
-              <div className="font-mono font-bold text-lg text-rose-900">
+            <div className="inline-block bg-brand-50 border border-brand-200/80 rounded-2xl px-6 py-3 mb-7">
+              <div className="text-xs text-brand-700 mb-1">{t('recruitment.reference')}</div>
+              <div className="font-mono font-bold text-lg text-brand-900">
                 {submittedApp.application_number}
               </div>
             </div>
@@ -324,7 +324,7 @@ export const JoinTeamView: React.FC = () => {
           >
 
             <div className="text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold mb-4">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs font-semibold mb-4">
                 <UserPlus className="w-4 h-4" />
                 <span>{t('recruitment.badge')}</span>
               </span>
@@ -393,7 +393,7 @@ export const JoinTeamView: React.FC = () => {
                   variant="primary"
                   size="lg"
                   disabled={submitting}
-                  className="w-full rounded-2xl py-3.5 text-base font-bold bg-rose-800 hover:bg-rose-900"
+                  className="w-full rounded-2xl py-3.5 text-base font-bold bg-brand-800 hover:bg-brand-900"
                 >
                   <Send className="w-4 h-4 me-2" />
                   <span>{submitting ? t('recruitment.submitting') : t('recruitment.submit')}</span>

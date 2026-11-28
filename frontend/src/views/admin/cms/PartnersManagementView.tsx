@@ -156,7 +156,7 @@ export const PartnersManagementView: React.FC = () => {
             href={item.website_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-primary-600 hover:underline"
+            className="inline-flex items-center gap-1 text-brand-600 hover:underline"
           >
             <span>زيارة الرابط</span>
             <ExternalLink className="w-3 h-3" />
@@ -200,7 +200,7 @@ export const PartnersManagementView: React.FC = () => {
           <Button
             size="sm"
             variant="outline"
-            className="p-1.5 h-auto rounded-lg text-rose-600 hover:bg-rose-50 hover:border-rose-200"
+            className="p-1.5 h-auto rounded-lg text-brand-600 hover:bg-brand-50 hover:border-brand-200"
             onClick={() => handleDelete(item)}
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -222,7 +222,7 @@ export const PartnersManagementView: React.FC = () => {
         <Button
           onClick={handleOpenAdd}
           variant="primary"
-          className="rounded-xl px-5 shadow-md shadow-primary-500/20"
+          className="rounded-xl px-5 shadow-md shadow-brand-500/20"
         >
           <Plus className="w-4 h-4" />
           <span>{t('cms.admin.add_partner')}</span>

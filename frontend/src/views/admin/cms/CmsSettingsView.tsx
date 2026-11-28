@@ -102,7 +102,7 @@ export const CmsSettingsView: React.FC = () => {
           onClick={handleSave}
           variant="primary"
           isLoading={saving}
-          className="rounded-xl px-6 shadow-md shadow-primary-500/20"
+          className="rounded-xl px-6 shadow-md shadow-brand-500/20"
         >
           <Save className="w-4 h-4" />
           <span>{saving ? t('cms.admin.saving') : t('cms.admin.save_settings')}</span>

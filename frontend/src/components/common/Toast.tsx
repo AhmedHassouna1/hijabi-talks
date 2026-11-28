@@ -48,15 +48,15 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const icons = {
     success: <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />,
     warning: <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />,
-    error: <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />,
-    info: <Info className="w-5 h-5 text-indigo-600 shrink-0" />,
+    error: <AlertCircle className="w-5 h-5 text-brand-600 shrink-0" />,
+    info: <Info className="w-5 h-5 text-brand-600 shrink-0" />,
   }
 
   const borderStyles = {
     success: 'border-emerald-200 bg-white text-slate-800',
     warning: 'border-amber-200 bg-white text-slate-800',
-    error: 'border-rose-200 bg-white text-slate-800',
-    info: 'border-indigo-200 bg-white text-slate-800',
+    error: 'border-brand-200 bg-white text-slate-800',
+    info: 'border-brand-200 bg-white text-slate-800',
   }
 
   return (

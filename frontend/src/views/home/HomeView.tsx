@@ -86,8 +86,8 @@ export const HomeView: React.FC = () => {
 
   if (error || !cmsData) {
     return (
-      <div className="max-w-xl mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-sm">
-        <div className="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-xl mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-brand-100 shadow-sm">
+        <div className="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <AlertCircle className="w-7 h-7" />
         </div>
         <h3 className="text-xl font-bold text-slate-800 mb-2">
@@ -109,16 +109,16 @@ export const HomeView: React.FC = () => {
 
       <section className="relative overflow-hidden pt-8 pb-12 lg:pt-16 lg:pb-24">
 
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary-100/50 rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-secondary-100/60 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-100/50 rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-lavender-100/60 rounded-full blur-3xl pointer-events-none -z-10" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
 
             <div className="flex-1 text-center lg:text-start space-y-6 max-w-2xl">
               <FadeIn delay={0.1}>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 border border-primary-200 text-primary-700 text-xs sm:text-sm font-semibold shadow-sm">
-                  <Sparkles className="w-4 h-4 text-primary-500 animate-pulse" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs sm:text-sm font-semibold shadow-sm">
+                  <Sparkles className="w-4 h-4 text-brand-500 animate-pulse" />
                   <span>{hero.hero_badge || t('cms.home.upcoming_event_badge')}</span>
                 </div>
               </FadeIn>
@@ -141,7 +141,7 @@ export const HomeView: React.FC = () => {
               <FadeIn delay={0.4}>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
                   <Link to={hero.hero_cta_primary_url || '/events'}>
-                    <Button variant="primary" size="lg" className="rounded-xl shadow-lg shadow-primary-500/20 group">
+                    <Button variant="primary" size="lg" className="rounded-xl shadow-lg shadow-brand-500/20 group">
                       <span>{hero.hero_cta_primary_text || t('cms.home.explore_events')}</span>
                       <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                     </Button>
@@ -149,7 +149,7 @@ export const HomeView: React.FC = () => {
 
                   <Link to={hero.hero_cta_secondary_url || '/donate'}>
                     <Button variant="outline" size="lg" className="rounded-xl border-slate-300 hover:bg-slate-50">
-                      <HeartHandshake className="w-4 h-4 text-primary-600" />
+                      <HeartHandshake className="w-4 h-4 text-brand-600" />
                       <span>{hero.hero_cta_secondary_text || t('cms.home.support_donation')}</span>
                     </Button>
                   </Link>
@@ -161,7 +161,7 @@ export const HomeView: React.FC = () => {
               <SlideIn from="bottom" delay={0.3}>
                 <div className="relative mx-auto max-w-md lg:max-w-lg">
 
-                  <div className="absolute -inset-1.5 bg-gradient-to-r from-primary-400 via-secondary-300 to-primary-500 rounded-3xl blur-xl opacity-30 animate-pulse" />
+                  <div className="absolute -inset-1.5 bg-gradient-to-r from-brand-400 via-lavender-300 to-brand-500 rounded-3xl blur-xl opacity-30 animate-pulse" />
 
                   <div className="relative bg-white/90 backdrop-blur-md rounded-3xl border border-white/60 p-6 sm:p-8 shadow-2xl space-y-6">
 
@@ -170,7 +170,7 @@ export const HomeView: React.FC = () => {
                         {t('cms.home.upcoming_event_badge')}
                       </Badge>
                       <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <Calendar className="w-3.5 h-3.5 text-primary-500" />
+                        <Calendar className="w-3.5 h-3.5 text-brand-500" />
                         <span>2026</span>
                       </div>
                     </div>
@@ -186,11 +186,11 @@ export const HomeView: React.FC = () => {
 
                     <div className="bg-slate-50 rounded-2xl p-4 flex items-center justify-between text-xs text-slate-600 font-medium">
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-primary-500" />
+                        <MapPin className="w-4 h-4 text-brand-500" />
                         <span>{isRtl ? 'الرياض • مركز المؤتمرات' : 'Riyadh • Convention Center'}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-secondary-600" />
+                        <Clock className="w-4 h-4 text-lavender-600" />
                         <span>{isRtl ? '3 أيام ملهمة' : '3 Inspiring Days'}</span>
                       </div>
                     </div>
@@ -210,7 +210,7 @@ export const HomeView: React.FC = () => {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-primary-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
@@ -223,7 +223,7 @@ export const HomeView: React.FC = () => {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
-              <Calendar className="w-6 h-6 text-primary-400 mx-auto" />
+              <Calendar className="w-6 h-6 text-brand-400 mx-auto" />
               <div className="text-2xl sm:text-3xl font-black text-white">
                 <AnimatedCounter value={stats.events_count || '+35'} />
               </div>
@@ -231,7 +231,7 @@ export const HomeView: React.FC = () => {
             </div>
 
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
-              <Users className="w-6 h-6 text-secondary-400 mx-auto" />
+              <Users className="w-6 h-6 text-lavender-400 mx-auto" />
               <div className="text-2xl sm:text-3xl font-black text-white">
                 <AnimatedCounter value={stats.attendees_count || '+12,000'} duration={2} />
               </div>
@@ -239,7 +239,7 @@ export const HomeView: React.FC = () => {
             </div>
 
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
-              <Award className="w-6 h-6 text-primary-400 mx-auto" />
+              <Award className="w-6 h-6 text-brand-400 mx-auto" />
               <div className="text-2xl sm:text-3xl font-black text-white">
                 <AnimatedCounter value={stats.satisfaction_rate || '98%'} />
               </div>
@@ -247,7 +247,7 @@ export const HomeView: React.FC = () => {
             </div>
 
             <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center space-y-2">
-              <HeartHandshake className="w-6 h-6 text-secondary-400 mx-auto" />
+              <HeartHandshake className="w-6 h-6 text-lavender-400 mx-auto" />
               <div className="text-2xl sm:text-3xl font-black text-white">
                 <AnimatedCounter value={stats.volunteers_count || '+250'} />
               </div>
@@ -282,7 +282,7 @@ export const HomeView: React.FC = () => {
             </div>
           </div>
 
-          <div className="w-full md:w-80 bg-primary-50/60 rounded-2xl p-6 border border-primary-100/80 space-y-4 text-center">
+          <div className="w-full md:w-80 bg-brand-50/60 rounded-2xl p-6 border border-brand-100/80 space-y-4 text-center">
             <BrandLogo variant="center" size="lg" className="h-24 mx-auto" />
             <h4 className="font-bold text-slate-900 text-lg">
               {isRtl ? 'مجتمع متماسك وطموح' : 'An Empowering Community'}
@@ -315,7 +315,7 @@ export const HomeView: React.FC = () => {
                 href={partner.website_url || '#'}
                 target={partner.website_url ? '_blank' : '_self'}
                 rel="noreferrer"
-                className="group bg-white rounded-2xl border border-slate-100 p-6 flex flex-col items-center justify-center text-center hover:border-primary-200 hover:shadow-md transition-all duration-200"
+                className="group bg-white rounded-2xl border border-slate-100 p-6 flex flex-col items-center justify-center text-center hover:border-brand-200 hover:shadow-md transition-all duration-200"
               >
                 <div className="h-16 w-full flex items-center justify-center mb-3">
                   <img
@@ -324,7 +324,7 @@ export const HomeView: React.FC = () => {
                     className="max-h-12 max-w-[140px] object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
                   />
                 </div>
-                <span className="text-xs font-semibold text-slate-700 group-hover:text-primary-700 transition-colors">
+                <span className="text-xs font-semibold text-slate-700 group-hover:text-brand-700 transition-colors">
                   {partner.name}
                 </span>
               </a>
@@ -334,12 +334,12 @@ export const HomeView: React.FC = () => {
       )}
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-rose-900 via-rose-800 to-rose-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-8">
+        <div className="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-8">
           <div className="space-y-3 text-center sm:text-start max-w-xl">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
               {t('cms.home.join_cta_title')}
             </h3>
-            <p className="text-rose-100 text-sm sm:text-base leading-relaxed">
+            <p className="text-brand-100 text-sm sm:text-base leading-relaxed">
               {t('cms.home.join_cta_desc')}
             </p>
           </div>

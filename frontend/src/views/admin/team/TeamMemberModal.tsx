@@ -146,7 +146,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
           className="relative bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-2xl overflow-hidden my-8"
         >
 
-          <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white flex items-center justify-between">
+          <div className="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-950 p-6 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
                 <Briefcase className="w-5 h-5" />
@@ -155,7 +155,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                 <h3 className="text-lg font-bold">
                   {member ? t('team.edit_member') : t('team.add_member')}
                 </h3>
-                <p className="text-xs text-rose-200 mt-0.5">
+                <p className="text-xs text-brand-200 mt-0.5">
                   {t('team.subtitle')}
                 </p>
               </div>
@@ -170,7 +170,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
 
           <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
             {error && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-800 flex items-center gap-2">
+              <div className="p-3 bg-brand-50 border border-brand-200 rounded-2xl text-xs text-brand-800 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -179,7 +179,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-rose-800" />
+                  <User className="w-3.5 h-3.5 text-brand-800" />
                   <span>{t('team.fields.name')}</span> *
                 </label>
                 <input
@@ -188,13 +188,13 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Fatima Al-Mansour"
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                 />
               </div>
 
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-rose-800" />
+                  <Mail className="w-3.5 h-3.5 text-brand-800" />
                   <span>{t('team.fields.email')}</span> *
                 </label>
                 <input
@@ -203,7 +203,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="fatima@hijabitalks.com"
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                 />
               </div>
             </div>
@@ -211,7 +211,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-rose-800" />
+                  <Phone className="w-3.5 h-3.5 text-brand-800" />
                   <span>{t('team.fields.phone')}</span>
                 </label>
                 <input
@@ -219,7 +219,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+966500000000"
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                 />
               </div>
 
@@ -232,7 +232,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                 />
               </div>
             </div>
@@ -263,7 +263,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                   value={jobTitleAr}
                   onChange={(e) => setJobTitleAr(e.target.value)}
                   placeholder="منسقة فعاليات ميدانية"
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20 text-end"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20 text-end"
                 />
               </div>
 
@@ -277,7 +277,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                   value={jobTitleEn}
                   onChange={(e) => setJobTitleEn(e.target.value)}
                   placeholder="Field Coordinator"
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20 text-start"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20 text-start"
                 />
               </div>
             </div>
@@ -292,7 +292,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                   value={emergencyContact}
                   onChange={(e) => setEmergencyContact(e.target.value)}
                   placeholder="+9665xxxxxxx (Family / Alt)"
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                 />
               </div>
 
@@ -321,7 +321,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Brief summary of skills, responsibilities..."
-                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
               />
             </div>
 
@@ -331,7 +331,7 @@ export const TeamMemberModal: React.FC<TeamMemberModalProps> = ({
                 id="is_lead"
                 checked={isLead}
                 onChange={(e) => setIsLead(e.target.checked)}
-                className="w-4 h-4 rounded text-rose-800 focus:ring-rose-800/20 accent-rose-800"
+                className="w-4 h-4 rounded text-brand-800 focus:ring-brand-800/20 accent-brand-800"
               />
               <label htmlFor="is_lead" className="text-xs font-bold text-amber-950 flex items-center gap-1.5 cursor-pointer">
                 <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />

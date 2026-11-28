@@ -53,7 +53,7 @@ export const EventsArchiveView: React.FC = () => {
       <div>
         <Link
           to="/events"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-rose-700 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors"
         >
           <BackIcon className="w-4 h-4" />
           <span>{isRtl ? 'العودة للفعاليات القادمة' : 'Back to Upcoming Events'}</span>
@@ -86,8 +86,8 @@ export const EventsArchiveView: React.FC = () => {
           ))}
         </div>
       ) : error ? (
-        <div className="max-w-md mx-auto my-12 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-sm">
-          <AlertCircle className="w-8 h-8 text-rose-500 mx-auto mb-3" />
+        <div className="max-w-md mx-auto my-12 p-8 text-center bg-white rounded-3xl border border-brand-100 shadow-sm">
+          <AlertCircle className="w-8 h-8 text-brand-500 mx-auto mb-3" />
           <p className="text-slate-700 text-sm mb-4">{error}</p>
           <Button onClick={loadArchive} variant="primary" size="sm">
             <RefreshCw className="w-3.5 h-3.5" />
@@ -172,7 +172,7 @@ export const EventsArchiveView: React.FC = () => {
               onClick={() => setCurrentPage(page)}
               className={`w-10 h-10 rounded-xl font-bold text-xs transition-colors cursor-pointer ${
                 currentPage === page
-                  ? 'bg-rose-700 text-white shadow-xs'
+                  ? 'bg-brand-700 text-white shadow-xs'
                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >

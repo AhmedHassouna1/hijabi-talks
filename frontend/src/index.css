@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+@theme {
+  /* Primary Brand Scale — Deep Ocean Teal (#158491) from Hijabi Talks Logo */
+  --color-brand-50: #f0fafa;
+  --color-brand-100: #d9f2f4;
+  --color-brand-200: #b6e5ea;
+  --color-brand-300: #82d1da;
+  --color-brand-400: #46b4c3;
+  --color-brand-500: #259aa9;
+  --color-brand-600: #158491;
+  --color-brand-700: #116b77;
+  --color-brand-800: #125660;
+  --color-brand-900: #134750;
+  --color-brand-950: #082e35;
+
+  /* Secondary Brand Scale — Soft Lavender (#c5b3ea) from Hijabi Talks Logo */
+  --color-lavender-50: #f8f6fd;
+  --color-lavender-100: #f0ecfa;
+  --color-lavender-200: #e2daf6;
+  --color-lavender-300: #c5b3ea;
+  --color-lavender-400: #ad94e0;
+  --color-lavender-500: #9373d3;
+  --color-lavender-600: #7c58c0;
+  --color-lavender-700: #6745a4;
+  --color-lavender-800: #553a86;
+  --color-lavender-900: #46316e;
+  --color-lavender-950: #2b1b4a;
+
+  /* Bridge Cerulean (#5595b1) from Logo Gradient */
+  --color-cerulean-500: #5595b1;
+  --color-cerulean-600: #427d98;
+}
+
 @layer base {
   :root {
     --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;

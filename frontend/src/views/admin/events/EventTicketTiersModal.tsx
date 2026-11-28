@@ -168,14 +168,14 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
         className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-8"
       >
 
-        <div className="bg-gradient-to-r from-rose-900 to-rose-950 p-6 text-white flex items-center justify-between">
+        <div className="bg-gradient-to-r from-brand-900 to-brand-950 p-6 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center">
               <Ticket className="w-5 h-5 text-amber-300" />
             </div>
             <div>
               <h3 className="text-lg font-bold">{t('events.tickets.title')}</h3>
-              <p className="text-xs text-rose-200 line-clamp-1">{event.title}</p>
+              <p className="text-xs text-brand-200 line-clamp-1">{event.title}</p>
             </div>
           </div>
 
@@ -189,7 +189,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
 
         <div className="p-6 space-y-6">
           {error && (
-            <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm flex items-start gap-2.5">
+            <div className="p-4 rounded-2xl bg-brand-50 border border-brand-200 text-brand-700 text-xs sm:text-sm flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
               <span>{error}</span>
             </div>
@@ -247,7 +247,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                          <span className="font-semibold text-rose-700">
+                          <span className="font-semibold text-brand-700">
                             ${tier.price}
                           </span>
                           <span>•</span>
@@ -404,7 +404,7 @@ export const EventTicketTiersModal: React.FC<EventTicketTiersModalProps> = ({
                   id="isActiveTier"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="rounded text-rose-600 focus:ring-rose-500 w-4 h-4"
+                  className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4"
                 />
                 <label htmlFor="isActiveTier" className="text-xs font-medium text-slate-700">
                   {t('events.tickets.active_state')}

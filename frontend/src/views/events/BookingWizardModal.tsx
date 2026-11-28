@@ -140,15 +140,15 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
         className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-8"
       >
 
-        <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white relative">
+        <div className="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-950 p-6 text-white relative">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-md">
-                <Ticket className="w-5 h-5 text-rose-200" />
+                <Ticket className="w-5 h-5 text-brand-200" />
               </div>
               <div>
                 <h3 className="text-lg font-bold">{t('booking.title')}</h3>
-                <p className="text-xs text-rose-200 line-clamp-1">{event.title}</p>
+                <p className="text-xs text-brand-200 line-clamp-1">{event.title}</p>
               </div>
             </div>
             <button
@@ -177,7 +177,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
             />
           </div>
 
-          <div className="flex justify-between text-[11px] text-rose-200 mt-2 font-medium">
+          <div className="flex justify-between text-[11px] text-brand-200 mt-2 font-medium">
             <span className={step === 1 ? 'text-amber-300 font-bold' : ''}>{t('booking.step_1')}</span>
             <span className={step === 2 ? 'text-amber-300 font-bold' : ''}>{t('booking.step_2')}</span>
             <span className={step === 3 ? 'text-amber-300 font-bold' : ''}>{t('booking.step_3')}</span>
@@ -189,9 +189,9 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
             <motion.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-start gap-3"
+              className="p-4 rounded-2xl bg-brand-50 border border-brand-200 text-brand-700 text-sm flex items-start gap-3"
             >
-              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-600" />
+              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-brand-600" />
               <div>{error}</div>
             </motion.div>
           )}
@@ -219,7 +219,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
                         key={tier.id}
                         className={`p-4 rounded-2xl border transition-all ${
                           qty > 0
-                            ? 'border-rose-300 bg-rose-50/40 shadow-sm'
+                            ? 'border-brand-300 bg-brand-50/40 shadow-sm'
                             : 'border-slate-200 bg-white hover:border-slate-300'
                         }`}
                       >
@@ -252,7 +252,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
 
                           <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                             <div className="text-end">
-                              <div className="text-base sm:text-lg font-black text-rose-700">
+                              <div className="text-base sm:text-lg font-black text-brand-700">
                                 {tier.price === 0 ? t('booking.free') : `$${tier.price}`}
                               </div>
                               <div className="text-[10px] text-slate-400">
@@ -297,7 +297,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
           {step === 2 && (
             <div className="space-y-4">
               <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-                <User className="w-4 h-4 text-rose-600" />
+                <User className="w-4 h-4 text-brand-600" />
                 <span>{t('booking.step_2')}</span>
               </h4>
 
@@ -347,7 +347,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={isRtl ? 'أي متطلبات أو استفسارات خاصة...' : 'Any special requests or inquiries...'}
-                    className="w-full rounded-2xl border border-slate-200 p-3 text-sm focus:border-rose-500 focus:outline-none transition-all"
+                    className="w-full rounded-2xl border border-slate-200 p-3 text-sm focus:border-brand-500 focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -410,7 +410,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
           <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
             <div>
               <div className="text-[11px] text-slate-400 font-semibold">{t('booking.total_amount')}</div>
-              <div className="text-xl font-black text-rose-700">${totalAmount.toFixed(2)}</div>
+              <div className="text-xl font-black text-brand-700">${totalAmount.toFixed(2)}</div>
             </div>
             <div className="text-xs text-slate-500">
               ({totalQuantity} {t('events.bookings.tickets')})

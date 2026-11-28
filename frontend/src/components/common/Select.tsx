@@ -284,7 +284,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
               ${sizeStyles}
               ${
                 isOpen
-                  ? 'border-rose-600 ring-2 ring-rose-500/20 shadow-xs'
+                  ? 'border-brand-600 ring-2 ring-brand-500/20 shadow-xs'
                   : error
                     ? 'border-red-400 hover:border-red-500'
                     : 'border-slate-200 hover:border-slate-300 shadow-2xs'
@@ -305,7 +305,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
 
             <span
               className={`absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none transition-transform duration-200 ${
-                isOpen ? 'rotate-180 text-rose-600' : ''
+                isOpen ? 'rotate-180 text-brand-600' : ''
               }`}
             >
               <ChevronDown className="w-4 h-4" />
@@ -355,7 +355,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
                             setHighlightedIndex(0)
                           }}
                           placeholder={isRtl ? 'بحث...' : 'Search...'}
-                          className="w-full ps-8 pe-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-rose-500"
+                          className="w-full ps-8 pe-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-brand-500"
                         />
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
                                 opt.disabled
                                   ? 'opacity-45 cursor-not-allowed text-slate-400'
                                   : isSelected
-                                    ? 'bg-rose-50 text-rose-800 font-semibold'
+                                    ? 'bg-brand-50 text-brand-800 font-semibold'
                                     : isHighlighted
                                       ? 'bg-slate-100/80 text-slate-900 font-medium'
                                       : 'text-slate-700 hover:bg-slate-50 font-medium'
@@ -397,7 +397,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
                           >
                             <span className="truncate">{opt.label}</span>
                             {isSelected && (
-                              <Check className="w-3.5 h-3.5 text-rose-700 shrink-0" />
+                              <Check className="w-3.5 h-3.5 text-brand-700 shrink-0" />
                             )}
                           </button>
                         )

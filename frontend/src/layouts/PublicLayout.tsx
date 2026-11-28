@@ -31,7 +31,7 @@ export const PublicLayout: React.FC = () => {
     { key: 'contact', label: t('nav.contact'), path: '/contact' },
     { key: 'events', label: t('nav.events'), path: '/events', icon: <Calendar className="w-3.5 h-3.5" /> },
     { key: 'join', label: t('nav.join'), path: '/join' },
-    { key: 'donate', label: t('nav.donate'), path: '/donate', icon: <Heart className="w-3.5 h-3.5 text-rose-500" /> },
+    { key: 'donate', label: t('nav.donate'), path: '/donate', icon: <Heart className="w-3.5 h-3.5 text-brand-500" /> },
   ]
 
   const isActive = (path: string) => location.pathname === path
@@ -59,7 +59,7 @@ export const PublicLayout: React.FC = () => {
                 className={`
                   px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 flex items-center gap-1.5
                   ${isActive(link.path)
-                    ? 'bg-rose-50 text-rose-700 font-bold shadow-xs'
+                    ? 'bg-brand-50 text-brand-700 font-bold shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                   }
                 `}
@@ -77,14 +77,14 @@ export const PublicLayout: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
               title="Toggle Language / تغيير اللغة"
             >
-              <Globe className="w-3.5 h-3.5 text-rose-700" />
+              <Globe className="w-3.5 h-3.5 text-brand-700" />
               <span>{language === 'ar' ? 'English' : 'العربية'}</span>
             </button>
 
             {isAuthenticated && user ? (
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold shadow-sm transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-800 hover:to-brand-700 text-white text-xs font-semibold shadow-sm shadow-brand-700/20 transition-all"
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">{t('nav.dashboard')}</span>
@@ -92,9 +92,9 @@ export const PublicLayout: React.FC = () => {
             ) : (
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-all"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-brand-700 via-brand-600 to-cerulean-600 hover:from-brand-800 hover:via-brand-700 hover:to-brand-600 text-white text-xs font-semibold shadow-sm shadow-brand-700/20 transition-all"
               >
-                <LogIn className="w-3.5 h-3.5 text-rose-300" />
+                <LogIn className="w-3.5 h-3.5 text-lavender-200" />
                 <span>{t('nav.login')}</span>
               </Link>
             )}
@@ -152,7 +152,7 @@ export const PublicLayout: React.FC = () => {
                       className={`
                         flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-colors
                         ${isActive(link.path)
-                          ? 'bg-rose-50 text-rose-700'
+                          ? 'bg-brand-50 text-brand-700'
                           : 'text-slate-700 hover:bg-slate-50'
                         }
                       `}
@@ -169,7 +169,7 @@ export const PublicLayout: React.FC = () => {
                   <Link
                     to="/dashboard"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full py-2.5 rounded-xl bg-rose-700 text-white text-xs font-semibold flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-brand-700 text-white text-xs font-semibold flex items-center justify-center gap-2"
                   >
                     <LayoutDashboard className="w-4 h-4" />
                     <span>{t('nav.dashboard')}</span>
@@ -214,9 +214,9 @@ export const PublicLayout: React.FC = () => {
                 {language === 'ar' ? 'روابط سريعة' : 'Quick Links'}
               </h6>
               <ul className="space-y-2 text-slate-600">
-                <li><Link to="/" className="hover:text-rose-700 transition-colors">{t('nav.home')}</Link></li>
-                <li><Link to="/about" className="hover:text-rose-700 transition-colors">{t('nav.about')}</Link></li>
-                <li><Link to="/contact" className="hover:text-rose-700 transition-colors">{t('nav.contact')}</Link></li>
+                <li><Link to="/" className="hover:text-brand-700 transition-colors">{t('nav.home')}</Link></li>
+                <li><Link to="/about" className="hover:text-brand-700 transition-colors">{t('nav.about')}</Link></li>
+                <li><Link to="/contact" className="hover:text-brand-700 transition-colors">{t('nav.contact')}</Link></li>
               </ul>
             </div>
 
@@ -225,9 +225,9 @@ export const PublicLayout: React.FC = () => {
                 {language === 'ar' ? 'المشاركة والفعاليات' : 'Get Involved'}
               </h6>
               <ul className="space-y-2 text-slate-600">
-                <li><Link to="/events" className="hover:text-rose-700 transition-colors">{t('nav.events')}</Link></li>
-                <li><Link to="/join" className="hover:text-rose-700 transition-colors">{t('nav.join')}</Link></li>
-                <li><Link to="/donate" className="hover:text-rose-700 transition-colors">{t('nav.donate')}</Link></li>
+                <li><Link to="/events" className="hover:text-brand-700 transition-colors">{t('nav.events')}</Link></li>
+                <li><Link to="/join" className="hover:text-brand-700 transition-colors">{t('nav.join')}</Link></li>
+                <li><Link to="/donate" className="hover:text-brand-700 transition-colors">{t('nav.donate')}</Link></li>
               </ul>
             </div>
           </div>

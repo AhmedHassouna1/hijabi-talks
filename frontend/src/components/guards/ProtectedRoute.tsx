@@ -12,7 +12,7 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
   if (isLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 gap-3">
-        <Loader2 className="w-8 h-8 text-rose-700 animate-spin" />
+        <Loader2 className="w-8 h-8 text-brand-700 animate-spin" />
         <p className="text-xs text-slate-500 font-medium">
           {language === 'ar' ? 'جاري التحقق من الجلسة...' : 'Verifying session...'}
         </p>

@@ -91,10 +91,10 @@ export const AdminReportsView: React.FC = () => {
 
   const taskStatusLabels: Record<string, { ar: string; en: string; color: string }> = {
     todo: { ar: 'قيد الانتظار', en: 'To Do', color: 'bg-slate-400' },
-    in_progress: { ar: 'قيد التنفيذ', en: 'In Progress', color: 'bg-indigo-500' },
+    in_progress: { ar: 'قيد التنفيذ', en: 'In Progress', color: 'bg-brand-500' },
     in_review: { ar: 'قيد المراجعة', en: 'In Review', color: 'bg-amber-500' },
     completed: { ar: 'مكتملة', en: 'Completed', color: 'bg-emerald-500' },
-    cancelled: { ar: 'ملغاة', en: 'Cancelled', color: 'bg-rose-400' },
+    cancelled: { ar: 'ملغاة', en: 'Cancelled', color: 'bg-brand-400' },
   }
 
   const totalBreakdownTasks = overview
@@ -107,7 +107,7 @@ export const AdminReportsView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2.5">
-            <BarChart3 className="w-6 h-6 text-rose-700" />
+            <BarChart3 className="w-6 h-6 text-brand-700" />
             <span>{t('reports.title')}</span>
           </h1>
           <p className="text-sm text-slate-500 mt-1">{t('reports.subtitle')}</p>
@@ -214,7 +214,7 @@ export const AdminReportsView: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
                   <span>{t('reports.kpi_tickets_sold')}</span>
-                  <Ticket className="w-4 h-4 text-rose-600" />
+                  <Ticket className="w-4 h-4 text-brand-600" />
                 </div>
                 <div className="text-xl font-extrabold text-slate-900">
                   {overview.kpis.tickets_sold}
@@ -229,7 +229,7 @@ export const AdminReportsView: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
                   <span>{t('reports.kpi_attendance_rate')}</span>
-                  <QrCode className="w-4 h-4 text-indigo-600" />
+                  <QrCode className="w-4 h-4 text-brand-600" />
                 </div>
                 <div className="text-xl font-extrabold text-slate-900">
                   {overview.kpis.attendance_rate}%
@@ -247,7 +247,7 @@ export const AdminReportsView: React.FC = () => {
               >
                 <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
                   <span>{t('reports.kpi_donations')}</span>
-                  <HeartHandshake className="w-4 h-4 text-pink-600" />
+                  <HeartHandshake className="w-4 h-4 text-lavender-600" />
                 </div>
                 <div className="text-xl font-extrabold text-slate-900">
                   ${overview.kpis.donation_revenue.toLocaleString()}
@@ -304,7 +304,7 @@ export const AdminReportsView: React.FC = () => {
               </h2>
               <div className="flex items-center gap-4 text-xs">
                 <span className="inline-flex items-center gap-1.5 text-slate-600">
-                  <span className="w-2.5 h-2.5 rounded-sm bg-rose-700" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-brand-700" />
                   {t('reports.ticket_revenue')}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-slate-600">
@@ -332,7 +332,7 @@ export const AdminReportsView: React.FC = () => {
                         animate={{ height: `${ticketHeight}%` }}
                         transition={{ duration: 0.5 }}
                         title={`${t('reports.ticket_revenue')}: $${point.ticket_revenue}`}
-                        className="w-4 sm:w-5 rounded-t-md bg-rose-700"
+                        className="w-4 sm:w-5 rounded-t-md bg-brand-700"
                       />
                       <motion.div
                         initial={{ height: 0 }}
@@ -390,7 +390,7 @@ export const AdminReportsView: React.FC = () => {
 
             <div className="bg-white rounded-2xl border border-slate-200 p-5">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900 mb-3">
-                <UserPlus className="w-4 h-4 text-rose-700" />
+                <UserPlus className="w-4 h-4 text-brand-700" />
                 <span>{t('reports.recruitment_title')}</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
@@ -418,11 +418,11 @@ export const AdminReportsView: React.FC = () => {
                     {isAr ? 'مقبول' : 'Accepted'}
                   </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-rose-50">
-                  <div className="text-lg font-extrabold text-rose-800">
+                <div className="p-2.5 rounded-xl bg-brand-50">
+                  <div className="text-lg font-extrabold text-brand-800">
                     {overview.recruitment_summary.promoted}
                   </div>
-                  <div className="text-[11px] text-rose-800">
+                  <div className="text-[11px] text-brand-800">
                     {isAr ? 'مرقّى' : 'Promoted'}
                   </div>
                 </div>

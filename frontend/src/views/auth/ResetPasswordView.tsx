@@ -86,7 +86,7 @@ export const ResetPasswordView: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
               />
             </div>
 
@@ -100,7 +100,7 @@ export const ResetPasswordView: React.FC = () => {
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 placeholder="Enter reset token"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
               />
             </div>
 
@@ -116,7 +116,7 @@ export const ResetPasswordView: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
+                  className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
                 />
               </div>
             </div>
@@ -133,7 +133,7 @@ export const ResetPasswordView: React.FC = () => {
                   value={passwordConfirmation}
                   onChange={(e) => setPasswordConfirmation(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
+                  className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
                 />
               </div>
             </div>
@@ -143,7 +143,7 @@ export const ResetPasswordView: React.FC = () => {
               variant="primary"
               isLoading={isLoading}
               leftIcon={<KeyRound className="w-4 h-4" />}
-              className="w-full py-2.5 mt-2 bg-rose-700 hover:bg-rose-800"
+              className="w-full py-2.5 mt-2 bg-brand-700 hover:bg-brand-800"
             >
               {isLoading ? t('states.loading') : t('auth.reset_password_button')}
             </Button>
@@ -153,7 +153,7 @@ export const ResetPasswordView: React.FC = () => {
         <div className="mt-6 pt-6 border-t border-slate-100 text-center text-xs text-slate-600">
           <Link
             to="/login"
-            className="font-bold text-rose-700 hover:text-rose-800 transition-colors"
+            className="font-bold text-brand-700 hover:text-brand-800 transition-colors"
           >
             {t('auth.back_to_login')}
           </Link>

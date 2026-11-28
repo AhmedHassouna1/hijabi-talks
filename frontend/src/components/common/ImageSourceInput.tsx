@@ -56,7 +56,7 @@ export const ImageSourceInput: React.FC<ImageSourceInputProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         {label && (
           <label className="block text-xs font-bold text-slate-700">
-            {label} {required && <span className="text-rose-600">*</span>}
+            {label} {required && <span className="text-brand-600">*</span>}
           </label>
         )}
 
@@ -66,7 +66,7 @@ export const ImageSourceInput: React.FC<ImageSourceInputProps> = ({
             onClick={() => setMode('upload')}
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               mode === 'upload'
-                ? 'bg-white text-rose-700 shadow-xs'
+                ? 'bg-white text-brand-700 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -79,7 +79,7 @@ export const ImageSourceInput: React.FC<ImageSourceInputProps> = ({
             onClick={() => setMode('url')}
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               mode === 'url'
-                ? 'bg-white text-rose-700 shadow-xs'
+                ? 'bg-white text-brand-700 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -94,8 +94,8 @@ export const ImageSourceInput: React.FC<ImageSourceInputProps> = ({
           onClick={() => !uploading && fileInputRef.current?.click()}
           className={`relative flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed transition-all cursor-pointer ${
             uploading
-              ? 'border-rose-300 bg-rose-50/40'
-              : 'border-slate-200 bg-slate-50/70 hover:border-rose-300 hover:bg-rose-50/30'
+              ? 'border-brand-300 bg-brand-50/40'
+              : 'border-slate-200 bg-slate-50/70 hover:border-brand-300 hover:bg-brand-50/30'
           }`}
         >
           <input
@@ -108,12 +108,12 @@ export const ImageSourceInput: React.FC<ImageSourceInputProps> = ({
 
           {uploading ? (
             <>
-              <Loader2 className="w-7 h-7 text-rose-600 animate-spin" />
-              <span className="text-xs font-bold text-rose-700">{t('events.admin.uploading')}</span>
+              <Loader2 className="w-7 h-7 text-brand-600 animate-spin" />
+              <span className="text-xs font-bold text-brand-700">{t('events.admin.uploading')}</span>
             </>
           ) : (
             <>
-              <div className="w-10 h-10 rounded-xl bg-rose-100/80 text-rose-700 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/80 text-brand-700 flex items-center justify-center">
                 <Upload className="w-5 h-5" />
               </div>
               <span className="text-xs font-bold text-slate-700">
@@ -156,7 +156,7 @@ export const ImageSourceInput: React.FC<ImageSourceInputProps> = ({
             type="button"
             onClick={() => onChange('')}
             title="Clear"
-            className="absolute top-2 end-2 p-1.5 rounded-lg bg-slate-900/70 text-white hover:bg-rose-600 transition-colors cursor-pointer"
+            className="absolute top-2 end-2 p-1.5 rounded-lg bg-slate-900/70 text-white hover:bg-brand-600 transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>

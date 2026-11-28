@@ -12,7 +12,7 @@ export const DonateFlowingThreads: React.FC = () => {
   const prefersReducedMotion = useReducedMotion()
   const uid = useId().replace(/:/g, '')
 
-  const roseGradId = `donate-thread-rose-${uid}`
+  const roseGradId = `donate-thread-brand-${uid}`
   const goldGradId = `donate-thread-gold-${uid}`
   const isRtl = direction === 'rtl'
 
@@ -35,15 +35,15 @@ export const DonateFlowingThreads: React.FC = () => {
       >
         <defs>
           <linearGradient id={roseGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#f43f5e" stopOpacity="0" />
-            <stop offset="35%" stopColor="#fb7185" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#e11d48" stopOpacity="0.92" />
+            <stop offset="0%" stopColor="#c5b3ea" stopOpacity="0" />
+            <stop offset="35%" stopColor="#5595b1" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#158491" stopOpacity="0.92" />
           </linearGradient>
 
           <linearGradient id={goldGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#fbbf24" stopOpacity="0" />
-            <stop offset="45%" stopColor="#f59e0b" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#f43f5e" stopOpacity="0.88" />
+            <stop offset="0%" stopColor="#c5b3ea" stopOpacity="0" />
+            <stop offset="45%" stopColor="#9373d3" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#158491" stopOpacity="0.88" />
           </linearGradient>
         </defs>
 
@@ -74,7 +74,7 @@ export const DonateFlowingThreads: React.FC = () => {
           <>
             <motion.path
               d={mainPath}
-              stroke="#fda4af"
+              stroke="#82d1da"
               strokeWidth="2"
               strokeLinecap="round"
               strokeDasharray="10 26"
@@ -84,7 +84,7 @@ export const DonateFlowingThreads: React.FC = () => {
             />
             <motion.path
               d={upperPath}
-              stroke="#fcd34d"
+              stroke="#c5b3ea"
               strokeWidth="1.4"
               strokeLinecap="round"
               strokeDasharray="6 24"
@@ -99,7 +99,7 @@ export const DonateFlowingThreads: React.FC = () => {
             />
             <motion.path
               d={lowerPath}
-              stroke="#f9a8d4"
+              stroke="#ad94e0"
               strokeWidth="1.4"
               strokeLinecap="round"
               strokeDasharray="6 24"
@@ -122,14 +122,14 @@ export const DonateFlowingThreads: React.FC = () => {
         >
           <path
             d="M 131 39.5 L 143 45 L 131 50.5"
-            stroke="#e11d48"
+            stroke="#158491"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
             d="M 129 36.5 L 137 40 L 130.5 43.5"
-            stroke="#f59e0b"
+            stroke="#9373d3"
             strokeWidth="1.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -137,7 +137,7 @@ export const DonateFlowingThreads: React.FC = () => {
           />
           <path
             d="M 129 53.5 L 137 50 L 130.5 46.5"
-            stroke="#fb7185"
+            stroke="#5595b1"
             strokeWidth="1.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -156,8 +156,8 @@ export const DonateFlowingThreads: React.FC = () => {
       >
         <defs>
           <linearGradient id={`${roseGradId}-sm`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#f43f5e" stopOpacity="0" />
-            <stop offset="100%" stopColor="#e11d48" stopOpacity="0.9" />
+            <stop offset="0%" stopColor="#c5b3ea" stopOpacity="0" />
+            <stop offset="100%" stopColor="#158491" stopOpacity="0.9" />
           </linearGradient>
         </defs>
         <path
@@ -169,7 +169,7 @@ export const DonateFlowingThreads: React.FC = () => {
         {!prefersReducedMotion && (
           <motion.path
             d="M 2 14 C 14 7, 24 21, 36 14"
-            stroke="#fda4af"
+            stroke="#82d1da"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeDasharray="6 14"
@@ -179,7 +179,7 @@ export const DonateFlowingThreads: React.FC = () => {
         )}
         <motion.path
           d="M 31 9.5 L 39 14 L 31 18.5"
-          stroke="#e11d48"
+          stroke="#158491"
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"

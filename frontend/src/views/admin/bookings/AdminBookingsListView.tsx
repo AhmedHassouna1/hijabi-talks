@@ -115,7 +115,7 @@ export const AdminBookingsListView: React.FC = () => {
       key: 'booking_number',
       header: t('events.bookings.booking_number'),
       render: (item: Booking) => (
-        <div className="font-mono font-bold text-xs text-rose-700 flex items-center gap-1.5">
+        <div className="font-mono font-bold text-xs text-brand-700 flex items-center gap-1.5">
           <span>{item.booking_number}</span>
         </div>
       ),
@@ -155,7 +155,7 @@ export const AdminBookingsListView: React.FC = () => {
       header: t('events.bookings.amount'),
       render: (item: Booking) => (
         <div className="flex flex-col items-start gap-1">
-          <div className="text-xs font-black text-rose-700">
+          <div className="text-xs font-black text-brand-700">
             ${item.total_amount.toFixed(2)}
           </div>
           {item.is_complimentary && (
@@ -216,7 +216,7 @@ export const AdminBookingsListView: React.FC = () => {
             <Button
               size="sm"
               variant="outline"
-              className="p-1.5 h-auto rounded-lg text-rose-600 hover:bg-rose-50 hover:border-rose-200"
+              className="p-1.5 h-auto rounded-lg text-brand-600 hover:bg-brand-50 hover:border-brand-200"
               title={t('events.bookings.cancel_booking')}
               onClick={() => {
                 if (window.confirm(isRtl ? 'هل أنت متأكد من إلغاء هذا الحجز وإعادة المقاعد إلى السعة المتاحة؟' : 'Cancel this reservation and release seats?')) {
@@ -282,17 +282,17 @@ export const AdminBookingsListView: React.FC = () => {
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
-          <div className="text-xs font-semibold text-rose-500">{t('events.bookings.stat_cancelled')}</div>
-          <div className="text-2xl font-black text-rose-600">{stats.cancelled}</div>
+          <div className="text-xs font-semibold text-brand-500">{t('events.bookings.stat_cancelled')}</div>
+          <div className="text-2xl font-black text-brand-600">{stats.cancelled}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
-          <div className="text-xs font-semibold text-indigo-600">{t('events.bookings.stat_complimentary')}</div>
-          <div className="text-2xl font-black text-indigo-700">{stats.complimentary ?? 0}</div>
+          <div className="text-xs font-semibold text-brand-600">{t('events.bookings.stat_complimentary')}</div>
+          <div className="text-2xl font-black text-brand-700">{stats.complimentary ?? 0}</div>
         </div>
 
-        <div className="col-span-2 lg:col-span-1 bg-gradient-to-br from-rose-900 to-rose-950 text-white p-4 rounded-2xl shadow-sm space-y-1">
-          <div className="text-xs font-semibold text-rose-200">{t('events.bookings.stat_sales')}</div>
+        <div className="col-span-2 lg:col-span-1 bg-gradient-to-br from-brand-900 to-brand-950 text-white p-4 rounded-2xl shadow-sm space-y-1">
+          <div className="text-xs font-semibold text-brand-200">{t('events.bookings.stat_sales')}</div>
           <div className="text-2xl font-black text-amber-300">${stats.total_sales.toFixed(2)}</div>
         </div>
       </div>
@@ -326,7 +326,7 @@ export const AdminBookingsListView: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 rounded-lg font-semibold transition-all whitespace-nowrap ${
                   complimentaryFilter === tab.id
-                    ? 'bg-white text-indigo-700 shadow-xs'
+                    ? 'bg-white text-brand-700 shadow-xs'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -381,10 +381,10 @@ export const AdminBookingsListView: React.FC = () => {
             className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-8"
           >
 
-            <div className="bg-gradient-to-r from-rose-900 to-rose-950 p-6 text-white flex items-center justify-between">
+            <div className="bg-gradient-to-r from-brand-900 to-brand-950 p-6 text-white flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-bold">{t('events.bookings.view_details')}</h3>
-                <div className="flex items-center gap-2 mt-1 font-mono text-xs text-rose-200">
+                <div className="flex items-center gap-2 mt-1 font-mono text-xs text-brand-200">
                   <span>{selectedBooking.booking_number}</span>
                   <button
                     onClick={() => copyText(selectedBooking.booking_number)}
@@ -472,7 +472,7 @@ export const AdminBookingsListView: React.FC = () => {
 
                   <div className="p-3.5 bg-slate-50 flex items-center justify-between font-bold">
                     <span>{t('booking.total_amount')}</span>
-                    <span className="text-base text-rose-700 font-black">
+                    <span className="text-base text-brand-700 font-black">
                       ${selectedBooking.total_amount.toFixed(2)} {selectedBooking.currency}
                     </span>
                   </div>
@@ -506,7 +506,7 @@ export const AdminBookingsListView: React.FC = () => {
                       size="sm"
                       onClick={() => handleUpdateStatus(selectedBooking.id, 'cancelled')}
                       disabled={updatingStatus}
-                      className="text-rose-600 hover:bg-rose-50 border-rose-200 rounded-xl"
+                      className="text-brand-600 hover:bg-brand-50 border-brand-200 rounded-xl"
                     >
                       <XCircle className="w-3.5 h-3.5" />
                       <span>{t('events.bookings.cancel_booking')}</span>

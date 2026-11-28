@@ -47,7 +47,7 @@ export const RecruitmentFormPreviewModal: React.FC<RecruitmentFormPreviewModalPr
           <div key={field.id} className="space-y-1.5">
             <label className="block text-sm font-medium text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </label>
             <Select
               placeholder={
@@ -69,7 +69,7 @@ export const RecruitmentFormPreviewModal: React.FC<RecruitmentFormPreviewModalPr
           <div key={field.id} className="space-y-2">
             <label className="block text-sm font-medium text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {(field.options || []).map((opt, idx) => (
@@ -80,7 +80,7 @@ export const RecruitmentFormPreviewModal: React.FC<RecruitmentFormPreviewModalPr
                   <input
                     type="radio"
                     name={`preview_${field.id}`}
-                    className="text-rose-800 focus:ring-rose-700"
+                    className="text-brand-800 focus:ring-brand-700"
                   />
                   <span className="text-sm">
                     {(isPreviewAr ? opt.label_ar : opt.label_en) ||
@@ -101,11 +101,11 @@ export const RecruitmentFormPreviewModal: React.FC<RecruitmentFormPreviewModalPr
           >
             <input
               type="checkbox"
-              className="w-4 h-4 rounded border-slate-300 text-rose-800 focus:ring-rose-700"
+              className="w-4 h-4 rounded border-slate-300 text-brand-800 focus:ring-brand-700"
             />
             <span className="text-sm text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </span>
           </label>
         )
@@ -115,10 +115,10 @@ export const RecruitmentFormPreviewModal: React.FC<RecruitmentFormPreviewModalPr
           <div key={field.id} className="space-y-1.5">
             <label className="block text-sm font-medium text-slate-700">
               {label}
-              {field.required && <span className="text-rose-600 ms-1">*</span>}
+              {field.required && <span className="text-brand-600 ms-1">*</span>}
             </label>
             <div className="flex items-center gap-2.5 p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-sm text-slate-500">
-              <Upload className="w-4 h-4 text-rose-700 shrink-0" />
+              <Upload className="w-4 h-4 text-brand-700 shrink-0" />
               <span>
                 {isPreviewAr
                   ? 'اضغط هنا لرفع الملف (PDF, Word, صورة)'
@@ -206,7 +206,7 @@ export const RecruitmentFormPreviewModal: React.FC<RecruitmentFormPreviewModalPr
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-600 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200/80">
-            <Info className="w-4 h-4 text-rose-700 shrink-0" />
+            <Info className="w-4 h-4 text-brand-700 shrink-0" />
             <span>{t('recruitment.admin.preview_basic_info_note')}</span>
           </div>
 

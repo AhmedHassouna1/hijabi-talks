@@ -115,7 +115,7 @@ export const AdminPaymentsListView: React.FC = () => {
       header: t('events.payments.booking'),
       render: (item: Payment) => (
         <div className="text-xs space-y-0.5">
-          <div className="font-mono font-bold text-rose-700">{item.booking_number || 'N/A'}</div>
+          <div className="font-mono font-bold text-brand-700">{item.booking_number || 'N/A'}</div>
           <div className="text-slate-600 font-medium">{item.customer_name}</div>
           <div className="text-slate-400 text-[10px]">{item.customer_email}</div>
         </div>
@@ -228,8 +228,8 @@ export const AdminPaymentsListView: React.FC = () => {
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
-          <div className="text-xs font-semibold text-rose-500">{t('events.payments.stat_failed')}</div>
-          <div className="text-2xl font-black text-rose-600">{stats.failed_count}</div>
+          <div className="text-xs font-semibold text-brand-500">{t('events.payments.stat_failed')}</div>
+          <div className="text-2xl font-black text-brand-600">{stats.failed_count}</div>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs space-y-1">
@@ -316,7 +316,7 @@ export const AdminPaymentsListView: React.FC = () => {
               <div className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
                 <div>
                   <div className="text-xs text-slate-400 font-semibold">{t('events.payments.amount')}</div>
-                  <div className="text-2xl font-black text-rose-700 mt-1">
+                  <div className="text-2xl font-black text-brand-700 mt-1">
                     ${selectedPayment.amount.toFixed(2)} {selectedPayment.currency}
                   </div>
                 </div>
@@ -332,7 +332,7 @@ export const AdminPaymentsListView: React.FC = () => {
                   <div className="flex items-center justify-between text-slate-700 mt-0.5">
                     <span className="truncate max-w-full sm:w-[320px]">{selectedPayment.stripe_session_id || 'N/A'}</span>
                     {selectedPayment.stripe_session_id && (
-                      <button onClick={() => copyText(selectedPayment.stripe_session_id!)} className="hover:text-rose-700">
+                      <button onClick={() => copyText(selectedPayment.stripe_session_id!)} className="hover:text-brand-700">
                         {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     )}

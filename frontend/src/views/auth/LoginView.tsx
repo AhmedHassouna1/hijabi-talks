@@ -78,7 +78,7 @@ export const LoginView: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-all bg-white"
+                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all bg-white"
               />
             </div>
           </div>
@@ -90,7 +90,7 @@ export const LoginView: React.FC = () => {
               </label>
               <Link
                 to="/forgot-password"
-                className="text-xs text-rose-700 hover:text-rose-800 font-medium transition-colors"
+                className="text-xs text-brand-700 hover:text-brand-800 font-medium transition-colors"
               >
                 {t('auth.forgot_password_link')}
               </Link>
@@ -103,7 +103,7 @@ export const LoginView: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-all bg-white"
+                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all bg-white"
               />
             </div>
           </div>
@@ -114,7 +114,7 @@ export const LoginView: React.FC = () => {
               id="remember"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="w-4 h-4 rounded border-slate-300 text-rose-700 focus:ring-rose-500 cursor-pointer"
+              className="w-4 h-4 rounded border-slate-300 text-brand-700 focus:ring-brand-500 cursor-pointer"
             />
             <label htmlFor="remember" className="text-xs text-slate-600 cursor-pointer select-none">
               {t('auth.remember_me')}
@@ -126,7 +126,7 @@ export const LoginView: React.FC = () => {
             variant="primary"
             isLoading={isLoading}
             leftIcon={<LogIn className="w-4 h-4" />}
-            className="w-full py-2.5 mt-2 bg-rose-700 hover:bg-rose-800"
+            className="w-full py-2.5 mt-2 bg-brand-700 hover:bg-brand-800"
           >
             {isLoading ? t('auth.logging_in') : t('auth.login_button')}
           </Button>
@@ -136,7 +136,7 @@ export const LoginView: React.FC = () => {
           <span>{t('auth.no_account')} </span>
           <Link
             to="/register"
-            className="font-bold text-rose-700 hover:text-rose-800 transition-colors"
+            className="font-bold text-brand-700 hover:text-brand-800 transition-colors"
           >
             {t('auth.register_title')}
           </Link>
@@ -153,10 +153,10 @@ export const LoginView: React.FC = () => {
             <button
               type="button"
               onClick={() => fillDemoAccount('admin@hijabitalks.com', 'Admin@123456')}
-              className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-300 text-slate-700 transition-all text-xs font-medium cursor-pointer text-start"
+              className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-brand-50 hover:border-brand-300 text-slate-700 transition-all text-xs font-medium cursor-pointer text-start"
             >
               <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-rose-700 shrink-0" />
+                <Shield className="w-4 h-4 text-brand-700 shrink-0" />
                 <span>{t('auth.demo_admin')}</span>
               </div>
               <span className="font-mono text-[10px] text-slate-400">admin@hijabitalks.com</span>
@@ -177,10 +177,10 @@ export const LoginView: React.FC = () => {
             <button
               type="button"
               onClick={() => fillDemoAccount('visitor@hijabitalks.com', 'Visitor@123456')}
-              className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 transition-all text-xs font-medium cursor-pointer text-start"
+              className="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-brand-50 hover:border-brand-300 text-slate-700 transition-all text-xs font-medium cursor-pointer text-start"
             >
               <div className="flex items-center gap-2">
-                <UserIcon className="w-4 h-4 text-indigo-600 shrink-0" />
+                <UserIcon className="w-4 h-4 text-brand-600 shrink-0" />
                 <span>{t('auth.demo_visitor')}</span>
               </div>
               <span className="font-mono text-[10px] text-slate-400">visitor@hijabitalks.com</span>

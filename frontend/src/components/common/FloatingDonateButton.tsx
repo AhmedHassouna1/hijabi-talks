@@ -90,22 +90,22 @@ export const FloatingDonateButton: React.FC = () => {
               x: direction === 'rtl' ? -180 : 180,
             }}
             transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-            className="relative z-10 w-full max-w-sm rounded-3xl bg-white/95 p-6 sm:p-7 text-center shadow-2xl ring-1 ring-rose-200/70 backdrop-blur-md"
+            className="relative z-10 w-full max-w-sm rounded-3xl bg-white/95 p-6 sm:p-7 text-center shadow-2xl ring-1 ring-brand-200/70 backdrop-blur-md"
           >
             {/* Quick close / dock button in corner */}
             <button
               type="button"
               onClick={dockToSide}
               aria-label={t('nav.donate_dock_action')}
-              className="absolute top-3.5 end-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+              className="absolute top-3.5 end-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-brand-50 hover:text-brand-600 cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Callout badge + bouncing arrow */}
             <div className="mb-3 flex flex-col items-center gap-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200">
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold text-brand-700 ring-1 ring-brand-200">
+                <Sparkles className="h-3.5 w-3.5 text-lavender-600" />
                 <span>{t('nav.donate_now_badge')}</span>
               </span>
               <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
@@ -119,7 +119,7 @@ export const FloatingDonateButton: React.FC = () => {
                   aria-hidden="true"
                   animate={{ y: [0, 5, 0] }}
                   transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-rose-100 text-rose-600"
+                  className="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-brand-700"
                 >
                   <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" />
                 </motion.span>
@@ -134,13 +134,13 @@ export const FloatingDonateButton: React.FC = () => {
                     aria-hidden="true"
                     animate={{ opacity: [0.45, 0.85, 0.45], scale: [0.96, 1.14, 0.96] }}
                     transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                    className="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-amber-400 blur-md"
+                    className="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-r from-lavender-400 via-cerulean-500 to-brand-600 blur-md"
                   />
                   <motion.span
                     aria-hidden="true"
                     animate={{ scale: [1, 1.45, 1.7], opacity: [0.7, 0.25, 0] }}
                     transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
-                    className="pointer-events-none absolute -inset-1 rounded-full border-2 border-rose-500/75"
+                    className="pointer-events-none absolute -inset-1 rounded-full border-2 border-brand-500/75"
                   />
                   {FLOATING_HEARTS.map((item) => (
                     <motion.span
@@ -160,7 +160,7 @@ export const FloatingDonateButton: React.FC = () => {
                         repeatDelay: 0.7,
                         ease: 'easeOut',
                       }}
-                      className="pointer-events-none absolute -top-1 start-1/2 -translate-x-1/2 text-rose-500"
+                      className="pointer-events-none absolute -top-1 start-1/2 -translate-x-1/2 text-lavender-500"
                     >
                       <Heart className="h-3 w-3 fill-current" />
                     </motion.span>
@@ -176,7 +176,7 @@ export const FloatingDonateButton: React.FC = () => {
                   to="/donate"
                   onClick={dockToSide}
                   aria-label={t('nav.donate_now_aria')}
-                  className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 px-7 py-4 text-sm sm:text-base font-extrabold text-white shadow-xl shadow-rose-600/45 ring-2 ring-white/60"
+                  className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-700 via-brand-600 to-lavender-600 px-7 py-4 text-sm sm:text-base font-extrabold text-white shadow-xl shadow-brand-600/45 ring-2 ring-white/60"
                 >
                   {!prefersReducedMotion && (
                     <motion.span
@@ -209,7 +209,7 @@ export const FloatingDonateButton: React.FC = () => {
                     <Heart className="h-4 w-4 fill-current text-white" />
                   </motion.span>
                   <span className="relative">{t('nav.donate_now')}</span>
-                  <Sparkles className="relative h-4 w-4 text-amber-200" />
+                  <Sparkles className="relative h-4 w-4 text-lavender-200" />
                 </Link>
               </motion.div>
             </div>
@@ -264,7 +264,7 @@ export const FloatingDonateButton: React.FC = () => {
                 aria-hidden="true"
                 animate={{ opacity: [0.4, 0.8, 0.4], scale: [0.95, 1.12, 0.95] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-amber-400 blur-md"
+                className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-lavender-400 via-cerulean-500 to-brand-600 blur-md"
               />
             )}
 
@@ -275,13 +275,13 @@ export const FloatingDonateButton: React.FC = () => {
                   aria-hidden="true"
                   animate={{ scale: [1, 1.38, 1.6], opacity: [0.7, 0.25, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}
-                  className="pointer-events-none absolute -inset-0.5 rounded-full border-2 border-rose-500/75"
+                  className="pointer-events-none absolute -inset-0.5 rounded-full border-2 border-brand-500/75"
                 />
                 <motion.span
                   aria-hidden="true"
                   animate={{ scale: [1, 1.38, 1.6], opacity: [0.6, 0.2, 0] }}
                   transition={{ duration: 2, repeat: Infinity, delay: 1, ease: 'easeOut' }}
-                  className="pointer-events-none absolute -inset-0.5 rounded-full border-2 border-amber-400/65"
+                  className="pointer-events-none absolute -inset-0.5 rounded-full border-2 border-lavender-400/75"
                 />
               </>
             )}
@@ -292,9 +292,9 @@ export const FloatingDonateButton: React.FC = () => {
                 aria-hidden="true"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-                className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-rose-400/60"
+                className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-brand-400/60"
               >
-                <span className="absolute -top-1 start-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-amber-300 shadow-xs shadow-amber-400" />
+                <span className="absolute -top-1 start-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-lavender-300 shadow-xs shadow-lavender-400" />
               </motion.div>
             )}
 
@@ -304,8 +304,8 @@ export const FloatingDonateButton: React.FC = () => {
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-0.5 -end-0.5 z-20 flex h-3 w-3"
               >
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-300 opacity-90" />
-                <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-400 ring-2 ring-white" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lavender-300 opacity-90" />
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-lavender-400 ring-2 ring-white" />
               </span>
             )}
 
@@ -317,7 +317,7 @@ export const FloatingDonateButton: React.FC = () => {
               <Link
                 to="/donate"
                 aria-label={t('nav.donate_now_aria')}
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-extrabold text-white shadow-xl shadow-rose-600/50 ring-2 ring-white/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/80"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand-700 via-brand-600 to-lavender-600 px-3 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-extrabold text-white shadow-xl shadow-brand-600/45 ring-2 ring-white/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lavender-300/80"
               >
                 {!prefersReducedMotion && (
                   <motion.span

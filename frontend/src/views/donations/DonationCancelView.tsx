@@ -17,7 +17,7 @@ export const DonationCancelView: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="max-w-md w-full bg-white rounded-3xl shadow-sm border border-slate-200 p-8 text-center"
       >
-        <div className="w-16 h-16 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-5">
+        <div className="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-5">
           <XCircle className="w-9 h-9" />
         </div>
 

@@ -52,7 +52,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             className={`
               w-full text-sm rounded-xl border bg-white text-slate-900 transition-all duration-150
               placeholder:text-slate-400
-              focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600
+              focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600
               disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed
               ${leftIcon ? 'ps-10' : 'ps-4'}
               ${rightIcon ? 'pe-10' : 'pe-4'}

@@ -211,7 +211,7 @@ export const AdminRecruitmentView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2.5">
-            <UserPlus className="w-6 h-6 text-rose-700" />
+            <UserPlus className="w-6 h-6 text-brand-700" />
             <span>{t('recruitment.admin.title')}</span>
           </h1>
           <p className="text-sm text-slate-500 mt-1">{t('recruitment.admin.subtitle')}</p>
@@ -284,7 +284,7 @@ export const AdminRecruitmentView: React.FC = () => {
             </div>
             <div className="bg-white rounded-2xl border border-slate-200 p-4">
               <div className="text-xs text-slate-500">{t('recruitment.admin.promoted_apps')}</div>
-              <div className="text-2xl font-extrabold text-rose-700 mt-1">
+              <div className="text-2xl font-extrabold text-brand-700 mt-1">
                 {stats?.promoted ?? 0}
               </div>
             </div>
@@ -368,7 +368,7 @@ export const AdminRecruitmentView: React.FC = () => {
                   <tbody className="divide-y divide-slate-100">
                     {applications.map((app) => (
                       <tr key={app.id} className="hover:bg-slate-50/70 transition-colors">
-                        <td className="py-3.5 px-4 font-mono text-xs font-semibold text-rose-800">
+                        <td className="py-3.5 px-4 font-mono text-xs font-semibold text-brand-800">
                           {app.application_number}
                         </td>
                         <td className="py-3.5 px-4">
@@ -590,7 +590,7 @@ export const AdminRecruitmentView: React.FC = () => {
                       href={file.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 text-rose-800 text-xs font-medium hover:bg-rose-100"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 text-xs font-medium hover:bg-brand-100"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>{file.original_name}</span>

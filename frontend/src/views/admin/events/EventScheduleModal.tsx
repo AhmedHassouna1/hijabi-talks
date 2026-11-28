@@ -94,7 +94,7 @@ export const EventScheduleModal: React.FC<EventScheduleModalProps> = ({
 
         <div className="space-y-3">
           <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-rose-700" />
+            <Clock className="w-4 h-4 text-brand-700" />
             <span>{isRtl ? 'الجلسات والفقرات المضافة حالياً' : 'Current Sessions'} ({event.schedules?.length || 0})</span>
           </h4>
 
@@ -114,7 +114,7 @@ export const EventScheduleModal: React.FC<EventScheduleModalProps> = ({
                       <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold text-[10px]">
                         {t('events.day')} {sch.day_number}
                       </span>
-                      <span className="font-bold text-rose-700" dir="ltr">
+                      <span className="font-bold text-brand-700" dir="ltr">
                         {sch.start_time} - {sch.end_time}
                       </span>
                     </div>
@@ -129,7 +129,7 @@ export const EventScheduleModal: React.FC<EventScheduleModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleDeleteSchedule(sch.id)}
-                    className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                    className="p-2 text-brand-600 hover:bg-brand-50 rounded-lg transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -139,8 +139,8 @@ export const EventScheduleModal: React.FC<EventScheduleModalProps> = ({
           )}
         </div>
 
-        <form onSubmit={handleAddSchedule} className="bg-rose-50/50 p-5 rounded-2xl border border-rose-100/60 space-y-4">
-          <h5 className="font-bold text-sm text-rose-900 flex items-center gap-2">
+        <form onSubmit={handleAddSchedule} className="bg-brand-50/50 p-5 rounded-2xl border border-brand-100/60 space-y-4">
+          <h5 className="font-bold text-sm text-brand-900 flex items-center gap-2">
             <Plus className="w-4 h-4" />
             <span>{t('events.admin.add_schedule')}</span>
           </h5>

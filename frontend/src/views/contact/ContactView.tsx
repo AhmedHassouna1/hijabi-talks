@@ -127,14 +127,14 @@ export const ContactView: React.FC = () => {
             <div className="space-y-5 text-sm">
 
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-xs text-slate-400 font-medium">{isRtl ? 'البريد الإلكتروني' : 'Email Address'}</div>
                   <a
                     href={`mailto:${info.email || 'contact@hijabitalks.com'}`}
-                    className="font-semibold text-slate-800 hover:text-primary-600 transition-colors"
+                    className="font-semibold text-slate-800 hover:text-brand-600 transition-colors"
                   >
                     {info.email || 'contact@hijabitalks.com'}
                   </a>
@@ -142,7 +142,7 @@ export const ContactView: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-secondary-50 text-secondary-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-lavender-50 text-lavender-600 flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
@@ -150,7 +150,7 @@ export const ContactView: React.FC = () => {
                   <a
                     href={`tel:${info.phone || '+966501234567'}`}
                     dir="ltr"
-                    className="font-semibold text-slate-800 hover:text-secondary-600 transition-colors"
+                    className="font-semibold text-slate-800 hover:text-lavender-600 transition-colors"
                   >
                     {info.phone || '+966 50 123 4567'}
                   </a>
@@ -158,7 +158,7 @@ export const ContactView: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -184,7 +184,7 @@ export const ContactView: React.FC = () => {
 
             <div className="border-t border-slate-100 pt-6 space-y-3">
               <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                <Share2 className="w-3.5 h-3.5 text-primary-600" />
+                <Share2 className="w-3.5 h-3.5 text-brand-600" />
                 <span>{isRtl ? 'تابعينا على المنصات' : 'Follow Our Channels'}</span>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
@@ -192,7 +192,7 @@ export const ContactView: React.FC = () => {
                   {
                     href: socials.instagram,
                     label: 'Instagram',
-                    hoverClass: 'hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200',
+                    hoverClass: 'hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200',
                   },
                   {
                     href: socials.twitter,

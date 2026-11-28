@@ -84,7 +84,7 @@ export const MyTicketsView: React.FC = () => {
           <Skeleton className="h-44 w-full rounded-3xl" />
         </div>
       ) : error ? (
-        <div className="p-6 rounded-3xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center gap-3">
+        <div className="p-6 rounded-3xl bg-brand-50 border border-brand-200 text-brand-700 flex items-center gap-3">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <p className="text-sm font-medium">{error}</p>
         </div>
@@ -94,7 +94,7 @@ export const MyTicketsView: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-10 text-center space-y-4"
         >
-          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mx-auto">
             <Ticket className="w-7 h-7" />
           </div>
           <div className="space-y-1.5 max-w-md mx-auto">
@@ -142,7 +142,7 @@ export const MyTicketsView: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
                       {booking.event?.start_date && (
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-rose-600" />
+                          <Calendar className="w-3.5 h-3.5 text-brand-600" />
                           {new Date(booking.event.start_date).toLocaleDateString(
                             language === 'ar' ? 'ar-SA' : 'en-US',
                             { dateStyle: 'medium' }
@@ -151,7 +151,7 @@ export const MyTicketsView: React.FC = () => {
                       )}
                       {booking.event?.location_name && (
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-rose-600" />
+                          <MapPin className="w-3.5 h-3.5 text-brand-600" />
                           {booking.event.location_name}
                         </span>
                       )}
@@ -201,7 +201,7 @@ export const MyTicketsView: React.FC = () => {
                         >
                           <div className="min-w-0 space-y-1">
                             <div className="flex items-center gap-2">
-                              <QrCode className="w-4 h-4 text-rose-700 shrink-0" />
+                              <QrCode className="w-4 h-4 text-brand-700 shrink-0" />
                               <span className="text-sm font-bold font-mono text-slate-900 truncate" dir="ltr">
                                 {ticket.ticket_code}
                               </span>

@@ -14,7 +14,7 @@ export const apiClient = axios.create({
 })
 
 apiClient.interceptors.request.use((config) => {
-  const currentLocale = localStorage.getItem('hijabi_talks_locale') || 'ar'
+  const currentLocale = localStorage.getItem('hijabi_talks_locale') || 'en'
   config.headers['Accept-Language'] = currentLocale
 
   const token = localStorage.getItem('hijabi_talks_token')

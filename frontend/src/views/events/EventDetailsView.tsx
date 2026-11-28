@@ -75,8 +75,8 @@ export const EventDetailsView: React.FC = () => {
 
   if (error || !event) {
     return (
-      <div className="max-w-md mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-sm space-y-4">
-        <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
+      <div className="max-w-md mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-brand-100 shadow-sm space-y-4">
+        <AlertCircle className="w-12 h-12 text-brand-500 mx-auto" />
         <h3 className="text-xl font-bold text-slate-800">{isRtl ? 'الفعالية غير موجودة' : 'Event Not Found'}</h3>
         <p className="text-slate-500 text-sm">{error}</p>
         <Link to="/events" className="inline-block">
@@ -115,7 +115,7 @@ export const EventDetailsView: React.FC = () => {
       <div>
         <Link
           to="/events"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-rose-700 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-700 transition-colors"
         >
           <BackIcon className="w-4 h-4" />
           <span>{isRtl ? 'الرجوع لكافة الفعاليات' : 'Back to All Events'}</span>
@@ -151,7 +151,7 @@ export const EventDetailsView: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-slate-300">
             <div className="flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-rose-400" />
+              <Calendar className="w-4 h-4 text-brand-400" />
               <span>
                 {new Date(event.start_date).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US', {
                   weekday: 'short',
@@ -163,7 +163,7 @@ export const EventDetailsView: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-rose-400" />
+              <MapPin className="w-4 h-4 text-brand-400" />
               <span>{event.location_name}</span>
             </div>
           </div>
@@ -184,7 +184,7 @@ export const EventDetailsView: React.FC = () => {
               </h3>
 
               {event.summary && (
-                <p className="text-base font-semibold text-rose-900 bg-rose-50/60 p-4 rounded-2xl border border-rose-100/60 leading-relaxed">
+                <p className="text-base font-semibold text-brand-900 bg-brand-50/60 p-4 rounded-2xl border border-brand-100/60 leading-relaxed">
                   {event.summary}
                 </p>
               )}
@@ -209,17 +209,17 @@ export const EventDetailsView: React.FC = () => {
                 Object.entries(schedulesByDay).map(([dayNum, sessions]) => (
                   <div key={dayNum} className="space-y-4">
                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 text-slate-800 rounded-xl text-xs font-bold">
-                      <Clock className="w-3.5 h-3.5 text-rose-700" />
+                      <Clock className="w-3.5 h-3.5 text-brand-700" />
                       <span>{t('events.day')} {dayNum}</span>
                     </div>
 
-                    <div className="space-y-4 border-s-2 border-rose-200 ps-4 ms-2">
+                    <div className="space-y-4 border-s-2 border-brand-200 ps-4 ms-2">
                       {sessions.map((sch) => (
                         <div
                           key={sch.id}
                           className="bg-slate-50 rounded-2xl p-5 border border-slate-100 space-y-2 hover:bg-white hover:shadow-xs transition-all"
                         >
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-rose-700 font-bold">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-brand-700 font-bold">
                             <span dir="ltr">
                               {sch.start_time} - {sch.end_time}
                             </span>
@@ -288,7 +288,7 @@ export const EventDetailsView: React.FC = () => {
             <div className="space-y-4 text-xs sm:text-sm">
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div>
@@ -333,14 +333,14 @@ export const EventDetailsView: React.FC = () => {
                 className="block"
               >
                 <Button variant="outline" size="sm" className="w-full justify-center rounded-xl border-slate-200">
-                  <MapPin className="w-3.5 h-3.5 text-rose-700" />
+                  <MapPin className="w-3.5 h-3.5 text-brand-700" />
                   <span>{t('events.direction_map')}</span>
                   <ExternalLink className="w-3 h-3 ms-1" />
                 </Button>
               </a>
             )}
 
-            <div className="bg-gradient-to-br from-rose-700 via-rose-800 to-rose-950 text-white rounded-3xl p-6 space-y-4 shadow-xl shadow-rose-900/15 border border-rose-600/30">
+            <div className="bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 text-white rounded-3xl p-6 space-y-4 shadow-xl shadow-brand-900/15 border border-brand-600/30">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-bold text-sm">
                   <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center">
@@ -363,7 +363,7 @@ export const EventDetailsView: React.FC = () => {
                         key={tier.id}
                         className="flex items-center justify-between text-xs bg-black/20 px-3 py-2 rounded-xl backdrop-blur-xs"
                       >
-                        <span className="font-medium text-rose-100 truncate max-w-[140px]">{tier.name}</span>
+                        <span className="font-medium text-brand-100 truncate max-w-[140px]">{tier.name}</span>
                         <span className="font-bold text-amber-300">
                           {tier.price === 0 ? t('booking.free') : `$${tier.price}`}
                         </span>
@@ -383,7 +383,7 @@ export const EventDetailsView: React.FC = () => {
                 </div>
               ) : (
                 <div className="text-center py-2 space-y-3">
-                  <p className="text-xs text-rose-200 leading-relaxed">
+                  <p className="text-xs text-brand-200 leading-relaxed">
                     {t('booking.no_tiers')}
                   </p>
                 </div>

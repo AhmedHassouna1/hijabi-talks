@@ -102,7 +102,7 @@ export const AdminDonationsListView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2.5">
-            <HeartHandshake className="w-6 h-6 text-rose-700" />
+            <HeartHandshake className="w-6 h-6 text-brand-700" />
             <span>{t('donations.admin.title')}</span>
           </h1>
           <p className="text-sm text-slate-500 mt-1">{t('donations.admin.subtitle')}</p>
@@ -142,7 +142,7 @@ export const AdminDonationsListView: React.FC = () => {
             >
               <div className="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
                 <span>{t('donations.admin.completed_count')}</span>
-                <HeartHandshake className="w-4 h-4 text-rose-600" />
+                <HeartHandshake className="w-4 h-4 text-brand-600" />
               </div>
               <div className="text-2xl font-extrabold text-slate-900">
                 {stats?.completed_count ?? 0}
@@ -157,7 +157,7 @@ export const AdminDonationsListView: React.FC = () => {
             >
               <div className="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
                 <span>{t('donations.admin.this_month')}</span>
-                <Calendar className="w-4 h-4 text-indigo-600" />
+                <Calendar className="w-4 h-4 text-brand-600" />
               </div>
               <div className="text-2xl font-extrabold text-slate-900">
                 ${(stats?.this_month_amount ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
@@ -250,7 +250,7 @@ export const AdminDonationsListView: React.FC = () => {
               <tbody className="divide-y divide-slate-100">
                 {donations.map((donation) => (
                   <tr key={donation.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3.5 px-4 font-mono text-xs font-semibold text-rose-800">
+                    <td className="py-3.5 px-4 font-mono text-xs font-semibold text-brand-800">
                       {donation.donation_number}
                     </td>
                     <td className="py-3.5 px-4">
@@ -354,7 +354,7 @@ export const AdminDonationsListView: React.FC = () => {
               </div>
               <div>
                 <div className="text-xs text-slate-500">{t('donations.amount_paid')}</div>
-                <div className="text-lg font-extrabold text-rose-800 mt-0.5">
+                <div className="text-lg font-extrabold text-brand-800 mt-0.5">
                   ${selectedDonation.amount.toFixed(2)} {selectedDonation.currency}
                 </div>
                 <div className="mt-1">
@@ -368,8 +368,8 @@ export const AdminDonationsListView: React.FC = () => {
             </div>
 
             {selectedDonation.message && (
-              <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100">
-                <div className="text-xs font-semibold text-rose-800 mb-1">
+              <div className="p-3.5 rounded-xl bg-brand-50/60 border border-brand-100">
+                <div className="text-xs font-semibold text-brand-800 mb-1">
                   {t('donations.admin.message_label')}
                 </div>
                 <p className="text-slate-700 text-xs leading-relaxed">

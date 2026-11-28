@@ -172,7 +172,7 @@ export const ContactMessagesView: React.FC = () => {
           <Button
             size="sm"
             variant="outline"
-            className="p-1.5 h-auto rounded-lg text-rose-700 hover:bg-rose-50"
+            className="p-1.5 h-auto rounded-lg text-brand-700 hover:bg-brand-50"
             onClick={() => handleOpenDetails(item)}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -180,7 +180,7 @@ export const ContactMessagesView: React.FC = () => {
           <Button
             size="sm"
             variant="outline"
-            className="p-1.5 h-auto rounded-lg text-rose-600 hover:bg-rose-50 hover:border-rose-200"
+            className="p-1.5 h-auto rounded-lg text-brand-600 hover:bg-brand-50 hover:border-brand-200"
             onClick={() => handleDelete(item)}
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export const ContactMessagesView: React.FC = () => {
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center">
             <Mail className="w-6 h-6" />
           </div>
           <div>
@@ -267,7 +267,7 @@ export const ContactMessagesView: React.FC = () => {
             <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                  <User className="w-4 h-4 text-rose-700" />
+                  <User className="w-4 h-4 text-brand-700" />
                   <span>{selectedMessage.name}</span>
                 </div>
                 {getStatusBadge(selectedMessage.status, selectedMessage.status_label)}
@@ -276,7 +276,7 @@ export const ContactMessagesView: React.FC = () => {
               <div className="flex flex-wrap items-center gap-4 text-slate-600 pt-1">
                 <div className="flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-slate-400" />
-                  <a href={`mailto:${selectedMessage.email}`} className="text-rose-700 hover:underline">
+                  <a href={`mailto:${selectedMessage.email}`} className="text-brand-700 hover:underline">
                     {selectedMessage.email}
                   </a>
                 </div>

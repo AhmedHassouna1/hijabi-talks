@@ -155,7 +155,7 @@ export const RecruitmentFormBuilder: React.FC<RecruitmentFormBuilderProps> = ({
           {/* Fields List or Empty State */}
           {formConfig.fields.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-8 text-center space-y-3">
-              <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center mx-auto">
+              <div className="w-11 h-11 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center mx-auto">
                 <Sparkles className="w-5 h-5" />
               </div>
               <h3 className="text-sm font-bold text-slate-900">

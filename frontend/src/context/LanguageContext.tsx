@@ -22,7 +22,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     const saved = localStorage.getItem('hijabi_talks_locale') as Language | null
-    return saved === 'en' ? 'en' : 'ar'
+    return saved === 'ar' ? 'ar' : 'en'
   })
 
   const direction: Direction = language === 'ar' ? 'rtl' : 'ltr'
@@ -30,6 +30,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     document.documentElement.lang = language
     document.documentElement.dir = direction
+    document.title =
+      language === 'ar'
+        ? 'Hijabi Talks | منصة الفعاليات وحجز التذاكر'
+        : 'Hijabi Talks | Events & Ticket Booking Platform'
     localStorage.setItem('hijabi_talks_locale', language)
   }, [language, direction])
 

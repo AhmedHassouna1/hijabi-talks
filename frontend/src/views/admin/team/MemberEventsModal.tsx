@@ -141,7 +141,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
           className="relative bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-2xl overflow-hidden my-8"
         >
 
-          <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white flex items-center justify-between">
+          <div className="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-950 p-6 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
                 <Calendar className="w-5 h-5" />
@@ -150,7 +150,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
                 <h3 className="text-lg font-bold">
                   {t('team.fields.assigned_events')} - {currentMember.name}
                 </h3>
-                <p className="text-xs text-rose-200 mt-0.5">
+                <p className="text-xs text-brand-200 mt-0.5">
                   {currentMember.profile?.job_title_ar || currentMember.profile?.job_title_en}
                 </p>
               </div>
@@ -165,7 +165,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
 
           <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
             {error && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-800 flex items-center gap-2">
+              <div className="p-3 bg-brand-50 border border-brand-200 rounded-2xl text-xs text-brand-800 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -180,7 +180,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
 
             <div className="space-y-3">
               <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-rose-800" />
+                <Sparkles className="w-3.5 h-3.5 text-brand-800" />
                 <span>{t('team.fields.assigned_events')} ({assignedEvents.length})</span>
               </h4>
 
@@ -219,7 +219,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
 
                       <button
                         onClick={() => handleUnassign(ev.id)}
-                        className="p-2 text-slate-400 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-all"
+                        className="p-2 text-slate-400 hover:text-brand-700 hover:bg-brand-50 rounded-xl transition-all"
                         title={t('states.delete')}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -269,7 +269,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
                     value={roleInEvent}
                     onChange={(e) => setRoleInEvent(e.target.value)}
                     placeholder="e.g. Lead Coordinator / Gate Supervisor"
-                    className="w-full text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                    className="w-full text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                   />
                 </div>
               </div>
@@ -283,7 +283,7 @@ export const MemberEventsModal: React.FC<MemberEventsModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Special instructions or venue arrival details..."
-                  className="w-full text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                  className="w-full text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                 />
               </div>
 

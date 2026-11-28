@@ -59,7 +59,7 @@ export const CheckoutSuccessView: React.FC = () => {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
         <div className="p-8 text-center bg-white rounded-3xl border border-slate-100 shadow-sm space-y-3">
-          <RefreshCw className="w-8 h-8 text-rose-700 animate-spin mx-auto" />
+          <RefreshCw className="w-8 h-8 text-brand-700 animate-spin mx-auto" />
           <h2 className="text-lg font-bold text-slate-800">{t('checkout.verifying')}</h2>
         </div>
         <Skeleton className="h-64 rounded-3xl" />
@@ -69,8 +69,8 @@ export const CheckoutSuccessView: React.FC = () => {
 
   if (error || !booking) {
     return (
-      <div className="max-w-md mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-sm space-y-4">
-        <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
+      <div className="max-w-md mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-brand-100 shadow-sm space-y-4">
+        <AlertCircle className="w-12 h-12 text-brand-500 mx-auto" />
         <h3 className="text-xl font-bold text-slate-800">{isRtl ? 'تعذر التحقق من الدفع' : 'Verification Error'}</h3>
         <p className="text-slate-500 text-sm">{error}</p>
         <Link to="/events" className="inline-block">
@@ -88,7 +88,7 @@ export const CheckoutSuccessView: React.FC = () => {
       <div className="flex items-center justify-between">
         <Link
           to={booking.event ? `/events/${booking.event.slug}` : '/events'}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:text-brand-800 transition-colors"
         >
           <BackIcon className="w-4 h-4" />
           <span>{t('booking.back_to_event')}</span>
@@ -127,7 +127,7 @@ export const CheckoutSuccessView: React.FC = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-            <Ticket className="w-5 h-5 text-rose-700" />
+            <Ticket className="w-5 h-5 text-brand-700" />
             <span>{t('checkout.digital_tickets')} ({tickets.length})</span>
           </h2>
         </div>

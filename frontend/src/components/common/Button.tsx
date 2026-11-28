@@ -31,11 +31,11 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      'bg-rose-700 hover:bg-rose-800 text-white shadow-sm hover:shadow focus:ring-rose-500 active:scale-[0.99]',
+      'bg-gradient-to-r from-brand-700 via-brand-600 to-cerulean-600 hover:from-brand-800 hover:via-brand-700 hover:to-brand-600 text-white shadow-sm shadow-brand-700/20 hover:shadow-md hover:shadow-brand-700/25 focus:ring-brand-500 active:scale-[0.99]',
     secondary:
-      'bg-amber-600 hover:bg-amber-700 text-white shadow-sm hover:shadow focus:ring-amber-500 active:scale-[0.99]',
+      'bg-lavender-600 hover:bg-lavender-700 text-white shadow-sm shadow-lavender-600/20 hover:shadow focus:ring-lavender-500 active:scale-[0.99]',
     outline:
-      'border border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-700 focus:ring-slate-400',
+      'border border-brand-200 hover:border-brand-400 bg-white hover:bg-brand-50/70 text-brand-800 focus:ring-brand-500',
     danger:
       'bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow focus:ring-red-500',
   }

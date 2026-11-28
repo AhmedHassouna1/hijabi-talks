@@ -277,7 +277,7 @@ export const ScannerView: React.FC = () => {
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center font-bold">
               <QrCode className="w-5 h-5" />
             </div>
             <div>
@@ -325,7 +325,7 @@ export const ScannerView: React.FC = () => {
               onClick={() => setMode('camera')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 mode === 'camera'
-                  ? 'bg-white text-rose-900 shadow-sm'
+                  ? 'bg-white text-brand-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -336,7 +336,7 @@ export const ScannerView: React.FC = () => {
               onClick={() => setMode('manual')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 mode === 'manual'
-                  ? 'bg-white text-rose-900 shadow-sm'
+                  ? 'bg-white text-brand-900 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -362,8 +362,8 @@ export const ScannerView: React.FC = () => {
             <div className="text-xl font-bold text-amber-700 mt-1">{stats.remaining_to_arrive}</div>
           </div>
           <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
-            <div className="text-[11px] font-semibold text-rose-600">{t('scanner.kpis.rate')}</div>
-            <div className="text-xl font-bold text-rose-800 mt-1">{stats.attendance_rate}%</div>
+            <div className="text-[11px] font-semibold text-brand-600">{t('scanner.kpis.rate')}</div>
+            <div className="text-xl font-bold text-brand-800 mt-1">{stats.attendance_rate}%</div>
           </div>
         </div>
       )}
@@ -375,7 +375,7 @@ export const ScannerView: React.FC = () => {
             {mode === 'camera' ? (
               <div className="space-y-4">
 
-                <div className="relative rounded-2xl overflow-hidden bg-slate-900 border-2 border-dashed border-rose-900/30 flex flex-col items-center justify-center min-h-[320px]">
+                <div className="relative rounded-2xl overflow-hidden bg-slate-900 border-2 border-dashed border-brand-900/30 flex flex-col items-center justify-center min-h-[320px]">
                   <div id="html5-qr-reader" className="w-full max-w-full max-w-[360px]" />
 
                   <div className="absolute top-3 start-3 z-10">
@@ -393,8 +393,8 @@ export const ScannerView: React.FC = () => {
 
                   {cameraError && (
                     <div className="p-4 text-center z-10 max-w-sm">
-                      <CameraOff className="w-8 h-8 text-rose-400 mx-auto mb-2" />
-                      <p className="text-xs text-rose-200 font-medium">{cameraError}</p>
+                      <CameraOff className="w-8 h-8 text-brand-400 mx-auto mb-2" />
+                      <p className="text-xs text-brand-200 font-medium">{cameraError}</p>
                       <Button
                         variant="secondary"
                         className="mt-3 text-xs"
@@ -411,14 +411,14 @@ export const ScannerView: React.FC = () => {
                   {cameraActive ? (
                     <button
                       onClick={stopCamera}
-                      className="text-rose-700 hover:text-rose-800 font-semibold"
+                      className="text-brand-700 hover:text-brand-800 font-semibold"
                     >
                       {t('scanner.stop_camera')}
                     </button>
                   ) : (
                     <button
                       onClick={startCamera}
-                      className="text-rose-700 hover:text-rose-800 font-semibold"
+                      className="text-brand-700 hover:text-brand-800 font-semibold"
                     >
                       {t('scanner.start_camera')}
                     </button>
@@ -438,7 +438,7 @@ export const ScannerView: React.FC = () => {
                       value={ticketInput}
                       onChange={(e) => setTicketInput(e.target.value)}
                       placeholder="TKT-HT-2026-..."
-                      className="w-full font-mono font-bold text-sm bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-800/30 uppercase tracking-wider"
+                      className="w-full font-mono font-bold text-sm bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-800/30 uppercase tracking-wider"
                       autoFocus
                     />
                     <div className="absolute end-3 top-1/2 -translate-y-1/2">
@@ -482,7 +482,7 @@ export const ScannerView: React.FC = () => {
                       ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
                       : verifyResult.status === 'duplicate'
                       ? 'bg-amber-50/90 border-amber-300 text-amber-950'
-                      : 'bg-rose-50/80 border-rose-200 text-rose-950'
+                      : 'bg-brand-50/80 border-brand-200 text-brand-950'
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -492,7 +492,7 @@ export const ScannerView: React.FC = () => {
                       ) : verifyResult.status === 'duplicate' ? (
                         <AlertTriangle className="w-6 h-6 text-amber-600" />
                       ) : (
-                        <XCircle className="w-6 h-6 text-rose-600" />
+                        <XCircle className="w-6 h-6 text-brand-600" />
                       )}
                     </div>
                     <div className="flex-1 space-y-2">
@@ -510,7 +510,7 @@ export const ScannerView: React.FC = () => {
                           </div>
                           <div className="flex items-center justify-between">
                             <span className="text-slate-500">{t('booking.select_tier')}:</span>
-                            <span className="font-semibold text-rose-900">
+                            <span className="font-semibold text-brand-900">
                               {verifyResult.ticket.tier_name}
                             </span>
                           </div>
@@ -581,7 +581,7 @@ export const ScannerView: React.FC = () => {
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <History className="w-4 h-4 text-rose-800" />
+            <History className="w-4 h-4 text-brand-800" />
             <h2 className="font-bold text-sm text-slate-900">
               {t('scanner.history_title')}
             </h2>
@@ -589,7 +589,7 @@ export const ScannerView: React.FC = () => {
           <button
             onClick={refreshStatsAndHistory}
             disabled={isLoadingHistory}
-            className="text-xs text-rose-800 hover:text-rose-900 font-semibold flex items-center gap-1 transition-colors"
+            className="text-xs text-brand-800 hover:text-brand-900 font-semibold flex items-center gap-1 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoadingHistory ? 'animate-spin' : ''}`} />
             <span>{isRtl ? 'تحديث' : 'Refresh'}</span>
@@ -612,7 +612,7 @@ export const ScannerView: React.FC = () => {
                 {history.map((log) => (
                   <tr key={log.id} className="hover:bg-slate-50/60 transition-colors">
                     <td className="py-3 font-mono font-bold text-slate-800 flex items-center gap-1.5">
-                      <Ticket className="w-3.5 h-3.5 text-rose-700" />
+                      <Ticket className="w-3.5 h-3.5 text-brand-700" />
                       <span>{log.ticket_code}</span>
                     </td>
                     <td className="py-3 font-semibold text-slate-800">

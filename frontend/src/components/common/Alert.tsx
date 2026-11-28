@@ -19,15 +19,15 @@ export const Alert: React.FC<AlertProps> = ({
   const variantStyles = {
     success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
     warning: 'bg-amber-50 border-amber-200 text-amber-900',
-    error: 'bg-rose-50 border-rose-200 text-rose-900',
-    info: 'bg-indigo-50 border-indigo-200 text-indigo-900',
+    error: 'bg-brand-50 border-brand-200 text-brand-900',
+    info: 'bg-brand-50 border-brand-200 text-brand-900',
   }
 
   const iconStyles = {
     success: 'text-emerald-600',
     warning: 'text-amber-600',
-    error: 'text-rose-600',
-    info: 'text-indigo-600',
+    error: 'text-brand-600',
+    info: 'text-brand-600',
   }
 
   const icons = {

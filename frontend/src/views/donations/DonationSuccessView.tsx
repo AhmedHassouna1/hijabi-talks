@@ -76,7 +76,7 @@ export const DonationSuccessView: React.FC = () => {
             <div className="bg-slate-50 rounded-2xl border border-slate-200/80 p-5 text-start space-y-3 mb-6">
               <div className="flex justify-between items-center text-sm border-b border-slate-200/70 pb-2.5">
                 <span className="text-slate-500">{t('donations.reference')}</span>
-                <span className="font-mono font-bold text-rose-800">{donation.donation_number}</span>
+                <span className="font-mono font-bold text-brand-800">{donation.donation_number}</span>
               </div>
               <div className="flex justify-between items-center text-sm border-b border-slate-200/70 pb-2.5">
                 <span className="text-slate-500">{t('donations.amount_paid')}</span>

@@ -45,11 +45,11 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
       className="relative bg-white rounded-3xl border border-slate-200/90 shadow-md hover:shadow-lg transition-all overflow-hidden flex flex-col"
     >
 
-      <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-5 text-white flex items-center justify-between gap-3">
+      <div className="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-950 p-5 text-white flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <BrandLogo variant="horizontal-stroke" size="sm" className="h-8 sm:h-9 shrink-0" />
           <div className="min-w-0 border-s border-white/15 ps-3">
-            <div className="text-[11px] text-rose-200 font-semibold">{t('checkout.digital_tickets')}</div>
+            <div className="text-[11px] text-brand-200 font-semibold">{t('checkout.digital_tickets')}</div>
             <div className="font-bold text-sm truncate max-w-[160px] sm:max-w-[200px]">
               {ticket.event_title || 'Hijabi Talks Event'}
             </div>
@@ -75,7 +75,7 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
             <div>
               <div className="text-slate-400 text-[11px] font-semibold">{t('checkout.attendee')}</div>
               <div className="font-bold text-slate-800 text-sm flex items-center gap-1.5 mt-0.5">
-                <User className="w-3.5 h-3.5 text-rose-700" />
+                <User className="w-3.5 h-3.5 text-brand-700" />
                 <span>{ticket.attendee_name}</span>
               </div>
             </div>
@@ -84,7 +84,7 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
             {ticket.event_start_date && (
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-rose-700 shrink-0" />
+                <Calendar className="w-4 h-4 text-brand-700 shrink-0" />
                 <span>
                   {new Date(ticket.event_start_date).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US', {
                     month: 'short',
@@ -137,7 +137,7 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
           <div>
             <div className="text-[10px] text-slate-400 font-semibold">{t('checkout.ticket_code')}</div>
-            <div className="font-mono font-black text-sm text-rose-800 tracking-wider flex items-center gap-2">
+            <div className="font-mono font-black text-sm text-brand-800 tracking-wider flex items-center gap-2">
               <span>{ticket.ticket_code}</span>
               <button
                 onClick={copyCode}

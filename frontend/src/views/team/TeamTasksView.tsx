@@ -67,7 +67,7 @@ export const TeamTasksView: React.FC = () => {
 
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center font-bold">
             <CheckSquare className="w-6 h-6" />
           </div>
           <div>
@@ -128,7 +128,7 @@ export const TeamTasksView: React.FC = () => {
       <div className="space-y-3">
         {loading ? (
           <div className="bg-white rounded-3xl p-12 text-center text-slate-400 border border-slate-200/90 shadow-sm">
-            <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-rose-800" />
+            <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-brand-800" />
             <span>{t('states.loading')}</span>
           </div>
         ) : tasks.length > 0 ? (
@@ -148,7 +148,7 @@ export const TeamTasksView: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {task.event && (
-                      <span className="text-[11px] font-bold text-rose-900 bg-rose-50 px-2.5 py-1 rounded-xl">
+                      <span className="text-[11px] font-bold text-brand-900 bg-brand-50 px-2.5 py-1 rounded-xl">
                         {isRtl ? task.event.title_ar : task.event.title_en}
                       </span>
                     )}
@@ -190,13 +190,13 @@ export const TeamTasksView: React.FC = () => {
                 <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-3 text-slate-400 text-[11px]">
                     {task.due_date && (
-                      <div className={`flex items-center gap-1 font-mono ${task.is_overdue ? 'text-rose-600 font-bold' : ''}`}>
+                      <div className={`flex items-center gap-1 font-mono ${task.is_overdue ? 'text-brand-600 font-bold' : ''}`}>
                         <Calendar className="w-3.5 h-3.5" />
                         <span>
                           {new Date(task.due_date).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US')}
                         </span>
                         {task.is_overdue && (
-                          <span className="text-[9px] bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded font-bold ms-1">
+                          <span className="text-[9px] bg-brand-100 text-brand-700 px-1.5 py-0.5 rounded font-bold ms-1">
                             {t('tasks.messages.overdue_notice')}
                           </span>
                         )}

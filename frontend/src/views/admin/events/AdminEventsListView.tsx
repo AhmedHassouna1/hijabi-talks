@@ -216,7 +216,7 @@ export const AdminEventsListView: React.FC = () => {
           <Button
             size="sm"
             variant="outline"
-            className="p-1.5 h-auto rounded-lg text-rose-700 hover:bg-rose-50"
+            className="p-1.5 h-auto rounded-lg text-brand-700 hover:bg-brand-50"
             title={t('events.admin.edit_event')}
             onClick={() => handleOpenEdit(item)}
           >
@@ -226,7 +226,7 @@ export const AdminEventsListView: React.FC = () => {
           <Button
             size="sm"
             variant="outline"
-            className="p-1.5 h-auto rounded-lg text-rose-600 hover:bg-rose-50 hover:border-rose-200"
+            className="p-1.5 h-auto rounded-lg text-brand-600 hover:bg-brand-50 hover:border-brand-200"
             title="حذف الفعالية"
             onClick={() => handleDelete(item)}
           >
@@ -249,7 +249,7 @@ export const AdminEventsListView: React.FC = () => {
         <Button
           onClick={handleOpenCreate}
           variant="primary"
-          className="rounded-xl px-5 shadow-md shadow-rose-900/10"
+          className="rounded-xl px-5 shadow-md shadow-brand-900/10"
         >
           <Plus className="w-4 h-4" />
           <span>{t('events.admin.create_button')}</span>

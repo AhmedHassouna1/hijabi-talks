@@ -112,7 +112,7 @@ export const AdminTeamListView: React.FC = () => {
 
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center font-bold">
+          <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center font-bold">
             <Users className="w-6 h-6" />
           </div>
           <div>
@@ -174,11 +174,11 @@ export const AdminTeamListView: React.FC = () => {
           </div>
 
           <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
-            <div className="text-[11px] font-semibold text-rose-600 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-rose-600" />
+            <div className="text-[11px] font-semibold text-brand-600 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-brand-600" />
               <span>{t('team.kpis.total_assignments')}</span>
             </div>
-            <div className="text-xl font-bold text-rose-800 mt-1">{stats.total_event_assignments}</div>
+            <div className="text-xl font-bold text-brand-800 mt-1">{stats.total_event_assignments}</div>
           </div>
         </div>
       )}
@@ -192,7 +192,7 @@ export const AdminTeamListView: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={isRtl ? 'ابحث بالاسم أو البريد الإلكتروني أو الهاتف...' : 'Search by name, email, or phone...'}
-              className="w-full text-xs bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 ps-9 text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+              className="w-full text-xs bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 ps-9 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
             />
             <div className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-400">
               <Search className="w-4 h-4" />
@@ -223,7 +223,7 @@ export const AdminTeamListView: React.FC = () => {
               onClick={() => setSelectedDept(dept.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 selectedDept === dept.id
-                  ? 'bg-rose-900 text-white shadow-sm'
+                  ? 'bg-brand-900 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900'
               }`}
             >
@@ -235,7 +235,7 @@ export const AdminTeamListView: React.FC = () => {
 
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
         {error && (
-          <div className="p-4 bg-rose-50 border-b border-rose-100 text-xs text-rose-800 flex items-center gap-2">
+          <div className="p-4 bg-brand-50 border-b border-brand-100 text-xs text-brand-800 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -257,7 +257,7 @@ export const AdminTeamListView: React.FC = () => {
               {loading ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-400">
-                    <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-rose-800" />
+                    <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-brand-800" />
                     <span>{t('states.loading')}</span>
                   </td>
                 </tr>
@@ -271,7 +271,7 @@ export const AdminTeamListView: React.FC = () => {
 
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-rose-900 to-rose-700 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+                          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-brand-900 to-brand-700 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
                             {member.name.charAt(0)}
                           </div>
                           <div className="space-y-0.5">
@@ -321,10 +321,10 @@ export const AdminTeamListView: React.FC = () => {
                       <td className="py-3.5 px-4 text-center">
                         <button
                           onClick={() => openEventsModal(member)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-900 transition-colors text-[11px] font-bold text-slate-700"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-900 transition-colors text-[11px] font-bold text-slate-700"
                           title={isRtl ? 'إدارة فعاليات العضو' : 'Manage Member Events'}
                         >
-                          <Calendar className="w-3.5 h-3.5 text-rose-800" />
+                          <Calendar className="w-3.5 h-3.5 text-brand-800" />
                           <span>{member.assigned_events_count}</span>
                         </button>
                       </td>
@@ -344,7 +344,7 @@ export const AdminTeamListView: React.FC = () => {
                         <div className="flex items-center justify-end gap-1">
                           <button
                             onClick={() => openEventsModal(member)}
-                            className="p-1.5 text-slate-400 hover:text-rose-900 hover:bg-slate-100 rounded-lg transition-all"
+                            className="p-1.5 text-slate-400 hover:text-brand-900 hover:bg-slate-100 rounded-lg transition-all"
                             title={t('team.assign_event')}
                           >
                             <Calendar className="w-4 h-4" />
@@ -358,7 +358,7 @@ export const AdminTeamListView: React.FC = () => {
                           </button>
                           <button
                             onClick={() => handleDelete(member)}
-                            className="p-1.5 text-slate-400 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition-all"
+                            className="p-1.5 text-slate-400 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-all"
                             title={t('states.delete')}
                           >
                             <Trash2 className="w-4 h-4" />

@@ -33,7 +33,7 @@ export const Switch: React.FC<SwitchProps> = ({
         />
         <div
           className={`w-11 h-6 rounded-full transition-colors duration-200 ease-in-out ${
-            checked ? 'bg-rose-700' : 'bg-slate-200'
+            checked ? 'bg-brand-700' : 'bg-slate-200'
           }`}
         />
         <div

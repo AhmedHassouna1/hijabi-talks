@@ -6,15 +6,15 @@
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; color: #1e293b; padding: 20px; line-height: 1.6; }
         .card { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border: 1px solid #f1f5f9; }
-        .header { background: linear-gradient(135deg, #881337 0%, #4c0519 100%); color: #ffffff; padding: 32px 24px; text-align: center; }
+        .header { background: linear-gradient(135deg, #116b77 0%, #4c0519 100%); color: #ffffff; padding: 32px 24px; text-align: center; }
         .header h1 { margin: 0 0 8px; font-size: 22px; }
-        .header p { margin: 0; font-size: 13px; color: #fecdd3; }
+        .header p { margin: 0; font-size: 13px; color: #b6e5ea; }
         .body { padding: 24px; }
-        .booking-badge { background: #fdf2f8; border: 1px solid #fbcfe8; padding: 12px 16px; border-radius: 12px; margin-bottom: 20px; text-align: center; }
-        .booking-badge strong { font-family: monospace; font-size: 16px; color: #9f1239; }
+        .booking-badge { background: #f0fafa; border: 1px solid #fbcfe8; padding: 12px 16px; border-radius: 12px; margin-bottom: 20px; text-align: center; }
+        .booking-badge strong { font-family: monospace; font-size: 16px; color: #158491; }
         .event-info { margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
         .ticket-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; display: flex; justify-content: space-between; }
-        .ticket-code { font-family: monospace; font-weight: bold; color: #9f1239; }
+        .ticket-code { font-family: monospace; font-weight: bold; color: #158491; }
         .footer { padding: 16px 24px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }
     </style>
 </head>

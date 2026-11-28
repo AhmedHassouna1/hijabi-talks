@@ -139,7 +139,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
           className="relative bg-white rounded-3xl shadow-2xl border border-slate-200/90 w-full max-w-2xl overflow-hidden my-8"
         >
 
-          <div className="bg-gradient-to-r from-rose-900 via-rose-800 to-rose-950 p-6 text-white flex items-center justify-between">
+          <div className="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-950 p-6 text-white flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-amber-300">
                 <CheckSquare className="w-5 h-5" />
@@ -148,7 +148,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
                 <h3 className="text-lg font-bold">
                   {task ? t('tasks.edit_task') : t('tasks.add_task')}
                 </h3>
-                <p className="text-xs text-rose-200 mt-0.5">
+                <p className="text-xs text-brand-200 mt-0.5">
                   {t('tasks.subtitle')}
                 </p>
               </div>
@@ -163,7 +163,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
 
           <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
             {error && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-800 flex items-center gap-2">
+              <div className="p-3 bg-brand-50 border border-brand-200 rounded-2xl text-xs text-brand-800 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
@@ -179,14 +179,14 @@ export const TaskModal: React.FC<TaskModalProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Set up VIP registration gate & scanners"
-                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20 font-medium"
+                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20 font-medium"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-rose-800" />
+                  <Calendar className="w-3.5 h-3.5 text-brand-800" />
                   <span>{t('tasks.fields.event')}</span>
                 </label>
                 <Select
@@ -205,14 +205,14 @@ export const TaskModal: React.FC<TaskModalProps> = ({
 
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-rose-800" />
+                  <Clock className="w-3.5 h-3.5 text-brand-800" />
                   <span>{t('tasks.fields.due_date')}</span>
                 </label>
                 <input
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                  className="w-full text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
                 />
               </div>
             </div>
@@ -263,7 +263,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Specific instructions, checklist, equipment needed..."
-                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+                className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-brand-800/20"
               />
             </div>
 
@@ -286,13 +286,13 @@ export const TaskModal: React.FC<TaskModalProps> = ({
                         onClick={() => toggleAssignee(member.id)}
                         className={`p-2 rounded-xl text-start border transition-all flex items-center gap-2.5 ${
                           isSelected
-                            ? 'bg-rose-900 border-rose-900 text-white shadow-sm'
+                            ? 'bg-brand-900 border-brand-900 text-white shadow-sm'
                             : 'bg-white border-slate-200/80 text-slate-700 hover:border-slate-300'
                         }`}
                       >
                         <div
                           className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-[10px] shrink-0 ${
-                            isSelected ? 'bg-white/20 text-white' : 'bg-rose-50 text-rose-800'
+                            isSelected ? 'bg-white/20 text-white' : 'bg-brand-50 text-brand-800'
                           }`}
                         >
                           <User className="w-3.5 h-3.5" />
@@ -301,7 +301,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
                           <div className="text-xs font-bold truncate">{member.name}</div>
                           <div
                             className={`text-[10px] truncate ${
-                              isSelected ? 'text-rose-200' : 'text-slate-400'
+                              isSelected ? 'text-brand-200' : 'text-slate-400'
                             }`}
                           >
                             {member.profile?.job_title_ar || member.profile?.job_title_en || member.email}

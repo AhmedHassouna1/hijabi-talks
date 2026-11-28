@@ -67,8 +67,8 @@ export const AboutView: React.FC = () => {
 
   if (error || !aboutData) {
     return (
-      <div className="max-w-xl mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-rose-100 shadow-sm">
-        <div className="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-xl mx-auto my-20 p-8 text-center bg-white rounded-3xl border border-brand-100 shadow-sm">
+        <div className="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <AlertCircle className="w-7 h-7" />
         </div>
         <h3 className="text-xl font-bold text-slate-800 mb-2">
@@ -111,7 +111,7 @@ export const AboutView: React.FC = () => {
 
       <section className="bg-white rounded-3xl border border-slate-100 p-8 sm:p-12 shadow-sm space-y-6">
         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-          <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
             <Sparkles className="w-5 h-5" />
           </div>
           <h2 className="text-2xl font-bold text-slate-900">{t('cms.about.our_story')}</h2>
@@ -127,8 +127,8 @@ export const AboutView: React.FC = () => {
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-        <div className="bg-gradient-to-br from-primary-50/70 to-white rounded-3xl border border-primary-100 p-8 shadow-sm space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-primary-600 text-white flex items-center justify-center shadow-md shadow-primary-500/20">
+        <div className="bg-gradient-to-br from-brand-50/70 to-white rounded-3xl border border-brand-100 p-8 shadow-sm space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20">
             <Compass className="w-6 h-6" />
           </div>
           <h3 className="text-2xl font-bold text-slate-900">{t('cms.about.vision_title')}</h3>
@@ -140,8 +140,8 @@ export const AboutView: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-gradient-to-br from-secondary-50/70 to-white rounded-3xl border border-secondary-100 p-8 shadow-sm space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-secondary-600 text-white flex items-center justify-center shadow-md shadow-secondary-500/20">
+        <div className="bg-gradient-to-br from-lavender-50/70 to-white rounded-3xl border border-lavender-100 p-8 shadow-sm space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-lavender-600 text-white flex items-center justify-center shadow-md shadow-lavender-500/20">
             <Target className="w-6 h-6" />
           </div>
           <h3 className="text-2xl font-bold text-slate-900">{t('cms.about.mission_title')}</h3>
@@ -165,8 +165,8 @@ export const AboutView: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-primary-200 transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-brand-200 transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h4 className="font-bold text-slate-800 text-lg">{isRtl ? 'الأصالة' : 'Authenticity'}</h4>
@@ -175,8 +175,8 @@ export const AboutView: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-primary-200 transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-secondary-50 text-secondary-600 flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-brand-200 transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-lavender-50 text-lavender-600 flex items-center justify-center mx-auto">
               <TrendingUp className="w-6 h-6" />
             </div>
             <h4 className="font-bold text-slate-800 text-lg">{isRtl ? 'التمكين' : 'Empowerment'}</h4>
@@ -185,8 +185,8 @@ export const AboutView: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-primary-200 transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-brand-200 transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
               <Award className="w-6 h-6" />
             </div>
             <h4 className="font-bold text-slate-800 text-lg">{isRtl ? 'الأثر' : 'Impact'}</h4>
@@ -195,8 +195,8 @@ export const AboutView: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-primary-200 transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-secondary-50 text-secondary-600 flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-2xl border border-slate-100 p-6 text-center space-y-3 hover:border-brand-200 transition-colors">
+            <div className="w-12 h-12 rounded-xl bg-lavender-50 text-lavender-600 flex items-center justify-center mx-auto">
               <Users2 className="w-6 h-6" />
             </div>
             <h4 className="font-bold text-slate-800 text-lg">{isRtl ? 'الأخوة' : 'Sisterhood'}</h4>
