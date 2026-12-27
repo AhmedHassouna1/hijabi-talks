@@ -7,9 +7,11 @@ use App\Enums\SettingGroup;
 use App\Http\Controllers\Api\V1\BaseApiController;
 use App\Http\Requests\Cms\StoreContactMessageRequest;
 use App\Http\Resources\ContactMessageResource;
+use App\Http\Resources\HeroSlideResource;
 use App\Http\Resources\PartnerResource;
 use App\Mail\ContactMessageNotificationMail;
 use App\Models\ContactMessage;
+use App\Models\HeroSlide;
 use App\Models\Partner;
 use App\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
@@ -31,9 +33,11 @@ class CmsController extends BaseApiController
         $social = SiteSetting::getGroupValues(SettingGroup::Social, $locale);
 
         $partners = Partner::active()->ordered()->get();
+        $heroSlides = HeroSlide::active()->ordered()->get();
 
         return $this->successResponse([
             'hero' => $hero,
+            'hero_slides' => HeroSlideResource::collection($heroSlides),
             'stats' => $stats,
             'about_preview' => [
                 'tagline' => $about['tagline'] ?? null,

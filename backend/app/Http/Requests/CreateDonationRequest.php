@@ -26,7 +26,7 @@ class CreateDonationRequest extends FormRequest
                 'min:' . DonationService::MIN_AMOUNT,
                 'max:' . DonationService::MAX_AMOUNT,
             ],
-            'currency' => ['sometimes', 'string', 'size:3', 'in:USD,usd'],
+            'currency' => ['sometimes', 'string', 'size:3', 'in:CAD,cad,USD,usd'],
             'idempotency_key' => ['nullable', 'string', 'max:100'],
             'success_url' => ['nullable', 'url'],
             'cancel_url' => ['nullable', 'url'],

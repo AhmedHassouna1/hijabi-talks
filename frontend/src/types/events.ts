@@ -56,6 +56,9 @@ export interface Event {
   address_ar?: string | null
   address_en?: string | null
   google_maps_url?: string | null
+  zeffy_form_url?: string | null
+  zeffy_campaign_id?: string | null
+  currency?: string
   start_date: string
   end_date: string
   capacity: number
@@ -133,6 +136,9 @@ export interface CreateEventPayload {
   address_ar?: string
   address_en?: string
   google_maps_url?: string
+  zeffy_form_url?: string
+  zeffy_campaign_id?: string
+  currency?: string
   start_date: string
   end_date: string
   capacity: number

@@ -13,6 +13,19 @@ export interface SiteSetting {
   updated_at?: string
 }
 
+export interface HeroSlide {
+  id: number
+  image_url: string
+  raw_image_url?: string
+  caption?: string | null
+  caption_ar?: string | null
+  caption_en?: string | null
+  display_order: number
+  is_active: boolean
+  created_at?: string
+  updated_at?: string
+}
+
 export interface Partner {
   id: number
   name: string
@@ -46,6 +59,7 @@ export interface ContactMessage {
 
 export interface HomeCmsData {
   hero: Record<string, string>
+  hero_slides: HeroSlide[]
   stats: Record<string, string>
   about_preview: {
     tagline: string | null

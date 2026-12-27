@@ -11,7 +11,7 @@ return new class extends Migration
     {
         Schema::create('event_schedules', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('event_id')->constrained('events')->cascadeOnDelete()->index();
+            $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->integer('day_number')->default(1);
             $table->string('start_time');
             $table->string('end_time');

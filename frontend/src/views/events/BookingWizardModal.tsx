@@ -116,7 +116,7 @@ export const BookingWizardModal: React.FC<BookingWizardModalProps> = ({
           customer_email: customerEmail.trim(),
           customer_phone: customerPhone.trim() || undefined,
           notes: notes.trim() || undefined,
-          currency: 'USD',
+          currency: 'CAD',
           items,
         },
         language

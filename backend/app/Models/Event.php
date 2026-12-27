@@ -30,9 +30,12 @@ class Event extends Model
         'address_ar',
         'address_en',
         'google_maps_url',
+        'zeffy_form_url',
+        'zeffy_campaign_id',
         'start_date',
         'end_date',
         'capacity',
+        'currency',
         'is_featured',
         'status',
         'created_by',
@@ -171,5 +174,14 @@ class Event extends Model
     public function tasks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Task::class);
+    }
+
+    /**
+     * Determine whether the event has already ended or been marked completed.
+     */
+    public function hasEnded(): bool
+    {
+        return $this->status === EventStatus::Completed
+            || ($this->end_date !== null && $this->end_date->isPast());
     }
 }

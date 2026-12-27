@@ -97,6 +97,13 @@ export const AdminBookingsListView: React.FC = () => {
     setTimeout(() => setCopied(false), 2000)
   }
 
+  const isBookingEventEnded = (item: Booking): boolean => {
+    return Boolean(
+      item.event?.status === 'completed' ||
+      (item.event?.end_date && new Date(item.event.end_date).getTime() < Date.now())
+    )
+  }
+
   const getStatusBadge = (status: string, label: string) => {
     switch (status) {
       case 'confirmed':
@@ -135,8 +142,15 @@ export const AdminBookingsListView: React.FC = () => {
       key: 'event',
       header: t('events.bookings.event'),
       render: (item: Booking) => (
-        <div className="text-xs font-semibold text-slate-800 line-clamp-1 max-w-[200px]">
-          {item.event?.title || `Event #${item.event_id}`}
+        <div className="flex flex-col items-start gap-1 max-w-[220px]">
+          <div className="text-xs font-semibold text-slate-800 line-clamp-1">
+            {item.event?.title || `Event #${item.event_id}`}
+          </div>
+          {isBookingEventEnded(item) && (
+            <Badge variant="neutral" className="text-[10px] px-1.5 py-0.5">
+              {t('events.bookings.event_ended_badge')}
+            </Badge>
+          )}
         </div>
       ),
     },
@@ -408,8 +422,15 @@ export const AdminBookingsListView: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
                 <div>
                   <div className="text-slate-400 text-xs">{t('events.bookings.event')}</div>
-                  <div className="font-bold text-slate-800 text-sm mt-0.5">
-                    {selectedBooking.event?.title || `Event #${selectedBooking.event_id}`}
+                  <div className="flex flex-wrap items-center gap-2 mt-0.5">
+                    <span className="font-bold text-slate-800 text-sm">
+                      {selectedBooking.event?.title || `Event #${selectedBooking.event_id}`}
+                    </span>
+                    {isBookingEventEnded(selectedBooking) && (
+                      <Badge variant="neutral" className="text-[10px] px-2 py-0.5">
+                        {t('events.bookings.event_ended_badge')}
+                      </Badge>
+                    )}
                   </div>
                 </div>
 

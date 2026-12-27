@@ -27,6 +27,7 @@ class AdminPaymentController extends BaseApiController
             $query->where(function ($q) use ($search) {
                 $q->where('stripe_session_id', 'like', $search)
                     ->orWhere('stripe_payment_intent_id', 'like', $search)
+                    ->orWhere('external_transaction_id', 'like', $search)
                     ->orWhereHas('booking', function ($b) use ($search) {
                         $b->where('booking_number', 'like', $search)
                             ->orWhere('customer_name', 'like', $search)
@@ -80,9 +81,13 @@ class AdminPaymentController extends BaseApiController
             $ticketService->cancelTicketsForBooking($payment->booking, TicketStatus::REFUNDED);
         }
 
+        $message = ($payment->provider === 'zeffy' || $payment->payment_method === 'zeffy')
+            ? 'Tickets cancelled and payment marked as refunded. Note: Please process the financial refund directly in your Zeffy dashboard.'
+            : 'Payment refunded and tickets cancelled successfully';
+
         return $this->successResponse(
             new PaymentResource($payment->fresh(['booking.event'])),
-            'Payment refunded and tickets cancelled successfully'
+            $message
         );
     }
 }

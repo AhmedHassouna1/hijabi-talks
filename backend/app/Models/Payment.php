@@ -14,8 +14,10 @@ class Payment extends Model
     protected $fillable = [
         'booking_id',
         'payment_method',
+        'provider',
         'stripe_session_id',
         'stripe_payment_intent_id',
+        'external_transaction_id',
         'amount',
         'currency',
         'status',

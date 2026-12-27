@@ -29,9 +29,12 @@ class UpdateEventRequest extends BaseFormRequest
             'address_ar' => ['nullable', 'string', 'max:255'],
             'address_en' => ['nullable', 'string', 'max:255'],
             'google_maps_url' => ['nullable', 'url', 'max:500'],
+            'zeffy_form_url' => ['nullable', 'url', 'max:500'],
+            'zeffy_campaign_id' => ['nullable', 'string', 'max:150'],
             'start_date' => ['sometimes', 'required', 'date'],
             'end_date' => ['sometimes', 'required', 'date', 'after_or_equal:start_date'],
             'capacity' => ['sometimes', 'required', 'integer', 'min:1'],
+            'currency' => ['nullable', 'string', 'size:3', 'in:CAD,cad,USD,usd'],
             'is_featured' => ['nullable', 'boolean'],
             'status' => ['nullable', Rule::in(EventStatus::values())],
         ];

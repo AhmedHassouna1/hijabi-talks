@@ -5,6 +5,7 @@ import type {
   AboutCmsData,
   ContactInfoData,
   ContactFormPayload,
+  HeroSlide,
   Partner,
   ContactMessage,
   AdminCmsSettingsResponse,
@@ -48,6 +49,55 @@ export const cmsService = {
   async updateAdminSettings(settings: Record<string, any> | Array<{ key: string; value: any }>): Promise<SiteSetting[]> {
     const response = await apiClient.put<ApiResponse<SiteSetting[]>>('/admin/cms/settings', { settings })
     return response.data.data
+  },
+
+  async getAdminHeroSlides(): Promise<HeroSlide[]> {
+    const response = await apiClient.get<ApiResponse<HeroSlide[]>>('/admin/cms/hero-slides')
+    return response.data.data
+  },
+
+  async uploadHeroSlideImage(file: File): Promise<string> {
+    const formData = new FormData()
+    formData.append('file', file)
+    const response = await apiClient.post<ApiResponse<{ url: string; path: string }>>(
+      '/admin/cms/hero-slides/upload',
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      }
+    )
+    return response.data.data.url
+  },
+
+  async createHeroSlide(data: {
+    image_url: string
+    caption_ar?: string | null
+    caption_en?: string | null
+    display_order?: number
+    is_active?: boolean
+  }): Promise<HeroSlide> {
+    const response = await apiClient.post<ApiResponse<HeroSlide>>('/admin/cms/hero-slides', data)
+    return response.data.data
+  },
+
+  async updateHeroSlide(
+    id: number,
+    data: Partial<{
+      image_url: string
+      caption_ar: string | null
+      caption_en: string | null
+      display_order: number
+      is_active: boolean
+    }>
+  ): Promise<HeroSlide> {
+    const response = await apiClient.put<ApiResponse<HeroSlide>>(`/admin/cms/hero-slides/${id}`, data)
+    return response.data.data
+  },
+
+  async deleteHeroSlide(id: number): Promise<void> {
+    await apiClient.delete(`/admin/cms/hero-slides/${id}`)
   },
 
   async getAdminPartners(): Promise<Partner[]> {

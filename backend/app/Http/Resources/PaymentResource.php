@@ -24,6 +24,8 @@ class PaymentResource extends JsonResource
             'status_label' => $this->status->label($isAr ? 'ar' : 'en'),
             'status_color' => $this->status->color(),
             'payment_method' => $this->payment_method,
+            'provider' => $this->provider ?: $this->payment_method,
+            'external_transaction_id' => $this->external_transaction_id,
             'stripe_session_id' => $this->stripe_session_id,
             'stripe_payment_intent_id' => $this->stripe_payment_intent_id,
             'created_at' => $this->created_at?->toISOString(),

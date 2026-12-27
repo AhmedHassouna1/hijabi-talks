@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\ContactMessageStatus;
 use App\Enums\SettingGroup;
 use App\Models\ContactMessage;
+use App\Models\HeroSlide;
 use App\Models\Partner;
 use App\Models\SiteSetting;
 use Illuminate\Database\Seeder;
@@ -16,6 +17,34 @@ class CmsSeeder extends Seeder
     {
 
         $settings = [
+
+            [
+                'group' => SettingGroup::General->value,
+                'key' => 'payment_provider',
+                'type' => 'text',
+                'value' => [
+                    'ar' => 'zeffy',
+                    'en' => 'zeffy',
+                ],
+            ],
+            [
+                'group' => SettingGroup::General->value,
+                'key' => 'default_currency',
+                'type' => 'text',
+                'value' => [
+                    'ar' => 'CAD',
+                    'en' => 'CAD',
+                ],
+            ],
+            [
+                'group' => SettingGroup::General->value,
+                'key' => 'zeffy_donation_form_url',
+                'type' => 'text',
+                'value' => [
+                    'ar' => '',
+                    'en' => '',
+                ],
+            ],
 
             [
                 'group' => SettingGroup::Hero->value,
@@ -95,8 +124,8 @@ class CmsSeeder extends Seeder
                 'key' => 'events_count',
                 'type' => 'text',
                 'value' => [
-                    'ar' => '+35 فعالية ملهمة',
-                    'en' => '+35 Inspiring Events',
+                    'ar' => '+35',
+                    'en' => '+35',
                 ],
             ],
             [
@@ -104,8 +133,8 @@ class CmsSeeder extends Seeder
                 'key' => 'attendees_count',
                 'type' => 'text',
                 'value' => [
-                    'ar' => '+12,000 حاضرة',
-                    'en' => '+12,000 Attendees',
+                    'ar' => '+12,000',
+                    'en' => '+12,000',
                 ],
             ],
             [
@@ -113,8 +142,8 @@ class CmsSeeder extends Seeder
                 'key' => 'satisfaction_rate',
                 'type' => 'text',
                 'value' => [
-                    'ar' => '98% نسبة الرضا',
-                    'en' => '98% Satisfaction Rate',
+                    'ar' => '98%',
+                    'en' => '98%',
                 ],
             ],
             [
@@ -122,8 +151,8 @@ class CmsSeeder extends Seeder
                 'key' => 'volunteers_count',
                 'type' => 'text',
                 'value' => [
-                    'ar' => '+250 متطوعة وقائدة',
-                    'en' => '+250 Volunteers & Leaders',
+                    'ar' => '+250',
+                    'en' => '+250',
                 ],
             ],
 
@@ -261,6 +290,37 @@ class CmsSeeder extends Seeder
             SiteSetting::updateOrCreate(
                 ['key' => $item['key']],
                 $item
+            );
+        }
+
+        $heroSlides = [
+            [
+                'image_url' => '/images/hero/hijabi-hero-1.jpg',
+                'caption_ar' => 'حوارات ملهمة ومنصات قيادية للمرأة المسلمة',
+                'caption_en' => 'Inspiring talks and leadership stages for Muslim women',
+                'display_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'image_url' => '/images/hero/hijabi-hero-2.jpg',
+                'caption_ar' => 'ورش عمل تفاعلية ومساحات تعاون وإبداع نسائي',
+                'caption_en' => 'Interactive workshops and collaborative creative spaces',
+                'display_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'image_url' => '/images/hero/hijabi-hero-3.jpg',
+                'caption_ar' => 'هوية أصيلة وحضور واثق يصنع الأثر في المجتمع',
+                'caption_en' => 'Authentic identity and confident presence shaping community impact',
+                'display_order' => 3,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($heroSlides as $slide) {
+            HeroSlide::updateOrCreate(
+                ['image_url' => $slide['image_url']],
+                $slide
             );
         }
 

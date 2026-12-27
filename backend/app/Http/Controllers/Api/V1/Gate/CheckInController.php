@@ -58,6 +58,11 @@ class CheckInController extends BaseApiController
                 422,
                 ['ticket' => new TicketResource($result['ticket'])]
             ),
+            'event_ended' => $this->errorResponse(
+                $result['message'],
+                422,
+                ['ticket' => new TicketResource($result['ticket'])]
+            ),
             'hash_mismatch' => $this->errorResponse(
                 $result['message'],
                 422,

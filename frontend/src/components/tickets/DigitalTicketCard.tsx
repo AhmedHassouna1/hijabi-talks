@@ -7,6 +7,7 @@ import {
   Copy,
   Check,
   CheckCircle2,
+  Clock,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
@@ -32,6 +33,11 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
 
   const isUsed = ticket.status === 'used'
   const isCancelled = ticket.status === 'cancelled' || ticket.status === 'refunded'
+  const isEventEnded = Boolean(
+    ticket.is_event_ended ||
+    (ticket.event_end_date && new Date(ticket.event_end_date).getTime() < Date.now())
+  )
+  const isExpiredUnchecked = !isUsed && !isCancelled && isEventEnded
 
   const qrData = ticket.qr_payload || JSON.stringify({
     code: ticket.ticket_code,
@@ -57,10 +63,10 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
         </div>
 
         <Badge
-          variant={isUsed ? 'info' : isCancelled ? 'error' : 'success'}
+          variant={isUsed ? 'info' : isCancelled ? 'error' : isExpiredUnchecked ? 'neutral' : 'success'}
           className="font-bold text-[11px] px-3 py-1"
         >
-          {ticket.status_label}
+          {isExpiredUnchecked ? t('checkout.event_ended') : ticket.status_label}
         </Badge>
       </div>
 
@@ -127,9 +133,17 @@ export const DigitalTicketCard: React.FC<DigitalTicketCardProps> = ({ ticket }) 
                   )}
                 </div>
               )}
+              {isExpiredUnchecked && (
+                <div className="absolute inset-0 bg-slate-900/75 backdrop-blur-[2px] rounded-2xl flex flex-col items-center justify-center text-white p-2 text-center">
+                  <Clock className="w-8 h-8 text-amber-300 mb-1" />
+                  <span className="font-black text-xs uppercase tracking-wider text-amber-200">
+                    {t('checkout.event_ended')}
+                  </span>
+                </div>
+              )}
             </div>
             <p className="text-[11px] text-slate-500 font-medium text-center mt-2.5 max-w-[240px]">
-              {t('checkout.gate_entry_notice')}
+              {isExpiredUnchecked ? t('checkout.event_ended_notice') : t('checkout.gate_entry_notice')}
             </p>
           </div>
         </div>

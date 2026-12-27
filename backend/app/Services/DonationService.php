@@ -15,13 +15,18 @@ class DonationService
     public const PRESET_AMOUNTS = [10, 25, 50, 100, 250];
     public const MIN_AMOUNT = 1.00;
     public const MAX_AMOUNT = 50000.00;
-    public const DEFAULT_CURRENCY = 'USD';
+    public const DEFAULT_CURRENCY = 'CAD';
 
     public function getPublicConfig(): array
     {
+        $zeffyService = app(ZeffyService::class);
+
         return [
             'enabled' => true,
-            'currency' => self::DEFAULT_CURRENCY,
+            'provider' => $zeffyService->getPaymentProvider(),
+            'receipt_provider' => 'zeffy',
+            'zeffy_donation_form_url' => $zeffyService->getDonationFormUrl(),
+            'currency' => $zeffyService->getDefaultCurrency(),
             'min_amount' => self::MIN_AMOUNT,
             'max_amount' => self::MAX_AMOUNT,
             'preset_amounts' => self::PRESET_AMOUNTS,
@@ -54,6 +59,8 @@ class DonationService
                 'amount' => round((float) $data['amount'], 2),
                 'currency' => strtoupper((string) ($data['currency'] ?? self::DEFAULT_CURRENCY)),
                 'payment_method' => 'stripe',
+                'provider' => 'stripe',
+                'receipt_provider' => 'platform',
                 'status' => DonationStatus::PENDING,
                 'idempotency_key' => $idempotencyKey,
             ]);
@@ -100,7 +107,7 @@ class DonationService
             return $locked->fresh();
         });
 
-        if ($completed->receipt_sent_at === null) {
+        if ($completed->receipt_sent_at === null && $completed->payment_method !== 'zeffy' && $completed->receipt_provider !== 'zeffy') {
             $this->dispatchReceiptEmail($completed);
         }
 

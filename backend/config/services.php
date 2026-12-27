@@ -41,4 +41,12 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET', 'whsec_sample_secret_12345'),
     ],
 
+    'zeffy' => [
+        'api_key' => env('ZEFFY_API_KEY', ''),
+        'webhook_secret' => env('ZEFFY_WEBHOOK_SECRET', ''),
+        'donation_form_url' => env('ZEFFY_DONATION_FORM_URL', ''),
+        'default_currency' => env('DEFAULT_CURRENCY', 'CAD'),
+        'api_base_url' => env('ZEFFY_API_BASE_URL', 'https://api.zeffy.com/v1'),
+    ],
+
 ];

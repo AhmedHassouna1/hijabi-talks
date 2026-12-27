@@ -39,6 +39,8 @@ class TicketResource extends JsonResource
             'event_title_ar' => $event?->title_ar,
             'event_title_en' => $event?->title_en,
             'event_start_date' => $event?->start_date?->toISOString(),
+            'event_end_date' => $event?->end_date?->toISOString(),
+            'is_event_ended' => $event ? $event->hasEnded() : false,
             'location_name' => $event ? ($isAr ? $event->location_name_ar : $event->location_name_en) : null,
             'used_at' => $this->used_at?->toISOString(),
             'checked_in_by' => $this->checkedInBy?->name,

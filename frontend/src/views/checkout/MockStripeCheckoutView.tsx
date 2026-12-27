@@ -55,11 +55,11 @@ function formatCurrency(amount: number, currency: string, language: string): str
   try {
     return new Intl.NumberFormat(language === 'ar' ? 'ar-SA' : 'en-US', {
       style: 'currency',
-      currency: currency || 'USD',
+      currency: currency || 'CAD',
       minimumFractionDigits: 2,
     }).format(amount)
   } catch {
-    return `${currency || 'USD'} ${Number(amount).toFixed(2)}`
+    return `${currency || 'CAD'} ${Number(amount).toFixed(2)}`
   }
 }
 
@@ -574,8 +574,8 @@ export const MockStripeCheckoutView: React.FC = () => {
             <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-400 flex-wrap">
               <span className="inline-flex items-center gap-1">
                 {t('mock_checkout.powered_by')}
-                <strong className="font-extrabold text-[#635bff] tracking-tight text-xs">
-                  stripe
+                <strong className="font-extrabold text-emerald-700 tracking-tight text-xs">
+                  Zeffy
                 </strong>
               </span>
               <span className="inline-flex items-center gap-1">

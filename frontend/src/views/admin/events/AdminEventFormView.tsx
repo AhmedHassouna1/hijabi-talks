@@ -76,6 +76,8 @@ export const AdminEventFormView: React.FC = () => {
     address_ar: '',
     address_en: '',
     google_maps_url: '',
+    zeffy_form_url: '',
+    zeffy_campaign_id: '',
     start_date: '',
     end_date: '',
     capacity: 150,
@@ -135,6 +137,8 @@ export const AdminEventFormView: React.FC = () => {
         address_ar: event.address_ar || '',
         address_en: event.address_en || '',
         google_maps_url: event.google_maps_url || '',
+        zeffy_form_url: event.zeffy_form_url || '',
+        zeffy_campaign_id: event.zeffy_campaign_id || '',
         start_date: formatForInput(event.start_date),
         end_date: formatForInput(event.end_date),
         capacity: event.capacity,
@@ -512,6 +516,23 @@ export const AdminEventFormView: React.FC = () => {
             value={formData.google_maps_url || ''}
             onChange={(e) => setFormData({ ...formData, google_maps_url: e.target.value })}
             placeholder="https://maps.google.com/..."
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <Input
+            label={t('zeffy.event_form_url_label')}
+            dir="ltr"
+            value={formData.zeffy_form_url || ''}
+            onChange={(e) => setFormData({ ...formData, zeffy_form_url: e.target.value })}
+            placeholder={t('zeffy.event_form_url_placeholder')}
+          />
+          <Input
+            label={t('zeffy.event_campaign_id_label')}
+            dir="ltr"
+            value={formData.zeffy_campaign_id || ''}
+            onChange={(e) => setFormData({ ...formData, zeffy_campaign_id: e.target.value })}
+            placeholder={t('zeffy.event_campaign_id_placeholder')}
           />
         </div>
       </div>

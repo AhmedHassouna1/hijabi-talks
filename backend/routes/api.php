@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\V1\Public\DonationController;
 use App\Http\Controllers\Api\V1\Public\EventController;
 use App\Http\Controllers\Api\V1\Public\RecruitmentController;
 use App\Http\Controllers\Api\V1\Public\StripeWebhookController;
+use App\Http\Controllers\Api\V1\Public\ZeffyWebhookController;
 use App\Http\Controllers\Api\V1\System\UiConfigController;
 use App\Http\Controllers\Api\V1\Team\TeamTaskController;
 use App\Http\Controllers\Api\V1\Team\TeamWorkspaceController;
@@ -60,6 +61,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/tickets/{ticketCode}', [CheckoutController::class, 'ticket']);
 
     Route::post('/webhooks/stripe', [StripeWebhookController::class, 'handle']);
+    Route::post('/webhooks/zeffy', [ZeffyWebhookController::class, 'handle']);
 
     Route::prefix('donations')->group(function () {
         Route::get('/config', [DonationController::class, 'config']);
@@ -100,6 +102,12 @@ Route::prefix('v1')->group(function () {
         Route::middleware('role:admin')->prefix('admin/cms')->group(function () {
             Route::get('/settings', [AdminCmsController::class, 'getSettings']);
             Route::put('/settings', [AdminCmsController::class, 'updateSettings']);
+
+            Route::get('/hero-slides', [AdminCmsController::class, 'getHeroSlides']);
+            Route::post('/hero-slides/upload', [AdminCmsController::class, 'uploadHeroSlide']);
+            Route::post('/hero-slides', [AdminCmsController::class, 'storeHeroSlide']);
+            Route::put('/hero-slides/{heroSlide}', [AdminCmsController::class, 'updateHeroSlide']);
+            Route::delete('/hero-slides/{heroSlide}', [AdminCmsController::class, 'deleteHeroSlide']);
 
             Route::get('/partners', [AdminCmsController::class, 'getPartners']);
             Route::post('/partners', [AdminCmsController::class, 'storePartner']);
@@ -150,6 +158,8 @@ Route::prefix('v1')->group(function () {
             Route::get('/{payment}', [AdminPaymentController::class, 'show']);
             Route::post('/{payment}/refund', [AdminPaymentController::class, 'refund']);
         });
+
+        Route::middleware('role:admin')->post('/admin/zeffy/simulate', [ZeffyWebhookController::class, 'simulate']);
 
         Route::middleware('role:admin')->prefix('admin/donations')->group(function () {
             Route::get('/', [AdminDonationController::class, 'index']);

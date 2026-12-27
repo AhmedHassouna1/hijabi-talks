@@ -98,6 +98,24 @@ class CheckInService
                 ];
             }
 
+            if ($event && $event->hasEnded()) {
+                TicketCheckin::create([
+                    'ticket_id' => $ticket->id,
+                    'event_id' => $event->id,
+                    'scanned_by' => $scannedBy?->id,
+                    'status' => 'event_ended',
+                    'scanned_at' => now(),
+                    'notes' => 'Event has already ended at: ' . ($event->end_date?->toISOString() ?? 'completed'),
+                ]);
+
+                return [
+                    'status' => 'event_ended',
+                    'success' => false,
+                    'message' => 'This event has already ended. Ticket entry is no longer valid.',
+                    'ticket' => $ticket,
+                ];
+            }
+
             if ($securityHash && $ticket->security_hash !== $securityHash) {
                 if ($eventRecordId) {
                     TicketCheckin::create([

@@ -25,7 +25,7 @@ class DonationSystemTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.enabled', true)
-            ->assertJsonPath('data.currency', 'USD')
+            ->assertJsonPath('data.currency', 'CAD')
             ->assertJsonStructure([
                 'data' => ['enabled', 'currency', 'min_amount', 'max_amount', 'preset_amounts'],
             ]);

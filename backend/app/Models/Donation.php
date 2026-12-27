@@ -21,12 +21,15 @@ class Donation extends Model
         'amount',
         'currency',
         'payment_method',
+        'provider',
         'status',
         'stripe_session_id',
         'stripe_payment_intent_id',
+        'external_transaction_id',
         'idempotency_key',
         'payload',
         'receipt_sent_at',
+        'receipt_provider',
         'completed_at',
     ];
 

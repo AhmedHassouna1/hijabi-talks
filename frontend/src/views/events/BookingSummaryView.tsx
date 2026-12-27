@@ -23,6 +23,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { Button } from '../../components/common/Button'
 import { Badge } from '../../components/common/Badge'
 import { Skeleton } from '../../components/common/Skeleton'
+import { ZeffyEmbedFrame } from '../../components/common/ZeffyEmbedFrame'
 import { bookingsService } from '../../api/bookings'
 import { checkoutService } from '../../api/checkout'
 import type { Booking } from '../../types/bookings'
@@ -296,6 +297,17 @@ export const BookingSummaryView: React.FC = () => {
           </div>
 
           {isPending && (
+            booking.total_amount > 0 && booking.event?.zeffy_form_url ? (
+              <div className="space-y-4">
+                <ZeffyEmbedFrame
+                  formUrl={booking.event.zeffy_form_url}
+                  title={booking.event.title}
+                />
+                <p className="text-xs text-slate-500 text-center">
+                  {t('zeffy.tickets_sync_note')}
+                </p>
+              </div>
+            ) : (
             <div className="p-6 rounded-3xl bg-gradient-to-r from-brand-900 to-brand-950 text-white space-y-4 shadow-xl">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
@@ -325,6 +337,7 @@ export const BookingSummaryView: React.FC = () => {
                 <span>{checkingOut ? t('checkout.processing') : t('checkout.pay_now')}</span>
               </Button>
             </div>
+            )
           )}
 
           {isConfirmed && (

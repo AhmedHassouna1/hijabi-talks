@@ -299,4 +299,59 @@ class TicketCheckInTest extends TestCase
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.ticket_code', $this->validTicket->ticket_code);
     }
+
+    public function test_checkin_is_rejected_with_422_when_event_has_ended(): void
+    {
+        $this->event->update([
+            'start_date' => now()->subDays(2),
+            'end_date' => now()->subHour(),
+        ]);
+
+        $response = $this->actingAs($this->teamMember, 'sanctum')
+            ->postJson('/api/v1/checkin/verify', [
+                'ticket_code' => $this->validTicket->ticket_code,
+                'security_hash' => $this->validTicket->security_hash,
+                'event_id' => $this->event->id,
+            ]);
+
+        $response->assertStatus(422)
+            ->assertJsonPath('success', false)
+            ->assertJsonPath('errors.ticket.is_event_ended', true);
+
+        $this->assertDatabaseHas('tickets', [
+            'id' => $this->validTicket->id,
+            'status' => TicketStatus::VALID->value,
+        ]);
+
+        $this->assertDatabaseHas('ticket_checkins', [
+            'ticket_id' => $this->validTicket->id,
+            'event_id' => $this->event->id,
+            'scanned_by' => $this->teamMember->id,
+            'status' => 'event_ended',
+        ]);
+    }
+
+    public function test_admin_booking_remains_confirmed_and_sales_preserved_after_event_ends(): void
+    {
+        $this->event->update([
+            'start_date' => now()->subDays(3),
+            'end_date' => now()->subDay(),
+        ]);
+
+        $listResponse = $this->actingAs($this->admin, 'sanctum')
+            ->getJson('/api/v1/admin/bookings');
+
+        $listResponse->assertStatus(200)
+            ->assertJsonPath('data.stats.confirmed', 1)
+            ->assertJsonPath('data.bookings.0.status', BookingStatus::CONFIRMED->value);
+
+        $this->assertEquals(150.0, (float) $listResponse->json('data.stats.total_sales'));
+
+        $detailResponse = $this->actingAs($this->admin, 'sanctum')
+            ->getJson("/api/v1/admin/bookings/{$this->booking->id}");
+
+        $detailResponse->assertStatus(200)
+            ->assertJsonPath('data.status', BookingStatus::CONFIRMED->value)
+            ->assertJsonPath('data.tickets.0.is_event_ended', true);
+    }
 }

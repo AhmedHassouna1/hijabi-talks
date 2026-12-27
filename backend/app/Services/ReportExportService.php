@@ -48,7 +48,7 @@ class ReportExportService
             'Checked In',
             'Occupancy (%)',
             'Attendance (%)',
-            'Revenue (USD)',
+            'Revenue (CAD)',
             'Tasks Completed',
             'Tasks Total',
         ]);

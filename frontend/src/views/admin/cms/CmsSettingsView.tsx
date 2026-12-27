@@ -16,6 +16,7 @@ import { Tabs } from '../../../components/common/Tabs'
 import { Skeleton } from '../../../components/common/Skeleton'
 import { cmsService } from '../../../api/cms'
 import type { AdminCmsSettingsResponse, SiteSetting } from '../../../types/cms'
+import { HeroSlidesManager } from './HeroSlidesManager'
 
 export const CmsSettingsView: React.FC = () => {
   const { t } = useLanguage()
@@ -192,6 +193,8 @@ export const CmsSettingsView: React.FC = () => {
                 onChange={(e) => handleTextChange('hero_cta_secondary_text', 'en', e.target.value)}
               />
             </div>
+
+            <HeroSlidesManager />
           </div>
         )}
 

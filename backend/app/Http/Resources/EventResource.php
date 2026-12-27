@@ -39,9 +39,12 @@ class EventResource extends JsonResource
             'address_ar' => $this->address_ar,
             'address_en' => $this->address_en,
             'google_maps_url' => $this->google_maps_url,
+            'zeffy_form_url' => $this->zeffy_form_url,
+            'zeffy_campaign_id' => $this->zeffy_campaign_id,
             'start_date' => $this->start_date?->toIso8601String(),
             'end_date' => $this->end_date?->toIso8601String(),
             'capacity' => $this->capacity,
+            'currency' => $this->currency ?: 'CAD',
             'is_featured' => $this->is_featured,
             'status' => $this->status instanceof EventStatus ? $this->status->value : $this->status,
             'status_label' => [

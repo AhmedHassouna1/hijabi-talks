@@ -2,6 +2,9 @@ export type DonationStatus = 'pending' | 'completed' | 'failed' | 'refunded'
 
 export interface DonationConfig {
   enabled: boolean
+  provider?: string
+  receipt_provider?: string
+  zeffy_donation_form_url?: string | null
   currency: string
   min_amount: number
   max_amount: number
@@ -19,6 +22,9 @@ export interface Donation {
   amount: number
   currency: string
   payment_method: string
+  provider?: string
+  external_transaction_id?: string | null
+  receipt_provider?: string
   status: DonationStatus
   status_label_ar?: string
   status_label_en?: string

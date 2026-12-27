@@ -18,6 +18,8 @@ class DonationResource extends JsonResource
             'amount' => (float) $this->amount,
             'currency' => $this->currency,
             'payment_method' => $this->payment_method,
+            'provider' => $this->provider ?: $this->payment_method,
+            'receipt_provider' => $this->receipt_provider ?: 'zeffy',
             'status' => $this->status?->value ?? $this->status,
             'status_label_ar' => $this->status?->label('ar'),
             'status_label_en' => $this->status?->label('en'),

@@ -21,6 +21,8 @@ export interface DigitalTicket {
   event_title_ar?: string
   event_title_en?: string
   event_start_date?: string
+  event_end_date?: string | null
+  is_event_ended?: boolean
   location_name?: string
   used_at?: string
   checked_in_by?: string

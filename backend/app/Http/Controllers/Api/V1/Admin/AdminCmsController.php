@@ -5,19 +5,25 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Enums\ContactMessageStatus;
 use App\Enums\SettingGroup;
 use App\Http\Controllers\Api\V1\BaseApiController;
+use App\Http\Requests\Cms\StoreHeroSlideRequest;
 use App\Http\Requests\Cms\StorePartnerRequest;
 use App\Http\Requests\Cms\UpdateContactMessageStatusRequest;
+use App\Http\Requests\Cms\UpdateHeroSlideRequest;
 use App\Http\Requests\Cms\UpdatePartnerRequest;
 use App\Http\Requests\Cms\UpdateSiteSettingsRequest;
+use App\Http\Requests\Cms\UploadHeroSlideRequest;
 use App\Http\Resources\ContactMessageResource;
+use App\Http\Resources\HeroSlideResource;
 use App\Http\Resources\PartnerResource;
 use App\Http\Resources\SiteSettingResource;
 use App\Models\ContactMessage;
+use App\Models\HeroSlide;
 use App\Models\Partner;
 use App\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class AdminCmsController extends BaseApiController
 {
@@ -176,6 +182,72 @@ class AdminCmsController extends BaseApiController
         return $this->successResponse(
             null,
             'تم حذف الرسالة بنجاح / Message deleted successfully'
+        );
+    }
+
+    public function getHeroSlides(Request $request): JsonResponse
+    {
+        $slides = HeroSlide::ordered()->get();
+
+        return $this->successResponse(
+            HeroSlideResource::collection($slides),
+            'Hero slides retrieved successfully'
+        );
+    }
+
+    public function uploadHeroSlide(UploadHeroSlideRequest $request): JsonResponse
+    {
+        $path = Storage::disk('public')->putFile('cms/hero', $request->file('file'));
+        $url = url('storage/' . $path);
+
+        return $this->successResponse([
+            'url' => $url,
+            'path' => $path,
+        ], 'تم رفع صورة الواجهة بنجاح / Hero image uploaded successfully', 201);
+    }
+
+    public function storeHeroSlide(StoreHeroSlideRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+        $validated['display_order'] = $validated['display_order'] ?? ((HeroSlide::max('display_order') ?? 0) + 1);
+        $validated['is_active'] = $validated['is_active'] ?? true;
+
+        $slide = HeroSlide::create($validated);
+
+        return $this->successResponse(
+            new HeroSlideResource($slide),
+            'تمت إضافة صورة الواجهة بنجاح / Hero slide created successfully',
+            201
+        );
+    }
+
+    public function updateHeroSlide(UpdateHeroSlideRequest $request, HeroSlide $heroSlide): JsonResponse
+    {
+        $heroSlide->update($request->validated());
+
+        return $this->successResponse(
+            new HeroSlideResource($heroSlide),
+            'تم تحديث صورة الواجهة بنجاح / Hero slide updated successfully'
+        );
+    }
+
+    public function deleteHeroSlide(HeroSlide $heroSlide): JsonResponse
+    {
+        $rawUrl = $heroSlide->image_url;
+        $storagePrefix = url('storage') . '/';
+
+        if (str_starts_with($rawUrl, $storagePrefix)) {
+            $relativePath = substr($rawUrl, strlen($storagePrefix));
+            if (str_starts_with($relativePath, 'cms/hero/')) {
+                Storage::disk('public')->delete($relativePath);
+            }
+        }
+
+        $heroSlide->delete();
+
+        return $this->successResponse(
+            null,
+            'تم حذف صورة الواجهة بنجاح / Hero slide deleted successfully'
         );
     }
 }

@@ -117,6 +117,10 @@ export const MyTicketsView: React.FC = () => {
               : booking.booking_number
 
             const isPending = booking.status === 'pending' && !booking.is_expired
+            const isEventEnded = Boolean(
+              booking.event?.status === 'completed' ||
+              (booking.event?.end_date && new Date(booking.event.end_date).getTime() < Date.now())
+            )
 
             return (
               <motion.div
@@ -132,6 +136,11 @@ export const MyTicketsView: React.FC = () => {
                       <Badge variant={getBadgeVariant(booking.status_color)}>
                         {booking.status_label}
                       </Badge>
+                      {isEventEnded && (
+                        <Badge variant="neutral">
+                          {t('events.bookings.event_ended_badge')}
+                        </Badge>
+                      )}
                       <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-lg" dir="ltr">
                         {booking.booking_number}
                       </span>
@@ -217,8 +226,16 @@ export const MyTicketsView: React.FC = () => {
                               </span>
                             </div>
                           </div>
-                          <Badge variant={getBadgeVariant(ticket.status_color)}>
-                            {ticket.status_label}
+                          <Badge
+                            variant={
+                              ticket.status === 'valid' && (ticket.is_event_ended || isEventEnded)
+                                ? 'neutral'
+                                : getBadgeVariant(ticket.status_color)
+                            }
+                          >
+                            {ticket.status === 'valid' && (ticket.is_event_ended || isEventEnded)
+                              ? t('checkout.event_ended')
+                              : ticket.status_label}
                           </Badge>
                         </div>
                       ))}

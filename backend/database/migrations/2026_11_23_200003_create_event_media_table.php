@@ -11,7 +11,7 @@ return new class extends Migration
     {
         Schema::create('event_media', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('event_id')->constrained('events')->cascadeOnDelete()->index();
+            $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->string('media_type')->default('image');
             $table->string('file_url');
             $table->string('caption_ar')->nullable();

@@ -12,6 +12,8 @@ export interface Payment {
   status_label: string
   status_color: string
   payment_method: string
+  provider?: string
+  external_transaction_id?: string | null
   stripe_session_id?: string
   stripe_payment_intent_id?: string
   created_at: string

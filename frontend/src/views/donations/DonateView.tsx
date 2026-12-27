@@ -19,6 +19,7 @@ import { Input } from '../../components/common/Input'
 import { Textarea } from '../../components/common/Textarea'
 import { Alert } from '../../components/common/Alert'
 import { Skeleton } from '../../components/common/Skeleton'
+import { ZeffyEmbedFrame } from '../../components/common/ZeffyEmbedFrame'
 
 export const DonateView: React.FC = () => {
   const { t, language } = useLanguage()
@@ -52,7 +53,10 @@ export const DonateView: React.FC = () => {
         if (active) {
           setConfig({
             enabled: true,
-            currency: 'USD',
+            provider: 'zeffy',
+            receipt_provider: 'zeffy',
+            zeffy_donation_form_url: null,
+            currency: 'CAD',
             min_amount: 1,
             max_amount: 50000,
             preset_amounts: [10, 25, 50, 100, 250],
@@ -116,7 +120,7 @@ export const DonateView: React.FC = () => {
         is_anonymous: isAnonymous,
         message: message.trim() || undefined,
         amount: effectiveAmount,
-        currency: config?.currency ?? 'USD',
+        currency: config?.currency ?? 'CAD',
         idempotency_key: idempotencyKey,
       })
 
@@ -168,6 +172,17 @@ export const DonateView: React.FC = () => {
             transition={{ duration: 0.45, delay: 0.05 }}
             className="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8"
           >
+            {config?.provider === 'zeffy' && config?.zeffy_donation_form_url ? (
+              <div className="space-y-4">
+                <ZeffyEmbedFrame
+                  formUrl={config.zeffy_donation_form_url}
+                  title="Zeffy Donation Form"
+                />
+                <p className="text-xs text-slate-500 text-center">
+                  {t('zeffy.tax_receipt_note')}
+                </p>
+              </div>
+            ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
                 <Alert variant="error" title={t('states.error')}>
@@ -294,6 +309,7 @@ export const DonateView: React.FC = () => {
                 </p>
               </div>
             </form>
+            )}
           </motion.div>
 
           <motion.div
