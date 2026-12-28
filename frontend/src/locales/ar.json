@@ -198,7 +198,24 @@
       "hero_slides_confirm_delete": "هل أنت متأكد من حذف هذه الصورة من الواجهة الرئيسية؟",
       "hero_slides_load_error": "تعذر تحميل صور الواجهة الرئيسية",
       "hero_slides_save_error": "تعذر حفظ بيانات الصورة",
-      "hero_slides_delete_error": "تعذر حذف الصورة"
+      "hero_slides_delete_error": "تعذر حذف الصورة",
+      "hero_featured_card_title": "بطاقة الحدث الأبرز القادم في الواجهة الرئيسية",
+      "hero_featured_card_subtitle": "يمكنك إظهار أو إخفاء بطاقة الإعلان عن الفعالية القادمة بضغطة واحدة في الفترات التي لا توجد فيها فعالية معلن عنها.",
+      "hero_featured_card_toggle": "إظهار البطاقة",
+      "hero_featured_card_status_visible": "ظاهرة في الموقع",
+      "hero_featured_card_status_hidden": "مخفية حالياً",
+      "hero_featured_card_shown_toast": "تم إظهار بطاقة الحدث القادم في الصفحة الرئيسية",
+      "hero_featured_card_hidden_toast": "تم إخفاء بطاقة الحدث القادم من الصفحة الرئيسية",
+      "hero_featured_badge_ar": "شارة البطاقة (عربي)",
+      "hero_featured_badge_en": "Card Badge (English)",
+      "hero_featured_title_ar": "عنوان الفعالية في البطاقة (عربي)",
+      "hero_featured_title_en": "Event Card Title (English)",
+      "hero_featured_desc_ar": "وصف مختصر للفعالية (عربي)",
+      "hero_featured_desc_en": "Short Event Description (English)",
+      "hero_featured_cta_ar": "نص زر البطاقة (عربي)",
+      "hero_featured_cta_en": "Card Button Text (English)",
+      "hero_featured_year": "السنة / التاريخ المختصر",
+      "hero_featured_cta_url": "رابط زر البطاقة (مثال: /events)"
     }
   },
   "events": {

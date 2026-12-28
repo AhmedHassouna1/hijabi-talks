@@ -6,6 +6,7 @@ import {
   Compass,
   Phone,
   Share2,
+  Calendar,
 } from 'lucide-react'
 import { useLanguage } from '../../../context/LanguageContext'
 import { useToast } from '../../../components/common/Toast'
@@ -13,6 +14,8 @@ import { Input } from '../../../components/common/Input'
 import { Textarea } from '../../../components/common/Textarea'
 import { Button } from '../../../components/common/Button'
 import { Tabs } from '../../../components/common/Tabs'
+import { Switch } from '../../../components/common/Switch'
+import { Badge } from '../../../components/common/Badge'
 import { Skeleton } from '../../../components/common/Skeleton'
 import { cmsService } from '../../../api/cms'
 import type { AdminCmsSettingsResponse, SiteSetting } from '../../../types/cms'
@@ -27,6 +30,45 @@ export const CmsSettingsView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('hero')
 
   const [formState, setFormState] = useState<Record<string, any>>({})
+  const [togglingFeaturedCard, setTogglingFeaturedCard] = useState<boolean>(false)
+
+  const isFeaturedCardVisible = (() => {
+    const val = formState.hero_show_featured_event
+    if (val === undefined || val === null) return true
+    if (typeof val === 'boolean') return val
+    if (typeof val === 'object') {
+      const inner = val.ar ?? val.en
+      return inner === undefined ? true : Boolean(inner)
+    }
+    return Boolean(val)
+  })()
+
+  const handleToggleFeaturedCard = async (checked: boolean) => {
+    const nextValue = { ar: checked, en: checked }
+    setFormState((prev) => ({
+      ...prev,
+      hero_show_featured_event: nextValue,
+    }))
+    setTogglingFeaturedCard(true)
+    try {
+      await cmsService.updateAdminSettings({
+        hero_show_featured_event: nextValue,
+      })
+      toast.success(
+        checked
+          ? t('cms.admin.hero_featured_card_shown_toast')
+          : t('cms.admin.hero_featured_card_hidden_toast')
+      )
+    } catch (err: any) {
+      setFormState((prev) => ({
+        ...prev,
+        hero_show_featured_event: { ar: !checked, en: !checked },
+      }))
+      toast.error(err.message || 'Failed to update visibility')
+    } finally {
+      setTogglingFeaturedCard(false)
+    }
+  }
 
   const loadSettings = async () => {
     setLoading(true)
@@ -192,6 +234,143 @@ export const CmsSettingsView: React.FC = () => {
                 value={formState.hero_cta_secondary_text?.en || ''}
                 onChange={(e) => handleTextChange('hero_cta_secondary_text', 'en', e.target.value)}
               />
+            </div>
+
+            {/* Featured Upcoming Event Spotlight Card Control */}
+            <div className="pt-6 border-t border-slate-100">
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 sm:p-6 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                      <Calendar className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="text-base font-bold text-slate-900">
+                          {t('cms.admin.hero_featured_card_title')}
+                        </h4>
+                        <Badge variant={isFeaturedCardVisible ? 'success' : 'neutral'}>
+                          {isFeaturedCardVisible
+                            ? t('cms.admin.hero_featured_card_status_visible')
+                            : t('cms.admin.hero_featured_card_status_hidden')}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-slate-500 leading-relaxed">
+                        {t('cms.admin.hero_featured_card_subtitle')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="shrink-0">
+                    <Switch
+                      checked={isFeaturedCardVisible}
+                      disabled={togglingFeaturedCard}
+                      onChange={handleToggleFeaturedCard}
+                      label={t('cms.admin.hero_featured_card_toggle')}
+                    />
+                  </div>
+                </div>
+
+                {isFeaturedCardVisible && (
+                  <div className="pt-4 border-t border-slate-200/70 space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Input
+                        label={t('cms.admin.hero_featured_badge_ar')}
+                        value={formState.hero_featured_event_badge?.ar || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_badge', 'ar', e.target.value)
+                        }
+                      />
+                      <Input
+                        label={t('cms.admin.hero_featured_badge_en')}
+                        dir="ltr"
+                        value={formState.hero_featured_event_badge?.en || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_badge', 'en', e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Input
+                        label={t('cms.admin.hero_featured_title_ar')}
+                        value={formState.hero_featured_event_title?.ar || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_title', 'ar', e.target.value)
+                        }
+                      />
+                      <Input
+                        label={t('cms.admin.hero_featured_title_en')}
+                        dir="ltr"
+                        value={formState.hero_featured_event_title?.en || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_title', 'en', e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Textarea
+                        label={t('cms.admin.hero_featured_desc_ar')}
+                        rows={2}
+                        value={formState.hero_featured_event_desc?.ar || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_desc', 'ar', e.target.value)
+                        }
+                      />
+                      <Textarea
+                        label={t('cms.admin.hero_featured_desc_en')}
+                        rows={2}
+                        dir="ltr"
+                        value={formState.hero_featured_event_desc?.en || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_desc', 'en', e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Input
+                        label={t('cms.admin.hero_featured_cta_ar')}
+                        value={formState.hero_featured_event_cta_text?.ar || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_cta_text', 'ar', e.target.value)
+                        }
+                      />
+                      <Input
+                        label={t('cms.admin.hero_featured_cta_en')}
+                        dir="ltr"
+                        value={formState.hero_featured_event_cta_text?.en || ''}
+                        onChange={(e) =>
+                          handleTextChange('hero_featured_event_cta_text', 'en', e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Input
+                        label={t('cms.admin.hero_featured_year')}
+                        dir="ltr"
+                        value={formState.hero_featured_event_year?.ar || ''}
+                        onChange={(e) => {
+                          handleTextChange('hero_featured_event_year', 'ar', e.target.value)
+                          handleTextChange('hero_featured_event_year', 'en', e.target.value)
+                        }}
+                      />
+                      <Input
+                        label={t('cms.admin.hero_featured_cta_url')}
+                        dir="ltr"
+                        placeholder="/events"
+                        value={formState.hero_featured_event_cta_url?.ar || ''}
+                        onChange={(e) => {
+                          handleTextChange('hero_featured_event_cta_url', 'ar', e.target.value)
+                          handleTextChange('hero_featured_event_cta_url', 'en', e.target.value)
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             <HeroSlidesManager />

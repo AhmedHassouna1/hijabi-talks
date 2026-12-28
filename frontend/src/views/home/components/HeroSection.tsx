@@ -14,7 +14,7 @@ import { Button } from '../../../components/common/Button'
 import type { HeroSlide } from '../../../types/cms'
 
 interface HeroSectionProps {
-  hero: Record<string, string>
+  hero: Record<string, any>
   slides: HeroSlide[]
 }
 
@@ -109,6 +109,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ hero, slides }) => {
     }
   }
 
+  const showFeaturedEvent =
+    hero.hero_show_featured_event === undefined
+      ? true
+      : hero.hero_show_featured_event === true ||
+        hero.hero_show_featured_event === 'true' ||
+        hero.hero_show_featured_event === 1 ||
+        hero.hero_show_featured_event === '1'
+
   return (
     <section className="relative">
       <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-brand-950 shadow-[0_24px_70px_-24px_rgba(8,46,53,0.55)] border border-brand-900/30 min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex flex-col justify-between">
@@ -157,7 +165,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ hero, slides }) => {
         <div className="relative z-10 flex-1 flex flex-col justify-between px-6 pt-10 pb-7 sm:px-10 sm:pt-14 sm:pb-9 lg:px-14 lg:pt-16 lg:pb-10 gap-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end my-auto">
             {/* Primary Editorial Column */}
-            <div className="lg:col-span-7 xl:col-span-7 space-y-5 sm:space-y-6 text-start">
+            <div
+              className={`${
+                showFeaturedEvent ? 'lg:col-span-7 xl:col-span-7' : 'lg:col-span-8 xl:col-span-7'
+              } space-y-5 sm:space-y-6 text-start`}
+            >
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -197,10 +209,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ hero, slides }) => {
                   <Button
                     variant="primary"
                     size="lg"
-                    className="w-full sm:w-auto justify-center rounded-xl px-6 py-3.5 bg-gradient-to-r from-brand-500 via-brand-600 to-cerulean-600 hover:from-brand-400 hover:via-brand-500 hover:to-cerulean-500 text-white border-0 shadow-xl shadow-brand-950/40 group"
+                    className="w-full sm:w-auto justify-center whitespace-nowrap rounded-xl px-6 py-3.5 bg-gradient-to-r from-brand-500 via-brand-600 to-cerulean-600 hover:from-brand-400 hover:via-brand-500 hover:to-cerulean-500 text-white border-0 shadow-xl shadow-brand-950/40 group"
                   >
                     <span>{hero.hero_cta_primary_text || t('cms.home.explore_events')}</span>
-                    <ArrowIcon className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                    <ArrowIcon className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                   </Button>
                 </Link>
 
@@ -208,52 +220,58 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ hero, slides }) => {
                   <Button
                     variant="outline"
                     size="lg"
-                    className="w-full sm:w-auto justify-center rounded-xl px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white border-white/25 hover:border-white/40 backdrop-blur-md"
+                    className="w-full sm:w-auto justify-center whitespace-nowrap rounded-xl px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white border-white/25 hover:border-white/40 backdrop-blur-md"
                   >
-                    <HeartHandshake className="w-4 h-4 text-lavender-200" />
+                    <HeartHandshake className="w-4 h-4 text-lavender-200 shrink-0" />
                     <span>{hero.hero_cta_secondary_text || t('cms.home.support_donation')}</span>
                   </Button>
                 </Link>
               </motion.div>
             </div>
 
-            {/* Compact Floating Glass Spotlight Card (Leaves photography open and prominent) */}
-            <div className="lg:col-span-5 xl:col-span-5 flex lg:justify-end">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.3 }}
-                className="w-full max-w-md lg:max-w-sm rounded-2xl bg-slate-950/45 backdrop-blur-xl border border-white/15 p-5 sm:p-6 text-white shadow-2xl space-y-4"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-lavender-400/20 border border-lavender-300/30 text-lavender-100 text-[11px] font-bold">
-                    <Calendar className="w-3.5 h-3.5 text-lavender-200" />
-                    <span>{t('cms.home.upcoming_event_badge')}</span>
-                  </span>
-                  <span className="text-[11px] font-semibold text-white/65 tracking-wider">
-                    2026
-                  </span>
-                </div>
-
-                <div className="space-y-1.5">
-                  <h2 className="text-base sm:text-lg font-bold text-white leading-snug">
-                    {t('cms.home.upcoming_event_title')}
-                  </h2>
-                  <p className="text-xs sm:text-[13px] text-white/75 leading-relaxed line-clamp-2">
-                    {t('cms.home.upcoming_event_desc')}
-                  </p>
-                </div>
-
-                <Link
-                  to="/events"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-brand-900 hover:bg-brand-50 text-xs sm:text-sm font-extrabold transition-all shadow-md group"
+            {/* Compact Floating Glass Spotlight Card (Optional — controlled by Admin CMS) */}
+            {showFeaturedEvent && (
+              <div className="lg:col-span-5 xl:col-span-5 flex lg:justify-end">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.3 }}
+                  className="w-full max-w-md lg:max-w-sm rounded-2xl bg-slate-950/45 backdrop-blur-xl border border-white/15 p-5 sm:p-6 text-white shadow-2xl space-y-4"
                 >
-                  <Ticket className="w-4 h-4 text-brand-600" />
-                  <span>{t('cms.home.book_ticket')}</span>
-                  <ArrowIcon className="w-3.5 h-3.5 text-brand-600 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                </Link>
-              </motion.div>
-            </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-lavender-400/20 border border-lavender-300/30 text-lavender-100 text-[11px] font-bold">
+                      <Calendar className="w-3.5 h-3.5 text-lavender-200 shrink-0" />
+                      <span>
+                        {hero.hero_featured_event_badge || t('cms.home.upcoming_event_badge')}
+                      </span>
+                    </span>
+                    {(hero.hero_featured_event_year || '2026') && (
+                      <span className="text-[11px] font-semibold text-white/65 tracking-wider">
+                        {hero.hero_featured_event_year || '2026'}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h2 className="text-base sm:text-lg font-bold text-white leading-snug">
+                      {hero.hero_featured_event_title || t('cms.home.upcoming_event_title')}
+                    </h2>
+                    <p className="text-xs sm:text-[13px] text-white/75 leading-relaxed line-clamp-2">
+                      {hero.hero_featured_event_desc || t('cms.home.upcoming_event_desc')}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={hero.hero_featured_event_cta_url || '/events'}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-brand-900 hover:bg-brand-50 text-xs sm:text-sm font-extrabold transition-all shadow-md group whitespace-nowrap"
+                  >
+                    <Ticket className="w-4 h-4 text-brand-600 shrink-0" />
+                    <span>{hero.hero_featured_event_cta_text || t('cms.home.book_ticket')}</span>
+                    <ArrowIcon className="w-3.5 h-3.5 text-brand-600 shrink-0 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+                  </Link>
+                </motion.div>
+              </div>
+            )}
           </div>
 
           {/* Bottom Gallery Indicator & Caption Bar */}

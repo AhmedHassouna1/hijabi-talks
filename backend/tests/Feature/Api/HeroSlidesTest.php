@@ -117,4 +117,35 @@ class HeroSlidesTest extends TestCase
             'image_url' => 'https://example.com/photo.jpg',
         ])->assertForbidden();
     }
+
+    public function test_admin_can_toggle_featured_event_card_visibility_in_home_cms(): void
+    {
+        \App\Models\SiteSetting::create([
+            'group' => \App\Enums\SettingGroup::Hero->value,
+            'key' => 'hero_show_featured_event',
+            'type' => 'boolean',
+            'value' => ['ar' => true, 'en' => true],
+        ]);
+
+        $admin = User::factory()->create([
+            'role' => UserRole::Admin,
+            'status' => UserStatus::Active,
+        ]);
+
+        Sanctum::actingAs($admin);
+
+        $this->putJson('/api/v1/admin/cms/settings', [
+            'settings' => [
+                'hero_show_featured_event' => ['ar' => false, 'en' => false],
+            ],
+        ])->assertOk();
+
+        $this->getJson('/api/v1/cms/home', ['X-Locale' => 'en'])
+            ->assertOk()
+            ->assertJsonPath('data.hero.hero_show_featured_event', false);
+
+        $this->getJson('/api/v1/cms/home', ['X-Locale' => 'ar'])
+            ->assertOk()
+            ->assertJsonPath('data.hero.hero_show_featured_event', false);
+    }
 }

@@ -198,7 +198,24 @@
       "hero_slides_confirm_delete": "Are you sure you want to delete this hero photo?",
       "hero_slides_load_error": "Failed to load hero photos",
       "hero_slides_save_error": "Failed to save hero photo",
-      "hero_slides_delete_error": "Failed to delete hero photo"
+      "hero_slides_delete_error": "Failed to delete hero photo",
+      "hero_featured_card_title": "Homepage Featured Upcoming Event Card",
+      "hero_featured_card_subtitle": "Instantly show or hide the upcoming event spotlight card on the homepage whenever there is no active event to announce.",
+      "hero_featured_card_toggle": "Show Card",
+      "hero_featured_card_status_visible": "Visible on Site",
+      "hero_featured_card_status_hidden": "Currently Hidden",
+      "hero_featured_card_shown_toast": "Featured event card is now visible on the homepage",
+      "hero_featured_card_hidden_toast": "Featured event card is now hidden from the homepage",
+      "hero_featured_badge_ar": "Card Badge (Arabic)",
+      "hero_featured_badge_en": "Card Badge (English)",
+      "hero_featured_title_ar": "Event Card Title (Arabic)",
+      "hero_featured_title_en": "Event Card Title (English)",
+      "hero_featured_desc_ar": "Short Event Description (Arabic)",
+      "hero_featured_desc_en": "Short Event Description (English)",
+      "hero_featured_cta_ar": "Card Button Text (Arabic)",
+      "hero_featured_cta_en": "Card Button Text (English)",
+      "hero_featured_year": "Year / Short Date Label",
+      "hero_featured_cta_url": "Card Button Link (e.g. /events)"
     }
   },
   "events": {

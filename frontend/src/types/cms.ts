@@ -58,7 +58,7 @@ export interface ContactMessage {
 }
 
 export interface HomeCmsData {
-  hero: Record<string, string>
+  hero: Record<string, any>
   hero_slides: HeroSlide[]
   stats: Record<string, string>
   about_preview: {

@@ -118,6 +118,69 @@ class CmsSeeder extends Seeder
                     'en' => '/assets/hero.jpg',
                 ],
             ],
+            [
+                'group' => SettingGroup::Hero->value,
+                'key' => 'hero_show_featured_event',
+                'type' => 'boolean',
+                'value' => [
+                    'ar' => true,
+                    'en' => true,
+                ],
+            ],
+            [
+                'group' => SettingGroup::Hero->value,
+                'key' => 'hero_featured_event_badge',
+                'type' => 'text',
+                'value' => [
+                    'ar' => 'الحدث الأبرز القادم',
+                    'en' => 'Featured Upcoming Event',
+                ],
+            ],
+            [
+                'group' => SettingGroup::Hero->value,
+                'key' => 'hero_featured_event_year',
+                'type' => 'text',
+                'value' => [
+                    'ar' => '2026',
+                    'en' => '2026',
+                ],
+            ],
+            [
+                'group' => SettingGroup::Hero->value,
+                'key' => 'hero_featured_event_title',
+                'type' => 'text',
+                'value' => [
+                    'ar' => 'المؤتمر السنوي الأكبر للفتيات المحجبات 2026',
+                    'en' => 'The Premier Annual Hijabi Conference 2026',
+                ],
+            ],
+            [
+                'group' => SettingGroup::Hero->value,
+                'key' => 'hero_featured_event_desc',
+                'type' => 'textarea',
+                'value' => [
+                    'ar' => 'أيام حافلة باللقاءات الملهمة، ورش العمل التخصصية، ومساحات التواصل القيادية.',
+                    'en' => 'Days filled with inspiring talks, specialized workshops, and leadership networking spaces.',
+                ],
+            ],
+            [
+                'group' => SettingGroup::Hero->value,
+                'key' => 'hero_featured_event_cta_text',
+                'type' => 'text',
+                'value' => [
+                    'ar' => 'احجز تذكرتك الآن',
+                    'en' => 'Book Your Ticket Now',
+                ],
+            ],
+            [
+                'group' => SettingGroup::Hero->value,
+                'key' => 'hero_featured_event_cta_url',
+                'type' => 'text',
+                'value' => [
+                    'ar' => '/events',
+                    'en' => '/events',
+                ],
+            ],
 
             [
                 'group' => SettingGroup::Stats->value,

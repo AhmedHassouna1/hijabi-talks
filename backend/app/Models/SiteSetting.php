@@ -27,13 +27,13 @@ class SiteSetting extends Model
         $locale = $locale ?: app()->getLocale();
 
         if (is_array($this->value)) {
-            if (isset($this->value[$locale])) {
+            if (array_key_exists($locale, $this->value)) {
                 return $this->value[$locale];
             }
-            if (isset($this->value['ar'])) {
+            if (array_key_exists('ar', $this->value)) {
                 return $this->value['ar'];
             }
-            if (isset($this->value['en'])) {
+            if (array_key_exists('en', $this->value)) {
                 return $this->value['en'];
             }
         }
